@@ -8,7 +8,7 @@ Pill-radius control with a trailing arrow (Phosphor `ArrowRight`, scds-v2 defaul
 
 | Token | Use |
 |---|---|
-| `--sc-space-component-padding-inline-button-lg` / `-sm` | inline padding: 24 large, 16 small (Button roles, apart from the shared scale) |
+| `--sc-space-component-padding-inline-button-lg` / `-sm` | base inline padding: 24 large, 16 small (Button roles, apart from the shared scale). The rendered side padding is derived from it; see Round-end balance |
 | `--sc-space-component-padding-block-md` / `-button-sm` | block padding: 8 large, 4 small |
 | `--sc-space-component-gap-md` | label ↔ arrow gap |
 | `--sc-radius-pill` | pill corner |
@@ -18,6 +18,17 @@ Pill-radius control with a trailing arrow (Phosphor `ArrowRight`, scds-v2 defaul
 | `--sc-motion-hover-duration` + `-easing` | bg/border/color transition (shadow changes snap: a Button repeats in toolbars and tables) |
 | `--sc-motion-press-duration` + `-easing` + `-scale` (0.985) | press-in feedback (fast phase) |
 | `--sc-motion-press-release-duration` + `-easing` | release feedback (spring-overshoot phase) |
+
+## Round-end balance (2026-12-03)
+
+Levi chose row B (exact) from the pill-balance board. The rules come from Ariakit's `slot-frame.css` (Diego Haz). Both read R, the pill's half height, which the CSS derives from the label leading, the block padding and the border: 23 large, 17 small.
+
+| Side | Padding | Large | Small |
+|---|---|---|---|
+| Beside text | base + R · (1 − π/4): the area the two corners cut, spread over the height | 28.94 | 19.65 |
+| Beside an icon or the loading mark | R − icon/2 − border: the icon sits as far from the side as from the top, centred in the cap | 15 | 10 |
+
+Any child other than the label counts as an end icon, at either end. Tertiary draws no fill or edge, so it keeps the base padding on both sides. No token was added; the values are `calc()` from existing tokens and track any size change. Off the 8pt grid by design.
 
 ## Per variant
 
