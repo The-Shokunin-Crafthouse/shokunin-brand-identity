@@ -15,13 +15,6 @@ Sync target: claude.ai/design project "SCDS" (`projectId` in `config.json`, http
 - Converter command: `node .ds-sync/resync.mjs --config .design-sync/config.json --node-modules ./node_modules --entry ./dist-lib/index.js --out ./ds-bundle` (add `--remote .design-sync/.cache/remote-sync.json` once the project has an anchor).
 - Render check uses the repo's own Playwright (chromium build 1223, already in the local cache).
 
-## Unattended runs
-
-- `com.shokunin.design-sync` (launchd) runs `scripts/design-sync-auto.sh` when `main` moves on a sync-relevant path. One headless agent per commit, in the worktree at `~/.shokunin/design-sync/worktree`, under `scripts/design-sync-auto.prompt.md`.
-- An unattended run never edits `.design-sync/` on `main`. A needed edit arrives as a PR from `design-sync/auto-<sha>` with nothing uploaded; the upload happens on the run after the merge.
-- State and logs: `~/.shokunin/design-sync/` (`state`, `design-sync-auto.log`, `logs/`). Force a run: `touch ~/.shokunin/design-sync/force`.
-- The gate's path list (`SYNC_PATHS` in the script) must cover every input the bundle is built from. A new input path (a new stylesheet folder, a new guideline doc in `guidelinesGlob`) needs a line there, or pushes to it will not trigger a sync.
-
 ## Known render warns
 
 - `[FONT_MISSING] "Inter", "Cascadia Code"`: both are fallback entries in the token font stacks, behind the brand faces that do ship. Not sourced, by design.
@@ -51,7 +44,6 @@ Sync target: claude.ai/design project "SCDS" (`projectId` in `config.json`, http
 - `conventions.md` names tokens, glyphs and exports. Re-run its validation (grep each name against `ds-bundle/_ds_bundle.css` and `_ds_bundle.js`) after any token rename.
 - `guidelinesGlob` ships three `_config/` docs verbatim. A file move breaks the glob quietly (the guideline just stops shipping).
 - A Phosphor major bump changes glyph names on `window.SCDS`.
-- `SYNC_PATHS` in `scripts/design-sync-auto.sh` does not list `src/sound` or `src/motion` (as of bdb31fe). Button, PlusUnderline, SegmentedControl, Slider, Stepper, Switch and Tooltip import from them, so a push that touches only those folders does not start a sync. Add both paths there; an unattended run cannot, because it edits only `.design-sync/`.
 - A restyle in a component's `.module.css` alone does not clear its grades (grades follow the preview source). The 2026-10-07 Switch restyle passed the render check and a spot-check, but a styling-only change needs a `--spot-check-components` capture to be seen.
 - First upload: 2026-10-04, incremental path into the empty SCDS project, 104 files plus the `_ds_sync.json` anchor. Later syncs are pinned, so they take the atomic path: fetch the anchor to `.design-sync/.cache/remote-sync.json` and pass `--remote`.
 - Two older hand-made projects named "Shokunin Crafthouse Design System" may still exist in the account. They are not sync targets. Never sync into them.
