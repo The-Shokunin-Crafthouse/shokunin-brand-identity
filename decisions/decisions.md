@@ -2965,3 +2965,13 @@ Levi: the trailing arrow uses Phosphor's bold weight, not regular. Code: `ArrowR
 - **Propagation:** `tokens.css`, `public/tokens.css`, `token-map.md` and `SCDSTokens.swift` regenerated in this commit. studio-pm vendors `SCDSTokens.swift` in its E1 PR. Web consumers get one new custom property and use none of it yet.
 - **Named here, not fixed here:** the Figma SCDS library does not carry the variable; the parity report reads it as code-only until the next library sync.
 - **Alternatives considered:** changing `motion.press.scale` to 0.96 (rejected: it moves every product's buttons, including levibahn.com, which Levi did not ask for); a value typed in studio-pm (rejected: a second source, the defect the vendor rule exists to prevent).
+
+### 2026-12-05: the Figma Button set takes the round-end padding
+
+**Status:** Accepted. Follow-through on the 2026-12-03 Button round-end entry, which named the Figma set as not yet changed. No new decision by Levi.
+**Slug:** button-round-end-figma
+
+- **Change:** in the SCDS library (`0zVoxaLJQkjHENYJlQk1VT`), Button set `9:438`, the 20 primary and secondary variants now use the code's side padding. Large: 28.94 on the label side, 15 on the icon side. Small: 19.65 and 10. Every variant has the label first and the arrow last. The 10 tertiary variants keep 24 / 16, as in code.
+- **Proof:** a read-back of the variants after the write. The icon's gap to the side equals its gap to the top (15 / 15 large, 10 / 10 small), so the arrow sits centred in the cap. The label starts at 28.94 or 19.65. The focus ring stretches with the narrower frame (117 to 112.94 large, 92 to 89.65 small).
+- **Claude's calls (reversible):** the left and right padding is unbound from `space/component/padding/inline/button-*`. A Figma variable cannot hold the code's `calc()`, and Figma variables are generated from the token JSON only, so no Figma-only variable was added. The set description records the rule and the values.
+- **Named here, not fixed here:** the set's `Show Icon` boolean cannot change padding. An instance that hides the arrow keeps 15 / 10 on that side and must be set to the label-side value by hand. Figma frames are 44 / 32 high with the stroke inside; code renders 46 / 34 with the border outside. That gap is older than this change. The icon-side value matches either way, because both pills use R − icon/2 measured from the outer edge.
