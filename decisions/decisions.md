@@ -2934,3 +2934,22 @@ Levi: the trailing arrow uses Phosphor's bold weight, not regular. Code: `ArrowR
 - **Deleted:** the launchd plist, the runner script, its prompt, its test suite and its installer, all under `scripts/`. The "Unattended runs" section and one stale `SYNC_PATHS` note in `.design-sync/NOTES.md` went with them.
 - **Kept:** `.design-sync/` (config, previews, NOTES.md) and its `.gitignore` lines, for the interactive `/design-sync` skill.
 - **History:** the 2026-10-04 entry above, and the later entries that name the runner script, stay as written.
+
+### 2026-12-05: a control press scale joins the ladder: `pressControl` 0.96
+
+**Status:** Accepted. Token addition; the value is Levi's (studio-pm experience recommendations, section 6, 2026-12-04: "Scale to 0.96 on press and spring back on release, on every button that lacks it today").
+**Slug:** motion-scale-press-control
+**Builds on:** the 2026-09-24 entry (`pressCard`, `recedeBoard`), Sprint 5's `motion.press.release` pair.
+
+- **Context:** studio-pm draws every value from SCDS and types none in `native/`. Its small controls (the prompt bar's circles, nav items, closes, text links) had no press scale. Levi set 0.96 for them. SCDS carried 0.985 (button), 0.92 (tap) and 0.995 (card); 0.96 was not on the ladder.
+- **Decision:** one primitive and one semantic alias.
+
+| primitive | value | semantic | Swift |
+|---|---|---|---|
+| `motion.scale.pressControl` | `0.96` | `motion.press.control.scale` | `SCDS.Motion.pressControlScale` |
+
+  It sits under `motion.press`, so it presses in on `press.duration` and `press.easing` and releases on `press.release`, whose overshoot is the spring back.
+- **What did not change:** `motion.press.scale` 0.985, `motion.press.card.scale` 0.995, every colour. `tokens:verify` passes unchanged.
+- **Propagation:** `tokens.css`, `public/tokens.css`, `token-map.md` and `SCDSTokens.swift` regenerated in this commit. studio-pm vendors `SCDSTokens.swift` in its E1 PR. Web consumers get one new custom property and use none of it yet.
+- **Named here, not fixed here:** the Figma SCDS library does not carry the variable; the parity report reads it as code-only until the next library sync.
+- **Alternatives considered:** changing `motion.press.scale` to 0.96 (rejected: it moves every product's buttons, including levibahn.com, which Levi did not ask for); a value typed in studio-pm (rejected: a second source, the defect the vendor rule exists to prevent).

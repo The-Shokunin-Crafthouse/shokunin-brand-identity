@@ -170,9 +170,9 @@ public enum SCDS {
     public static let primitivesVersion = "0.1.0"
     public static let semanticVersion = "0.1.0"
     public static let sourceGenerated = "2026-05-26"
-    public static let primitivesHash = "666f42269b98ae02"
-    public static let semanticHash = "96a060470a530c2e"
-    public static let tokenCount = 379
+    public static let primitivesHash = "7c99c80db1f95853"
+    public static let semanticHash = "c1015ef5b82cbfd7"
+    public static let tokenCount = 380
   }
 
   // MARK: - Color
@@ -1680,6 +1680,9 @@ public enum SCDS {
 
     /// `motion.press.scale`
     public static let pressScale: CGFloat = 0.985
+
+    /// `motion.press.control.scale`
+    public static let pressControlScale: CGFloat = 0.96
 
     /// `motion.press.card.scale`
     public static let pressCardScale: CGFloat = 0.995
