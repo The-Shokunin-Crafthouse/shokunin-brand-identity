@@ -387,6 +387,7 @@
   --sc-p-motion-easing-cinematic: cubic-bezier(0.32, 0.08, 0.12, 1);
   --sc-p-motion-scale-press-button: 0.985;
   --sc-p-motion-scale-press-tap: 0.92;
+  --sc-p-motion-scale-press-control: 0.96;
   --sc-p-motion-scale-press-card: 0.995;
   --sc-p-motion-scale-recede-board: 0.98;
   --sc-p-motion-opacity-recede-board: 0.6;
@@ -570,6 +571,7 @@
   --sc-motion-press-duration: var(--sc-p-motion-duration-press);
   --sc-motion-press-easing: var(--sc-p-motion-easing-out-strong);
   --sc-motion-press-scale: var(--sc-p-motion-scale-press-button);
+  --sc-motion-press-control-scale: var(--sc-p-motion-scale-press-control);
   --sc-motion-press-card-scale: var(--sc-p-motion-scale-press-card);
   --sc-motion-press-release-duration: var(--sc-p-motion-duration-press-release);
   --sc-motion-press-release-easing: var(--sc-p-motion-easing-spring-out);
@@ -1103,6 +1105,7 @@
   --sc-motion-press-duration: var(--sc-p-motion-duration-press);
   --sc-motion-press-easing: var(--sc-p-motion-easing-out-strong);
   --sc-motion-press-scale: var(--sc-p-motion-scale-press-button);
+  --sc-motion-press-control-scale: var(--sc-p-motion-scale-press-control);
   --sc-motion-press-card-scale: var(--sc-p-motion-scale-press-card);
   --sc-motion-press-release-duration: var(--sc-p-motion-duration-press-release);
   --sc-motion-press-release-easing: var(--sc-p-motion-easing-spring-out);
