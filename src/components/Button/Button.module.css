@@ -9,6 +9,8 @@
  *   --sc-font-text-label-button-sm-*        · 12/medium/loose/slight label (sm)
  *   --sc-space-component-padding-inline-button-sm · sm inline (16)
  *   --sc-space-component-padding-block-button-sm  · sm block (4)
+ *   (side padding is derived: + R(1 - pi/4) beside text, R - icon/2 -
+ *    border beside an icon; see .button)
  *   --sc-color-border-strong                · secondary outline
  *   --sc-color-surface-raised               · primary resting fill (neutral)
  *   --sc-color-control-key-shade            · 135° face shade over any fill (Drams OP-1 Keys)
@@ -36,8 +38,21 @@
   align-items: center;
   justify-content: center;
   gap: var(--sc-space-component-gap-md);
-  padding-inline: var(--sc-space-component-padding-inline-button-lg);
-  padding-block: var(--sc-space-component-padding-block-md);
+  /* Round-end balance (Ariakit slot-frame rule, Levi row B 2026-12-03).
+     R is the pill's half height, derived from the label leading, the
+     block padding and the border, so it tracks any size change.
+     Text beside a round end moves in by R * (1 - pi/4): the area the two
+     corners cut, spread over the height. An icon at an end sits as far
+     from the side as from the top, so it is concentric with the cap:
+     R - icon/2 - border. .sm swaps the three inputs. */
+  --sc-btn-px: var(--sc-space-component-padding-inline-button-lg);
+  --sc-btn-py: var(--sc-space-component-padding-block-md);
+  --sc-btn-leading: calc(var(--sc-font-text-label-button-lg-size) * var(--sc-font-text-label-button-lg-line-height));
+  --sc-btn-r: calc(var(--sc-btn-leading) / 2 + var(--sc-btn-py) + var(--sc-border-width-default));
+  --sc-btn-pad-text: calc(var(--sc-btn-px) + var(--sc-btn-r) * (1 - pi / 4));
+  --sc-btn-pad-icon: calc(var(--sc-btn-r) - var(--sc-btn-icon) / 2 - var(--sc-border-width-default));
+  padding-inline: var(--sc-btn-pad-text);
+  padding-block: var(--sc-btn-py);
   border-radius: var(--sc-radius-pill);
   border-width: var(--sc-border-width-default);
   border-style: solid;
@@ -79,6 +94,22 @@
   letter-spacing: var(--sc-font-text-label-button-lg-letter-spacing);
 }
 
+/* An icon or loading mark at either end sits in the cap. Any child that
+   is not the label counts, so a leading icon passed later gets it too. */
+.button:has(> :first-child:not(.label)) {
+  padding-inline-start: var(--sc-btn-pad-icon);
+}
+.button:has(> :last-child:not(.label)) {
+  padding-inline-end: var(--sc-btn-pad-icon);
+}
+
+/* Tertiary draws no fill or edge, so no curve cuts its text: it keeps
+   the plain side padding on both ends. */
+.tertiary {
+  --sc-btn-pad-text: var(--sc-btn-px);
+  --sc-btn-pad-icon: var(--sc-btn-px);
+}
+
 /* Trailing arrow — per-size role token, the label's size: 14px large,
    12px small (sc-tune 2026-10-07). Inherits colour. */
 .arrow {
@@ -95,8 +126,9 @@
    colour, so every variant and state carries over unchanged. */
 .sm {
   --sc-btn-icon: var(--sc-size-button-icon-sm);
-  padding-inline: var(--sc-space-component-padding-inline-button-sm);
-  padding-block: var(--sc-space-component-padding-block-button-sm);
+  --sc-btn-px: var(--sc-space-component-padding-inline-button-sm);
+  --sc-btn-py: var(--sc-space-component-padding-block-button-sm);
+  --sc-btn-leading: calc(var(--sc-font-text-label-button-sm-size) * var(--sc-font-text-label-button-sm-line-height));
 }
 .sm .label {
   font-family: var(--sc-font-text-label-button-sm-family);
