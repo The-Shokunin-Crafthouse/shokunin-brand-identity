@@ -2925,6 +2925,16 @@ Levi: the trailing arrow uses Phosphor's bold weight, not regular. Code: `ArrowR
 - **Not in this change:** `tokens/`, generated CSS and Swift, the Figma library, the brand site. No token is added or changed.
 - **Known drift, not touched:** `_config/design-system/ui-rules.md` lists durations of 120, 220 and 450ms; the motion tokens are 200 (micro), 380 (standard) and 720ms (orchestrated). The levels cite the tokens.
 
+### 2026-12-03: the design-sync launchd job is retired
+
+**Status:** Accepted. Decided by Levi in chat on 2026-11-29 ("retire it"). Logged as studio-memory ADR-206.
+**Slug:** retire-design-sync
+
+- **Decision:** The unattended sync to the standalone claude.ai/design project stops. That surface goes read-only on 2026-12-14, and the job has not completed a run since 2026-10-28.
+- **Deleted:** the launchd plist, the runner script, its prompt, its test suite and its installer, all under `scripts/`. The "Unattended runs" section and one stale `SYNC_PATHS` note in `.design-sync/NOTES.md` went with them.
+- **Kept:** `.design-sync/` (config, previews, NOTES.md) and its `.gitignore` lines, for the interactive `/design-sync` skill.
+- **History:** the 2026-10-04 entry above, and the later entries that name the runner script, stay as written.
+
 ### 2026-12-03: Button round-end balance (Ariakit pi rule, row B)
 
 **Status:** Accepted. Levi chose row B (both rules, exact) on 2026-12-03 from the dev-only board `previews/pill-balance/`.
