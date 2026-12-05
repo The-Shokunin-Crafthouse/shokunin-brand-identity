@@ -2925,6 +2925,18 @@ Levi: the trailing arrow uses Phosphor's bold weight, not regular. Code: `ArrowR
 - **Not in this change:** `tokens/`, generated CSS and Swift, the Figma library, the brand site. No token is added or changed.
 - **Known drift, not touched:** `_config/design-system/ui-rules.md` lists durations of 120, 220 and 450ms; the motion tokens are 200 (micro), 380 (standard) and 720ms (orchestrated). The levels cite the tokens.
 
+### 2026-12-03: Button round-end balance (Ariakit pi rule, row B)
+
+**Status:** Accepted. Levi chose row B (both rules, exact) on 2026-12-03 from the dev-only board `previews/pill-balance/`.
+**Slug:** button-round-end-balance
+
+- **Context:** Levi asked to apply the button rules from an Ariakit reel (Diego Haz) to every SCDS button. The reel's video was not readable; the rules come from Ariakit's source, `packages/ariakit-ui/src/styles/slot-frame.css` (`--px-round`, and the slot pull that sets an icon's side room equal to its top room).
+- **Options shown:** A current (24 / 16 both sides), B both rules exact, C text inset only, D icon in cap only, E both rules snapped to 4pt. Each with icon in front, icon at the end and no icon, lg and sm, primary and secondary.
+- **Decision:** `Button.module.css` derives R = leading/2 + block padding + border (23 lg, 17 sm). Text side = base + R(1 − π/4) (28.94 lg, 19.65 sm). Icon side = R − icon/2 − border (15 lg, 10 sm), for any non-label child at either end, so the arrow and the loading mark sit centred in the cap.
+- **Claude's calls (reversible):** no new token; the values are `calc()` from existing tokens, so they track size changes and sit off the 8pt grid on purpose (row E was the on-grid alternative). Tertiary keeps the base padding, since it draws no curve. Scope is Button only; SegmentedControl and Stepper were offered and not chosen.
+- **Proof:** measured in the showcase at 1440 and 375: heights unchanged (46, 34); icon side room equals top room (16 / 16 lg, 11 / 11 sm) on primary, secondary, destructive, disabled and loading; a no-arrow clone reads 28.94 both sides; no button overflows at 375.
+- **Not in this change:** the SCDS Figma library Button set (`9:438`) still has 24 / 16 padding; Code Connect and the sc-tune record 2026-10-07-1418 still describe the old padding.
+
 ### 2026-12-05: a control press scale joins the ladder: `pressControl` 0.96
 
 **Status:** Accepted. Token addition; the value is Levi's (studio-pm experience recommendations, section 6, 2026-12-04: "Scale to 0.96 on press and spring back on release, on every button that lacks it today").
