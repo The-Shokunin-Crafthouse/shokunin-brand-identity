@@ -5,7 +5,7 @@
 # Design Token Map — The Shokunin Crafthouse · Brand Identity
 
 **Generated** from `tokens/primitives.json` + `tokens/semantic.json`.
-**Source fingerprint:** `e62abbc69b3b` · **198 primitives · 379 semantic tokens.**
+**Source fingerprint:** `2a42142fe3f0` · **199 primitives · 380 semantic tokens.**
 
 > **This file is a mirror, not the source.** `tokens/*.json` is upstream; this document and the Figma
 > library are generated from / synced to it. It previously claimed the opposite — that both were
@@ -449,6 +449,7 @@ primitives directly. Surfaced here for traceability.
 |---|---|---|---|
 | `motion/scale/pressButton` | `--sc-p-motion-scale-press-button` | `0.985` | Button press scale · 0.985. |
 | `motion/scale/pressTap` | `--sc-p-motion-scale-press-tap` | `0.92` | Tap target press scale · 0.92. |
+| `motion/scale/pressControl` | `--sc-p-motion-scale-press-control` | `0.96` | Control press scale · 0.96. |
 | `motion/scale/pressCard` | `--sc-p-motion-scale-press-card` | `0.995` | Card press scale · 0.995. |
 | `motion/scale/recedeBoard` | `--sc-p-motion-scale-recede-board` | `0.98` | Board recede scale · 0.98. |
 
@@ -900,6 +901,7 @@ channel-triplet primitives) rather than an alias to a single primitive.
 | `motion/press/duration` | `--sc-motion-press-duration` | `motion/duration/press` | `160ms` | `motion/duration/press` | `160ms` | Sprint 4 addition · press/release scale (160ms). |
 | `motion/press/easing` | `--sc-motion-press-easing` | `motion/easing/outStrong` | `cubic-bezier(0.23, 1, 0.32, 1)` | `motion/easing/outStrong` | `cubic-bezier(0.23, 1, 0.32, 1)` | Sprint 4 addition · strong quint-out · press feedback. |
 | `motion/press/scale` | `--sc-motion-press-scale` | `motion/scale/pressButton` | `0.985` | `motion/scale/pressButton` | `0.985` | Sprint 4 addition · button press scale (0.985). |
+| `motion/press/control/scale` | `--sc-motion-press-control-scale` | `motion/scale/pressControl` | `0.96` | `motion/scale/pressControl` | `0.96` | Control press scale (0.96). |
 | `motion/press/card/scale` | `--sc-motion-press-card-scale` | `motion/scale/pressCard` | `0.995` | `motion/scale/pressCard` | `0.995` | Card press scale (0.995). |
 | `motion/press/release/duration` | `--sc-motion-press-release-duration` | `motion/duration/pressRelease` | `220ms` | `motion/duration/pressRelease` | `220ms` | Sprint 5 addition · Drams #6 press-spring · release-phase duration (220ms). |
 | `motion/press/release/easing` | `--sc-motion-press-release-easing` | `motion/easing/springOut` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | `motion/easing/springOut` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Sprint 5 addition · Drams #6 press-spring · release-phase easing, a cubic-bezier CSS approximation of a k400/d25 spring (y > 1 overshoot). |

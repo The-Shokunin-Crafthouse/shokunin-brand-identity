@@ -1022,6 +1022,14 @@
         "$description": "Sprint 4 addition · button press scale (0.985). Subtle confirmation.",
         "$extensions": { "modes": { "light": "{motion.scale.pressButton}", "dark": "{motion.scale.pressButton}" } }
       },
+      "control": {
+        "scale": {
+          "$type": "number",
+          "$value": "{motion.scale.pressControl}",
+          "$description": "Control press scale (0.96). A small app control presses in further than a button's 0.985 so the press reads at icon size. Presses on press.duration and press.easing; releases on press.release, whose overshoot is the spring back. Reduce Motion: no scale, the colour change only.",
+          "$extensions": { "modes": { "light": "{motion.scale.pressControl}", "dark": "{motion.scale.pressControl}" } }
+        }
+      },
       "card": {
         "scale": {
           "$type": "number",
