@@ -3032,3 +3032,17 @@ Levi: the trailing arrow uses Phosphor's bold weight, not regular. Code: `ArrowR
 - **Change:** all 30 variants have a fixed height of 46 large and 34 small, with the content centred. The block padding stays bound to its variable. The side padding is: primary and secondary 29.94 / 16 large and 20.65 / 11 small; tertiary 25 / 25 large and 17 / 17 small. The focus ring sits 3px outside the frame on every side. The set frame grew to contain the variants (1051 × 490).
 - **Proof:** a read-back of all 30 variants. Each matches the code measurement in the 2026-12-03 entry: the arrow sits 16 from the side and 16 from the top on large buttons, and 11 and 11 on small ones. The label starts at 29.94 or 20.65. No variants overlap. A screenshot of the set showed no clipping.
 - **Claude's calls (reversible):** the height is a fixed number, because code has no height token: the height comes from the label leading, the block padding and the border. The tertiary side padding is now unbound too, so that one rule covers all 30 variants.
+
+### 2026-12-07: the Figma Button set gets an Icon axis
+
+**Status:** Accepted. Levi said "Yes, add it" on 2026-12-07, in answer to "Add an Icon=None variant to the Figma Button set?".
+**Slug:** button-figma-icon-axis
+
+- **Context:** the `Show Icon` boolean could hide the arrow but could not change the padding. A hidden arrow left the icon-side padding (16 / 11) beside the label.
+- **Decision:** Button set `9:438` has a new variant property, `Icon`, with two values. `Trailing` is the default and holds the 30 variants that already existed, renamed. `None` holds 30 new variants: the arrow is removed, and both ends use the label-side padding (29.94 large, 20.65 small; tertiary 25 / 17). The set now has 60 variants. The `None` block sits 560 below the `Trailing` block, in the same columns.
+- **Claude's calls (reversible):**
+  - `Show Icon` is deleted, so one property sets the arrow. Two controls could disagree (`Icon=Trailing` with `Show Icon` off). Before the delete, the two Button instances in the library file were checked, and neither had `Show Icon` off.
+  - The arrow's `INSTANCE_SWAP` property is renamed from `Icon` to `Glyph`, so it does not share a name with the new variant property.
+  - Code Connect maps `arrow` from `Icon` (`Trailing` true, `None` false), in place of `Show Icon`. `npm run figma:parse` passes.
+- **Proof:** a read-back of all 60 variants. `None` variants have the label 29.94 / 20.65 from both edges (17 / 25 for tertiary), which is the code measurement "a no-arrow clone reads 28.94 both sides" plus the 1px border. `Trailing` variants are unchanged. No variants overlap. The default variant is still Large, Primary, Trailing, Default. A screenshot of the set showed no clipping.
+- **Named here, not fixed here:** a Button instance in another file that set `Show Icon` off shows the arrow again after it accepts the library update. Set it to `Icon=None`. Only the library file was checked.
