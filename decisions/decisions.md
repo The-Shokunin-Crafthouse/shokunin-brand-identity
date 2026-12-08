@@ -2975,3 +2975,15 @@ Levi: the trailing arrow uses Phosphor's bold weight, not regular. Code: `ArrowR
 - **Proof:** a read-back of the variants after the write. The icon's gap to the side equals its gap to the top (15 / 15 large, 10 / 10 small), so the arrow sits centred in the cap. The label starts at 28.94 or 19.65. The focus ring stretches with the narrower frame (117 to 112.94 large, 92 to 89.65 small).
 - **Claude's calls (reversible):** the left and right padding is unbound from `space/component/padding/inline/button-*`. A Figma variable cannot hold the code's `calc()`, and Figma variables are generated from the token JSON only, so no Figma-only variable was added. The set description records the rule and the values.
 - **Named here, not fixed here:** the set's `Show Icon` boolean cannot change padding. An instance that hides the arrow keeps 15 / 10 on that side and must be set to the label-side value by hand. Figma frames are 44 / 32 high with the stroke inside; code renders 46 / 34 with the border outside. That gap is older than this change. The icon-side value matches either way, because both pills use R − icon/2 measured from the outer edge.
+
+### 2026-12-07: the Figma Button set matches the code's border box
+
+**Status:** Accepted. Follow-through on the 2026-12-05 entry, which named the height gap as not fixed. No new decision by Levi.
+**Slug:** button-figma-border-box
+**Supersedes:** the side values in the 2026-12-05 entry (28.94 / 15 and 19.65 / 10).
+
+- **Context:** Figma draws the 1px border inside the frame. Code draws it outside the padding. The Figma set was 44 / 32 high; code renders 46 / 34.
+- **Rule:** every Figma padding value in Button set `9:438` is the code value plus the border width.
+- **Change:** all 30 variants have a fixed height of 46 large and 34 small, with the content centred. The block padding stays bound to its variable. The side padding is: primary and secondary 29.94 / 16 large and 20.65 / 11 small; tertiary 25 / 25 large and 17 / 17 small. The focus ring sits 3px outside the frame on every side. The set frame grew to contain the variants (1051 × 490).
+- **Proof:** a read-back of all 30 variants. Each matches the code measurement in the 2026-12-03 entry: the arrow sits 16 from the side and 16 from the top on large buttons, and 11 and 11 on small ones. The label starts at 29.94 or 20.65. No variants overlap. A screenshot of the set showed no clipping.
+- **Claude's calls (reversible):** the height is a fixed number, because code has no height token: the height comes from the label leading, the block padding and the border. The tertiary side padding is now unbound too, so that one rule covers all 30 variants.
