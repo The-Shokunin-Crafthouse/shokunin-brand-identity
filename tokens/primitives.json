@@ -396,6 +396,26 @@
       "$value": "0 0 0",
       "$description": "Channel triplet (sRGB) of utility.black (#000000) for rgb()/rgba() composition. Added 2026-10-08 for the dark-tone Card glass tints in dark mode: rgb(var(--sc-p-color-black-rgb) / <alpha>)."
     },
+    "tealRgb": {
+      "$type": "color",
+      "$value": "3 142 147",
+      "$description": "Channel triplet (sRGB) of teal.500 (#038E93) for rgb() composition. Added 2026-12-07 so the selected tint is teal plus an opacity step, not an 8-digit hex."
+    },
+    "shadeWarmRgb": {
+      "$type": "color",
+      "$value": "100 91 79",
+      "$description": "Channel triplet (sRGB) of the warm cast-shadow brown (#645B4F) that the light-mode key, plate and glass shadows carried as raw channels. Named 2026-12-07; the value is unchanged."
+    },
+    "highlightWarmRgb": {
+      "$type": "color",
+      "$value": "253 250 246",
+      "$description": "Channel triplet (sRGB) of the warm key highlight (#FDFAF6) on light-mode key shadows. Named 2026-12-07; the value is unchanged."
+    },
+    "highlightCoolRgb": {
+      "$type": "color",
+      "$value": "219 235 255",
+      "$description": "Channel triplet (sRGB) of the cool key highlight (#DBEBFF) on dark-mode key shadows. Named 2026-12-07; the value is unchanged."
+    },
     "focusRing": {
       "$description": "Dedicated focus-ring color · OFF the brand (teal) band and off every status hue — focus-ring-token. Cool-neutral, AA+++ on every ground its mode touches. Replaces routing :focus through the old vermilion accent.",
       "light": {
@@ -961,5 +981,23 @@
     "opacity": {
       "recedeBoard": { "$type": "number", "$value": 0.6, "$description": "Board recede opacity · 0.6. The surface behind a sheet dims toward the page ground while the sheet is up (studio-pm ADR-074 §25, ADR-080)." }
     }
+  },
+  "opacity": {
+    "$description": "The opacity scale, added 2026-12-07 (decisions: 'See-through colour gets a scale'). The only strengths a new see-through colour or dim may use. A colour is still authored as rgb(var(--sc-p-color-*-rgb) / A) with A written as a number, because the Swift, light and Figma scripts read that number; scripts/verify-alpha.mjs holds A to this scale. Values tuned by eye in sc-tune (glass, input wells, key shades, shadows, the dark divider trio) keep their exact numbers and are listed in that script by family.",
+    "4": { "$type": "number", "$value": 0.04, "$description": "4% · Faintest wash." },
+    "6": { "$type": "number", "$value": 0.06, "$description": "6% · Subtle divider (light)." },
+    "8": { "$type": "number", "$value": 0.08, "$description": "8% · Hover wash." },
+    "10": { "$type": "number", "$value": 0.10, "$description": "10% · Default divider (light); selected tint." },
+    "12": { "$type": "number", "$value": 0.12, "$description": "12% · Soft tint." },
+    "16": { "$type": "number", "$value": 0.16, "$description": "16% · Strong divider (light)." },
+    "20": { "$type": "number", "$value": 0.20, "$description": "20% · Light veil." },
+    "24": { "$type": "number", "$value": 0.24, "$description": "24% · Veil." },
+    "32": { "$type": "number", "$value": 0.32, "$description": "32% · Heavy veil." },
+    "40": { "$type": "number", "$value": 0.40, "$description": "40% · Dim." },
+    "50": { "$type": "number", "$value": 0.50, "$description": "50% · Half." },
+    "60": { "$type": "number", "$value": 0.60, "$description": "60% · Disabled and loading dim; media scrim." },
+    "70": { "$type": "number", "$value": 0.70, "$description": "70% · Heavy scrim." },
+    "80": { "$type": "number", "$value": 0.80, "$description": "80% · Near solid." },
+    "90": { "$type": "number", "$value": 0.90, "$description": "90% · Almost solid." }
   }
 }

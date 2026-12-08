@@ -170,9 +170,9 @@ public enum SCDS {
     public static let primitivesVersion = "0.1.0"
     public static let semanticVersion = "0.1.0"
     public static let sourceGenerated = "2026-05-26"
-    public static let primitivesHash = "7c99c80db1f95853"
-    public static let semanticHash = "c1015ef5b82cbfd7"
-    public static let tokenCount = 380
+    public static let primitivesHash = "0f16fdaa6edac4a0"
+    public static let semanticHash = "eee81cb191714a40"
+    public static let tokenCount = 383
   }
 
   // MARK: - Color
@@ -287,6 +287,12 @@ public enum SCDS {
         dark:  (0.913725, 0.921569, 0.933333, 1)
     )
 
+    /// `color.scrim.media`
+    public static let scrimMedia = SwiftUI.Color.scdsDynamic(
+        light: (0, 0, 0, 0.6),
+        dark:  (0, 0, 0, 0.6)
+    )
+
     /// `color.divider.subtle`
     public static let dividerSubtle = SwiftUI.Color.scdsDynamic(
         light: (0.101961, 0.094118, 0.082353, 0.06),
@@ -331,8 +337,8 @@ public enum SCDS {
 
     /// `color.interactive.selected`
     public static let interactiveSelected = SwiftUI.Color.scdsDynamic(
-        light: (0.011765, 0.556863, 0.576471, 0.101961),
-        dark:  (0.011765, 0.556863, 0.576471, 0.101961)
+        light: (0.011765, 0.556863, 0.576471, 0.1),
+        dark:  (0.011765, 0.556863, 0.576471, 0.1)
     )
 
     /// `color.interactive.active`
@@ -1869,6 +1875,17 @@ public enum SCDS {
 
     /// `motion.card.pressScale`
     public static let cardPressScale: CGFloat = 0.985
+  }
+
+  // MARK: - Opacity
+
+  /// Whole-element dims for states. Never a way to quiet text.
+  public enum Opacity {
+    /// `opacity.disabled`
+    public static let disabled: CGFloat = 0.6
+
+    /// `opacity.loading`
+    public static let loading: CGFloat = 0.6
   }
 
   // MARK: - Shadow

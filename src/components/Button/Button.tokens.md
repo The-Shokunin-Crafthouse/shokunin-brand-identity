@@ -44,7 +44,7 @@ Any child other than the label counts as an end icon, at either end. Tertiary dr
 | State | Tokens |
 |---|---|
 | `disabled` | `--sc-color-text-disabled`, fill `--sc-color-surface-sunk`, transparent border (fill-only, no stroke frame), `box-shadow: none`, `cursor: not-allowed`. Cross-variant. |
-| `loading` | label opacity 0.6; `WorkingMark` replaces the arrow at `--sc-size-button-icon-lg` / `-sm` (its 1600ms beat is a WorkingMark constant, see `WorkingMark.tokens.md`). The click handler is removed. |
+| `loading` | label at `--sc-opacity-loading` (0.6); `WorkingMark` replaces the arrow at `--sc-size-button-icon-lg` / `-sm` (its 1600ms beat is a WorkingMark constant, see `WorkingMark.tokens.md`). The click handler is removed. |
 | `focus` | `:focus-visible` styled ring · `--sc-color-border-focus` at `--sc-border-width-focus`, `--sc-border-focus-offset`. Secondary additionally shifts fill + turns its label teal. |
 
 ## The press-spring (Drams #6 · Pushin' Click Button)

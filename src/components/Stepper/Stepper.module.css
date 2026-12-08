@@ -132,7 +132,7 @@
 /* Disabled: the whole control dims to 0.6 (Levi, 2026-10-07) and the
    material goes flat underneath it. */
 .disabled {
-  opacity: 0.6;
+  opacity: var(--sc-opacity-disabled);
 }
 .disabled.stepper {
   box-shadow: none;
