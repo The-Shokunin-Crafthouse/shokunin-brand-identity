@@ -3020,3 +3020,15 @@ Levi: the trailing arrow uses Phosphor's bold weight, not regular. Code: `ArrowR
   - The opacity variables carry no scopes, as the generator emits them. Figma's layer opacity reads 0 to 100 and these hold 0 to 1, so binding one to a layer would be wrong by a factor of 100.
   - The generated call lists every syncable library name to report what the library lacks. That list was left out of this call to keep it small, so this run gives no library-wide `absent` report.
 - **Named here, not fixed here:** no master is bound to the new variables. `color/interactive/selected` keeps the scopes it had (text fill, stroke), which differ from the generator's (frame and shape fill); the call does not change scopes on a variable that exists. If the library is published to other files, the new variables reach them at the next publish.
+
+### 2026-12-07: the Figma Button set matches the code's border box
+
+**Status:** Accepted. Follow-through on the 2026-12-05 entry, which named the height gap as not fixed. No new decision by Levi.
+**Slug:** button-figma-border-box
+**Supersedes:** the side values in the 2026-12-05 entry (28.94 / 15 and 19.65 / 10).
+
+- **Context:** Figma draws the 1px border inside the frame. Code draws it outside the padding. The Figma set was 44 / 32 high; code renders 46 / 34.
+- **Rule:** every Figma padding value in Button set `9:438` is the code value plus the border width.
+- **Change:** all 30 variants have a fixed height of 46 large and 34 small, with the content centred. The block padding stays bound to its variable. The side padding is: primary and secondary 29.94 / 16 large and 20.65 / 11 small; tertiary 25 / 25 large and 17 / 17 small. The focus ring sits 3px outside the frame on every side. The set frame grew to contain the variants (1051 × 490).
+- **Proof:** a read-back of all 30 variants. Each matches the code measurement in the 2026-12-03 entry: the arrow sits 16 from the side and 16 from the top on large buttons, and 11 and 11 on small ones. The label starts at 29.94 or 20.65. No variants overlap. A screenshot of the set showed no clipping.
+- **Claude's calls (reversible):** the height is a fixed number, because code has no height token: the height comes from the label leading, the block padding and the border. The tertiary side padding is now unbound too, so that one rule covers all 30 variants.
