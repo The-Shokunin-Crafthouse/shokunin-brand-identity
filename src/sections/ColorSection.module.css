@@ -212,6 +212,60 @@
 .tokDim { color: var(--sc-color-text-secondary); }
 .tierArrow { flex: 0 0 auto; min-width: var(--sc-p-space-24); text-align: center; font: var(--sc-font-text-body-lead); color: var(--sc-color-text-disabled); }
 
+/* ── See-through: the opacity scale ──────────────────────── */
+/* Added 2026-12-07. Separated by space and fill only: no rule above the
+ * chapter, no stripe on the notes. Each column draws one step of the scale
+ * over two grounds, so the ground showing through is the demonstration. */
+.alphaChapter { padding-top: var(--sc-space-layout-stack-lg); margin-top: var(--sc-space-layout-stack-lg); }
+.alphaScale {
+  --alpha-base: var(--sc-p-color-ink-rgb);
+  display: grid; grid-template-columns: repeat(15, minmax(0, 1fr));
+  border-radius: var(--sc-radius-control); overflow: hidden;
+}
+:global([data-theme="dark"]) .alphaScale { --alpha-base: var(--sc-p-color-white-rgb); }
+.alphaCol { display: flex; flex-direction: column; min-width: 0; }
+.alphaGround { display: block; height: var(--sc-p-space-64); }
+.alphaGroundA { background: var(--sc-color-surface-raised); }
+.alphaGroundB { background: var(--sc-color-surface-sunk); }
+.alphaFill { display: block; height: 100%; background: rgb(var(--alpha-base) / var(--alpha)); }
+.alphaLabel {
+  font: var(--sc-font-text-mono-chrome); letter-spacing: 0; text-align: center;
+  color: var(--sc-color-text-secondary);
+  padding-block: var(--sc-space-component-gap-md);
+  background: var(--sc-color-surface-page);
+}
+
+.alphaRoles {
+  display: flex; flex-direction: column; gap: var(--sc-space-component-gap-lg);
+  padding: var(--sc-space-component-padding-lg);
+  border-radius: var(--sc-radius-control);
+  background: var(--sc-color-surface-raised);
+}
+.alphaRole {
+  display: grid; align-items: center; column-gap: var(--sc-space-component-gap-lg); row-gap: var(--sc-space-component-gap-sm);
+  grid-template-columns: var(--sc-p-space-48) minmax(0, 8em) minmax(0, 1.2fr) minmax(0, 1.6fr);
+}
+.alphaChip {
+  display: block; width: var(--sc-p-space-48); height: var(--sc-p-space-32);
+  border-radius: var(--sc-radius-control); overflow: hidden;
+  background: var(--sc-color-surface-page);
+}
+.alphaChipFill { display: block; width: 100%; height: 100%; }
+.alphaChipDim { display: block; width: 100%; height: 100%; background: var(--sc-color-text-primary); }
+.alphaRoleName { font: var(--sc-font-text-body-dense); color: var(--sc-color-text-primary); }
+.alphaRoleJob { font: var(--sc-font-text-caption); color: var(--sc-color-text-secondary); }
+@container chapter (max-width: 640px) {
+  .alphaRole { grid-template-columns: var(--sc-p-space-48) minmax(0, 1fr); }
+  .alphaRole > :nth-child(n + 3) { grid-column: 2; }
+}
+
+.alphaNotes {
+  display: flex; flex-direction: column; gap: var(--sc-space-layout-stack-md);
+  margin-top: var(--sc-space-layout-stack-md);
+}
+.alphaNote { font: var(--sc-font-text-mono-caption); color: var(--sc-color-text-secondary); }
+.alphaNote b { display: block; color: var(--sc-color-text-primary); font-weight: var(--sc-p-font-weight-medium); margin-bottom: var(--sc-space-component-gap-sm); }
+
 /* ── Checker ─────────────────────────────────────────────── */
 .checker {border-radius: var(--sc-radius-control); overflow: hidden; background: var(--sc-color-surface-raised); }
 .checkerTop { display: grid; grid-template-columns: 1fr; }
@@ -283,10 +337,10 @@
 @media (min-width: 1280px) {
   .heroTitle { font: var(--sc-font-text-display-lg); letter-spacing: var(--sc-font-text-display-lg-letter-spacing); }
   .statusRow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .chapter {
+  .chapter, .alphaChapter {
     display: grid;
     grid-template-columns: minmax(0, var(--col-content)) var(--sc-p-space-32) var(--col-gutter);
   }
   .chapterHead, .chapterBody { grid-column: 1; }
-  .gutter { grid-column: 3; margin-top: 0; }
+  .gutter, .alphaNotes { grid-column: 3; margin-top: 0; }
 }
