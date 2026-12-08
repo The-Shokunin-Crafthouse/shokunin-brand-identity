@@ -2976,6 +2976,51 @@ Levi: the trailing arrow uses Phosphor's bold weight, not regular. Code: `ArrowR
 - **Claude's calls (reversible):** the left and right padding is unbound from `space/component/padding/inline/button-*`. A Figma variable cannot hold the code's `calc()`, and Figma variables are generated from the token JSON only, so no Figma-only variable was added. The set description records the rule and the values.
 - **Named here, not fixed here:** the set's `Show Icon` boolean cannot change padding. An instance that hides the arrow keeps 15 / 10 on that side and must be set to the label-side value by hand. Figma frames are 44 / 32 high with the stroke inside; code renders 46 / 34 with the border outside. That gap is older than this change. The icon-side value matches either way, because both pills use R − icon/2 measured from the outer edge.
 
+### 2026-12-07: See-through colour gets a scale, named base colours and a guard
+
+**Status:** Accepted. Levi approved the plan and chose "keep them exact" for his tuned values (chat, 2026-12-07).
+**Slug:** alpha-system
+**Builds on:** the 2026-06-22 entry (divider hierarchy via channel-triplet tokens). It does not replace it.
+
+- **Context:** the tokens already used see-through colour in about 110 places, built the right way (a base triplet plus a strength). Nothing governed the strengths: 34 different values were typed by hand. Four colours were typed as raw channels inside shadows 41 times (`0 0 0`, `100 91 79`, `253 250 246`, `219 235 255`). `color.interactive.selected` was the 8-digit hex `#038E931A`. The disabled and loading dim (0.6) was typed in three component stylesheets.
+- **Decision:**
+  1. **An opacity scale.** New primitive group `opacity`: 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 50, 60, 70, 80, 90. A new see-through colour or dim uses a step.
+  2. **Named base colours.** New primitives `color.tealRgb`, `color.shadeWarmRgb`, `color.highlightWarmRgb`, `color.highlightCoolRgb`. Every raw-channel shadow colour now names one of these or `color.blackRgb`.
+  3. **Levi's tuned values keep their exact numbers** (his call): every shadow, Card glass, the Input wells, the key and indicator shades. The dark divider trio (5 / 9 / 15) also stays; it sits one point under the light trio on purpose.
+  4. **Three new semantic tokens:** `color.scrim.media` (black at 60%), `opacity.disabled` and `opacity.loading` (both `opacity.60`). Switch, Stepper and the Button loading label read them.
+  5. **A guard.** `scripts/verify-alpha.mjs` joins `npm run tokens:verify`: strengths are on the scale or in a named tuned family; no raw channels or 8-digit hex in semantic values; no typed opacity or see-through colour in component CSS; the media scrim is measured to keep white text at AA over white media.
+- **Claude's calls (reversible):**
+  - *The strength stays a number in the colour string* (`/ 0.10`, not `/ var(--sc-p-opacity-10)`). The Swift export, the light check and the Figma sync all read that number, and tokens-to-swift states "two authored colour forms, and no third". The guard holds the number to the scale instead. Cost: moving a scale step does not move the colours that use it.
+  - *No overlay scrim.* The plan named one. The system has no dialog component, and it dims the surface behind a sheet with `motion.recede.opacity` rather than drawing a veil. Only the media scrim was added.
+  - *The media scrim is derived, not tuned:* 60% is the first step that keeps white text at 4.5:1 over pure white media (it reads 5.74:1; 50% reads under 4.5:1).
+  - *Tuned families are listed by path in the guard*, so an sc-tune apply (procedure D) is not blocked. A family with no off-scale value left is reported for removal.
+  - *The new Color page chapter carries no eyebrow, no top rule and no left stripe* (Levi's standing rules). The five older chapters still carry theirs; that is scds-v2 Phase 2 and 3 work.
+- **Proof:**
+  - Every custom property in `tokens.css` was resolved to its final value, light and dark, before and after: 1,796 identical, 2 changed, 44 new. The 2 are `color.interactive.selected` (teal at 0.1020 became 0.1000 in each mode; the hex `1A` was a rounding of 10%).
+  - `SCDSTokens.swift`: no shadow or colour value moved except that selected tint. Added `scrimMedia` and an `Opacity` enum.
+  - `tokens:verify`, `tokens:map:check`, `tokens:swift:check`, `components:index:check`, `test:scripts` and `build` pass (11 new tests for the guard, 1 for the light check). A typed `opacity: 0.6` planted in Switch fails the guard and was restored.
+  - The selected tint reads 1.11:1 against the light page and 1.10:1 against the dark page, so one strength serves both modes.
+- **Named here, not fixed here:**
+  - The Figma SCDS library has none of the new variables; the parity report reads them as code-only until the next library sync.
+  - The guard covers `src/components`. Five typed opacities remain in `src/sections` (the reference site's own pages).
+  - studio-memory's sc-hygiene drift checker does not yet flag typed see-through values in other products.
+  - studio-pm vendors `SCDSTokens.swift`; it picks up the `Opacity` enum and `scrimMedia` at its next vendor step.
+- **Alternatives considered:** snapping every tuned value to the scale (rejected by Levi: it would undo values he set by eye); snapping only shadows (offered, not chosen); 8-digit hex primitives per strength (rejected on 2026-06-22 and again here: a baked colour cannot be re-tinted or read by the light check).
+
+### 2026-12-07 amendment: the see-through colour tokens are in the Figma library
+
+**Status:** Accepted. Closes the first "named here, not fixed here" row of the entry above.
+
+- **Done:** one `use_figma` call on the SCDS library (`0zVoxaLJQkjHENYJlQk1VT`), built from `scripts/tune-figma-sync.mjs --tokens`, after PR 142 merged. It created 18 variables and updated 1; nothing was reported missing.
+  - Primitives: `opacity/4` to `opacity/90` (15, FLOAT, 0 to 1).
+  - Semantic: `color/scrim/media` (black at 60%, both modes), `opacity/disabled` and `opacity/loading` (both alias `Primitives:opacity/60`).
+  - Updated: `color/interactive/selected`, alpha 0.10196 to 0.1 in both modes.
+- **Left as they were:** the effect styles. No shadow value moved, so none was rewritten. The four new channel triplets are code-only, as every triplet is.
+- **Claude's calls (reversible):**
+  - The opacity variables carry no scopes, as the generator emits them. Figma's layer opacity reads 0 to 100 and these hold 0 to 1, so binding one to a layer would be wrong by a factor of 100.
+  - The generated call lists every syncable library name to report what the library lacks. That list was left out of this call to keep it small, so this run gives no library-wide `absent` report.
+- **Named here, not fixed here:** no master is bound to the new variables. `color/interactive/selected` keeps the scopes it had (text fill, stroke), which differ from the generator's (frame and shape fill); the call does not change scopes on a variable that exists. If the library is published to other files, the new variables reach them at the next publish.
+
 ### 2026-12-07: the Figma Button set matches the code's border box
 
 **Status:** Accepted. Follow-through on the 2026-12-05 entry, which named the height gap as not fixed. No new decision by Levi.

@@ -236,7 +236,7 @@
 }
 
 /* --- Loading ------------------------------------------------------ */
-.loading .label { opacity: 0.6; }
+.loading .label { opacity: var(--sc-opacity-loading); }
 
 /* Loading mark — the studio's WorkingMark, at the arrow's size. Two
    classes so it wins over WorkingMark's own size class. */

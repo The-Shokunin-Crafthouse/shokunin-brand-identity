@@ -87,8 +87,9 @@ export function classify(color) {
   if (color === 'transparent') return { tone: null, alpha: 0 };
   const a = color.match(/\/\s*([\d.]+)\s*\)\s*$/);
   const alpha = a ? parseFloat(a[1]) : 1;
-  if (/ink-rgb|black-rgb/.test(color)) return { tone: 'shade', alpha };
-  if (/white-rgb/.test(color)) return { tone: 'highlight', alpha };
+  // Named base colours carry their tone in the name (shade-*-rgb, highlight-*-rgb).
+  if (/ink-rgb|black-rgb|shade-[a-z-]*rgb/.test(color)) return { tone: 'shade', alpha };
+  if (/white-rgb|highlight-[a-z-]*rgb/.test(color)) return { tone: 'highlight', alpha };
   const rgb = color.match(/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/);
   if (rgb) return { tone: lum(+rgb[1], +rgb[2], +rgb[3]) > 0.5 ? 'highlight' : 'shade', alpha };
   return { tone: null, alpha };

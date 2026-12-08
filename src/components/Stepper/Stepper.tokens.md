@@ -38,7 +38,7 @@ Physical since record Stepper 2026-10-07-1847 concept A (Levi), applied 2026-10-
 | Focus | `:focus-visible` | ring: `--sc-color-border-focus` |
 | Active / pressed (incl. held-repeat) | `:active:not(:disabled)` | face `key-pressed`, glyph `key-pressed-ink`, shadow `key-pressed`, key 0.985, glyph 0.85 |
 | Disabled (at bound) | native `:disabled` | flat: no face, shade or lift; glyph `text-disabled` |
-| Disabled (control) | `disabled` prop | whole control at 0.6; pill recess off |
+| Disabled (control) | `disabled` prop | whole control at `--sc-opacity-disabled` (0.6); pill recess off |
 
 ## Hold-to-repeat
 

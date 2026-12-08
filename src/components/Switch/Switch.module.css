@@ -181,7 +181,7 @@
 }
 .input:disabled ~ .track .thumb {
   box-shadow: none;
-  opacity: 0.6; /* matches Stepper's disabled dim */
+  opacity: var(--sc-opacity-disabled); /* the same dim as Stepper */
 }
 .input:disabled ~ .track .glyphs {
   visibility: hidden;

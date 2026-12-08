@@ -98,3 +98,14 @@ test('only the mode that aliases the exempt token is excused', () => {
   assert.equal(f.length, 1);
   assert.match(f[0], /shadow\.card\.hover \(dark\).*diagonal/);
 });
+
+test('a named shade or highlight base colour is graded like ink and white', () => {
+  const SHADE = 'rgb(var(--sc-p-color-shade-warm-rgb) / 0.50)';
+  const LIT = 'rgb(var(--sc-p-color-highlight-cool-rgb) / 0.17)';
+  const ok = checkLight({ semantic: tree({ key: shadow(`2px 2px 6px 0 ${SHADE}, -1px -1px 1px 1px ${LIT}`) }), css: [], exempt: [] });
+  assert.deepEqual(ok, []);
+  const bad = checkLight({ semantic: tree({ key: shadow(`-2px -2px 6px 0 ${SHADE}`) }), css: [], exempt: [] });
+  assert.match(bad[0], /shade.*135/);
+  const wrong = checkLight({ semantic: tree({ key: shadow(`2px 2px 1px 0 ${LIT}`) }), css: [], exempt: [] });
+  assert.match(wrong[0], /highlight.*315/);
+});

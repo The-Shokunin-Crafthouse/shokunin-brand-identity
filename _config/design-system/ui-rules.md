@@ -29,6 +29,17 @@ Directive rules for UI produced in this project. These are not preferences. They
 - AA minimum on body copy. AAA on legal and disclosure text.
 - Start monochromatic. Add accents late. Three colors is usually one too many.
 
+### See-through colour (2026-12-07)
+
+- A see-through colour is a named base colour plus a strength: `rgb(var(--sc-p-color-*-rgb) / A)`. No raw channels, no 8-digit hex.
+- A new strength is a step on the opacity scale (`opacity.4` to `opacity.90`). Values tuned by eye in sc-tune (glass, input wells, key shades, shadows, the dark divider trio) keep their exact numbers.
+- Text, icons, surfaces, the focus ring and hover or pressed fills stay solid. Their contrast must hold on any ground.
+- Text on a see-through surface is graded over the worst ground that can sit behind it, with the layers flattened first (learnings #338, #381).
+- A see-through fill never sits on another see-through fill. Glass is the one exception, and it carries its own tokens.
+- A whole-element dim reads `--sc-opacity-disabled` or `--sc-opacity-loading`. A dim is for a state, never for quieter text.
+- White text over a photo or video sits on `--sc-color-scrim-media`.
+- `npm run tokens:verify` enforces the first, second, sixth and seventh rules (`scripts/verify-alpha.mjs`).
+
 ## Spacing
 
 - 8pt scale default; 4pt for dense surfaces. All spacing comes from tokens.

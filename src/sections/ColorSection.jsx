@@ -5,6 +5,8 @@
  * chapters (warm-gray ladder, teal signal, status row, three-tier
  * resolution, interactive contrast checker) with right-gutter
  * annotations.
+ * A sixth chapter, the opacity scale, was added in code on 2026-12-07 and
+ * is not in the Sandbox page.
  *
  * No hex literal appears in this file. Swatches paint via var(--sc-*)
  * token references; the contrast checker resolves those tokens to
@@ -19,6 +21,15 @@ import { Metabar, ChapterEyebrow } from './_kit/Editorial.jsx';
 import styles from './ColorSection.module.css';
 
 // Slash separator — always lighter than adjacent text per design rule.
+// The opacity scale (primitives `opacity.*`) and the roles that draw from it.
+const ALPHA_STEPS = [4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 50, 60, 70, 80, 90];
+const ALPHA_ROLES = [
+  { name: 'Divider', token: '--sc-color-divider-default', job: 'Separates content on any surface.' },
+  { name: 'Selected', token: '--sc-color-interactive-selected', job: 'Teal at 10% behind the chosen option.' },
+  { name: 'Media scrim', token: '--sc-color-scrim-media', job: 'Keeps white text readable over any photo or video.' },
+  { name: 'Disabled', token: '--sc-opacity-disabled', job: 'Dims a whole control that cannot be used.', dim: true },
+];
+
 function Slash() { return <span className={styles.slash}> / </span>; }
 // Split a string on '·' or '/' and render each separator as a Slash.
 function withSlash(str) {
@@ -321,6 +332,44 @@ export function ColorSection() {
         <aside className={styles.gutter}>
           <Annotation title="Dark mode">Only the middle column remaps. Primitives are values; semantics are roles; the role changes its source by theme, the component never knows.</Annotation>
           <Annotation title="Why the prefix">--sc-p-* is primitive. --sc-* is semantic. The -p- is the only cue you need to know you are reaching past the system.</Annotation>
+        </aside>
+      </section>
+
+      {/* SEE-THROUGH · the opacity scale. Added 2026-12-07; carries no eyebrow, no rule and no stripe. */}
+      <section className={styles.alphaChapter}>
+        <div className={styles.chapterHead}>
+          <h2 className={styles.chapterTitle}>Fifteen strengths. Nothing in between.</h2>
+          <p className={styles.premise}>A see-through colour is a solid colour and a strength. The solid comes from the palette. The strength comes from this scale. A divider, a tint or a veil picks a step. It does not invent one.</p>
+        </div>
+        <div className={styles.chapterBody}>
+          <div className={styles.alphaScale} role="img" aria-label="The opacity scale, 4 to 90 percent, drawn over a light ground and a dark ground">
+            {ALPHA_STEPS.map((n) => (
+              <div key={n} className={styles.alphaCol} style={{ '--alpha': `var(--sc-p-opacity-${n})` }}>
+                <span className={`${styles.alphaGround} ${styles.alphaGroundA}`}><span className={styles.alphaFill} /></span>
+                <span className={`${styles.alphaGround} ${styles.alphaGroundB}`}><span className={styles.alphaFill} /></span>
+                <span className={styles.alphaLabel}>{n}</span>
+              </div>
+            ))}
+          </div>
+          <div className={styles.alphaRoles}>
+            {ALPHA_ROLES.map((r) => (
+              <div key={r.token} className={styles.alphaRole}>
+                <span className={styles.alphaChip}>
+                  {r.dim
+                    ? <span className={styles.alphaChipDim} style={{ opacity: `var(${r.token})` }} />
+                    : <span className={styles.alphaChipFill} style={{ background: `var(${r.token})` }} />}
+                </span>
+                <span className={styles.alphaRoleName}>{r.name}</span>
+                <code className={`${styles.tok} ${styles.tokDim}`}>{r.token}</code>
+                <span className={styles.alphaRoleJob}>{r.job}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <aside className={styles.alphaNotes}>
+          <div className={styles.alphaNote}><b>What stays solid</b>Text, icons and surfaces. Their contrast has to hold on any ground, so they never borrow from the one behind them.</div>
+          <div className={styles.alphaNote}><b>Tuned by eye</b>Glass, input wells and shadows were set in the tuning lab. They keep their exact values and sit outside the scale.</div>
+          <div className={styles.alphaNote}><b>One layer</b>A see-through fill never sits on another. Two tints stacked make a third colour nobody chose. Glass is the one exception.</div>
         </aside>
       </section>
 

@@ -236,7 +236,7 @@ function swiftWeight(aliasName, literal, what) {
 
 // --- emitters --------------------------------------------------------------
 
-const counts = { color: 0, typography: 0, spaceLayout: 0, spaceComponent: 0, radius: 0, border: 0, size: 0, motion: 0, shadow: 0 };
+const counts = { color: 0, typography: 0, spaceLayout: 0, spaceComponent: 0, radius: 0, border: 0, size: 0, motion: 0, opacity: 0, shadow: 0 };
 const seen = new Map();
 
 function claim(enumName, name, dotted) {
@@ -416,7 +416,7 @@ function shadowLine(path, token) {
 
 const buckets = {
   Color: [], Typography: [], SpaceLayout: [], SpaceComponent: [],
-  Radius: [], Border: [], Size: [], Motion: [], Shadow: [],
+  Radius: [], Border: [], Size: [], Motion: [], Opacity: [], Shadow: [],
 };
 
 function route(path, token) {
@@ -448,6 +448,7 @@ function route(path, token) {
   if (token.$type === 'number') {
     if (group === 'motion') { buckets.Motion.push(numberLine('Motion', path, token, 'motion')); return; }
     if (group === 'size') { buckets.Size.push(numberLine('Size', path, token, 'size')); return; }
+    if (group === 'opacity') { buckets.Opacity.push(numberLine('Opacity', path, token, 'opacity')); return; }
     fail(`${dotted}: number in group "${group}" has no Swift enum`);
   }
 
@@ -666,6 +667,8 @@ ${section('Border', buckets.Border, 'Border widths and the dedicated focus ring.
 ${section('Size', buckets.Size, 'Named element sizes, including the touch-target floor.')}
 
 ${section('Motion', buckets.Motion, 'Durations in seconds, easings as control points, and scales.')}
+
+${section('Opacity', buckets.Opacity, 'Whole-element dims for states. Never a way to quiet text.')}
 
 ${section('Shadow', buckets.Shadow, 'The button-only composed shadow. The only shadow in the system.')}
 }
