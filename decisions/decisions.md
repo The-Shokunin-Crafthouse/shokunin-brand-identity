@@ -3006,3 +3006,17 @@ Levi: the trailing arrow uses Phosphor's bold weight, not regular. Code: `ArrowR
   - studio-memory's sc-hygiene drift checker does not yet flag typed see-through values in other products.
   - studio-pm vendors `SCDSTokens.swift`; it picks up the `Opacity` enum and `scrimMedia` at its next vendor step.
 - **Alternatives considered:** snapping every tuned value to the scale (rejected by Levi: it would undo values he set by eye); snapping only shadows (offered, not chosen); 8-digit hex primitives per strength (rejected on 2026-06-22 and again here: a baked colour cannot be re-tinted or read by the light check).
+
+### 2026-12-07 amendment: the see-through colour tokens are in the Figma library
+
+**Status:** Accepted. Closes the first "named here, not fixed here" row of the entry above.
+
+- **Done:** one `use_figma` call on the SCDS library (`0zVoxaLJQkjHENYJlQk1VT`), built from `scripts/tune-figma-sync.mjs --tokens`, after PR 142 merged. It created 18 variables and updated 1; nothing was reported missing.
+  - Primitives: `opacity/4` to `opacity/90` (15, FLOAT, 0 to 1).
+  - Semantic: `color/scrim/media` (black at 60%, both modes), `opacity/disabled` and `opacity/loading` (both alias `Primitives:opacity/60`).
+  - Updated: `color/interactive/selected`, alpha 0.10196 to 0.1 in both modes.
+- **Left as they were:** the effect styles. No shadow value moved, so none was rewritten. The four new channel triplets are code-only, as every triplet is.
+- **Claude's calls (reversible):**
+  - The opacity variables carry no scopes, as the generator emits them. Figma's layer opacity reads 0 to 100 and these hold 0 to 1, so binding one to a layer would be wrong by a factor of 100.
+  - The generated call lists every syncable library name to report what the library lacks. That list was left out of this call to keep it small, so this run gives no library-wide `absent` report.
+- **Named here, not fixed here:** no master is bound to the new variables. `color/interactive/selected` keeps the scopes it had (text fill, stroke), which differ from the generator's (frame and shape fill); the call does not change scopes on a variable that exists. If the library is published to other files, the new variables reach them at the next publish.
