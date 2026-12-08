@@ -16,10 +16,11 @@ import { Button } from './Button'
  *
  *   Variant      VARIANT   Primary | Secondary | Tertiary
  *   Size         VARIANT   Large | Small (added 2026-10-05)
+ *   Icon         VARIANT   Trailing | None (added 2026-12-07; replaced the
+ *                          Show Icon boolean, so one property sets the arrow)
  *   State        VARIANT   Default | Hover | Focus | Active | Disabled
  *   Label        TEXT      default "Button"
- *   Show Icon    BOOLEAN   default true
- *   Icon         INSTANCE_SWAP
+ *   Glyph        INSTANCE_SWAP  the arrow glyph (was named Icon until 2026-12-07)
  *
  * Two code props have no Figma counterpart and are therefore unmapped:
  *
@@ -57,8 +58,11 @@ figma.connect(
       disabled: figma.enum('State', {
         Disabled: true,
       }),
-      // Trailing arrow toggle.
-      arrow: figma.boolean('Show Icon'),
+      // Figma "Icon" variant → Button.jsx arrow (default true).
+      arrow: figma.enum('Icon', {
+        Trailing: true,
+        None: false,
+      }),
       // Button label text → children.
       label: figma.string('Label'),
     },

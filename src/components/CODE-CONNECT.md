@@ -25,7 +25,9 @@ npm run figma:publish   # BLOCKED (plan-gated) — needs an Org/Enterprise token
 **Button is confirmed** (2026-09-11). Its Figma master is in the **SCDS library
 file `0zVoxaLJQkjHENYJlQk1VT`**, page `24:3` → component set `9:438`, with
 properties `Variant` (Primary | Secondary | Tertiary), `State` (Default | Hover |
-Focus | Active | Disabled), `Label`, `Show Icon`, `Icon`. The original mapping
+Focus | Active | Disabled), `Label`, `Show Icon`, `Icon`. (Since 2026-12-07: `Size`
+(Large | Small), `Icon` is a variant (Trailing | None) mapped to `arrow`, `Show
+Icon` is gone, and the arrow swap is named `Glyph`.) The original mapping
 pointed at the wrong file (`ufNlysCwWz7y2FBk61DxbN`, the *brand* file) with a
 placeholder `node-id=0-1` and guessed property names — including a `Ghost` enum
 value that names a variant on neither side. Corrected in `Button.figma.tsx`.
