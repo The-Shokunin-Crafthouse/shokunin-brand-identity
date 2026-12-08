@@ -5,7 +5,7 @@
 # Design Token Map — The Shokunin Crafthouse · Brand Identity
 
 **Generated** from `tokens/primitives.json` + `tokens/semantic.json`.
-**Source fingerprint:** `2a42142fe3f0` · **199 primitives · 380 semantic tokens.**
+**Source fingerprint:** `22683b1c0575` · **218 primitives · 383 semantic tokens.**
 
 > **This file is a mirror, not the source.** `tokens/*.json` is upstream; this document and the Figma
 > library are generated from / synced to it. It previously claimed the opposite — that both were
@@ -190,6 +190,30 @@ primitives directly. Surfaced here for traceability.
 | Token Name | CSS var | Value | Notes |
 |---|---|---|---|
 | `color/blackRgb` | `--sc-p-color-black-rgb` | `0 0 0` | Channel triplet (sRGB) of utility.black (#000000) for rgb()/rgba() composition. |
+
+#### `color/tealRgb`
+
+| Token Name | CSS var | Value | Notes |
+|---|---|---|---|
+| `color/tealRgb` | `--sc-p-color-teal-rgb` | `3 142 147` | Channel triplet (sRGB) of teal.500 (#038E93) for rgb() composition. |
+
+#### `color/shadeWarmRgb`
+
+| Token Name | CSS var | Value | Notes |
+|---|---|---|---|
+| `color/shadeWarmRgb` | `--sc-p-color-shade-warm-rgb` | `100 91 79` | Channel triplet (sRGB) of the warm cast-shadow brown (#645B4F) that the light-mode key, plate and glass shadows carried as raw channels. |
+
+#### `color/highlightWarmRgb`
+
+| Token Name | CSS var | Value | Notes |
+|---|---|---|---|
+| `color/highlightWarmRgb` | `--sc-p-color-highlight-warm-rgb` | `253 250 246` | Channel triplet (sRGB) of the warm key highlight (#FDFAF6) on light-mode key shadows. |
+
+#### `color/highlightCoolRgb`
+
+| Token Name | CSS var | Value | Notes |
+|---|---|---|---|
+| `color/highlightCoolRgb` | `--sc-p-color-highlight-cool-rgb` | `219 235 255` | Channel triplet (sRGB) of the cool key highlight (#DBEBFF) on dark-mode key shadows. |
 
 #### `color/focusRing`
 
@@ -465,6 +489,26 @@ primitives directly. Surfaced here for traceability.
 |---|---|---|---|
 | `size/measure/1082` | `--sc-p-size-measure-1082` | `1082px` | 1082px · content measure. |
 
+### `opacity` · Primitives
+
+| Token Name | CSS var | Value | Notes |
+|---|---|---|---|
+| `opacity/4` | `--sc-p-opacity-4` | `0.04` | 4% · Faintest wash. |
+| `opacity/6` | `--sc-p-opacity-6` | `0.06` | 6% · Subtle divider (light). |
+| `opacity/8` | `--sc-p-opacity-8` | `0.08` | 8% · Hover wash. |
+| `opacity/10` | `--sc-p-opacity-10` | `0.1` | 10% · Default divider (light); selected tint. |
+| `opacity/12` | `--sc-p-opacity-12` | `0.12` | 12% · Soft tint. |
+| `opacity/16` | `--sc-p-opacity-16` | `0.16` | 16% · Strong divider (light). |
+| `opacity/20` | `--sc-p-opacity-20` | `0.2` | 20% · Light veil. |
+| `opacity/24` | `--sc-p-opacity-24` | `0.24` | 24% · Veil. |
+| `opacity/32` | `--sc-p-opacity-32` | `0.32` | 32% · Heavy veil. |
+| `opacity/40` | `--sc-p-opacity-40` | `0.4` | 40% · Dim. |
+| `opacity/50` | `--sc-p-opacity-50` | `0.5` | 50% · Half. |
+| `opacity/60` | `--sc-p-opacity-60` | `0.6` | 60% · Disabled and loading dim; media scrim. |
+| `opacity/70` | `--sc-p-opacity-70` | `0.7` | 70% · Heavy scrim. |
+| `opacity/80` | `--sc-p-opacity-80` | `0.8` | 80% · Near solid. |
+| `opacity/90` | `--sc-p-opacity-90` | `0.9` | 90% · Almost solid. |
+
 ---
 
 ## Semantic
@@ -507,6 +551,12 @@ channel-triplet primitives) rather than an alias to a single primitive.
 | `color/border/strong` | `--sc-color-border-strong` | `color/warmGray/800` | `#1A1815` | `color/warmGray/50` | `#F1EFEB` | Strong frame border. |
 | `color/border/focus` | `--sc-color-border-focus` | `color/focusRing/light` | `#1F2024` | `color/focusRing/dark` | `#E9EBEE` | Focus ring color · scds-v2 dedicated, OFF the brand (teal) band and off every status hue (focus-ring-token). |
 
+#### `color/scrim`
+
+| Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
+|---|---|---|---|---|---|---|
+| `color/scrim/media` | `--sc-color-scrim-media` | _literal_ | `rgb(var(--sc-p-color-black-rgb) / 0.60)` | _literal_ | `rgb(var(--sc-p-color-black-rgb) / 0.60)` | The veil between a photo or video and white text set on it. |
+
 #### `color/divider`
 
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
@@ -523,7 +573,7 @@ channel-triplet primitives) rather than an alias to a single primitive.
 | `color/interactive/hover` | `--sc-color-interactive-hover` | `color/teal/600` | `#04797D` | `color/teal/300` | `#52B8BC` | Hover state · primary button text/icon/border turn brand teal. |
 | `color/interactive/hover-ink` | `--sc-color-interactive-hover-ink` | `color/interactive/hoverInk/light` | `#006D72` | `color/teal/200` | `#8FD2D5` | 2026-07-28 SCDS audit Block 2 (learning #56, P1-1) · text-only tier for interactive.hover — use when the hover color renders as body text (not icon/border), 4.61:1 on warmGray.100 (re-derived 2026-10-07 for the oatmeal page). |
 | `color/interactive/active-ink` | `--sc-color-interactive-active-ink` | `color/teal/700` | `#056268` | `color/teal/100` | `#C4E7E8` | 2026-10-18 · text-only tier for interactive.active: use when the active or pressed colour renders as text. |
-| `color/interactive/selected` | `--sc-color-interactive-selected` | _literal_ | `#038E931A` | _literal_ | `#038E931A` | Selected-option tint: brand teal (teal.500) at 10%. |
+| `color/interactive/selected` | `--sc-color-interactive-selected` | _literal_ | `rgb(var(--sc-p-color-teal-rgb) / 0.10)` | _literal_ | `rgb(var(--sc-p-color-teal-rgb) / 0.10)` | Selected-option tint: brand teal (teal.500) at 10%. |
 | `color/interactive/active` | `--sc-color-interactive-active` | `color/teal/700` | `#056268` | `color/teal/500` | `#038E93` | Pressed/active state · one step deeper than hover. |
 
 #### `color/status`
@@ -1046,31 +1096,31 @@ channel-triplet primitives) rather than an alias to a single primitive.
 
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
 |---|---|---|---|---|---|---|
-| `shadow/control/raised` | `--sc-shadow-control-raised` | _literal_ | `-4px 4px 8px rgb(var(--sc-p-color-ink-rgb) / 0.10), -2px 2px 4px rgb(var(--sc-p-color-ink-rgb) / 0.08), 4px -4px 8px rgb(var(--sc-p-color-white-rgb) / 0.90), 2px -2px 4px rgb(var(--sc-p-color-white-rgb) / 0.70)` | _literal_ | `-4px 4px 8px rgb(0 0 0 / 0.24), -2px 2px 4px rgb(0 0 0 / 0.16), 4px -4px 8px rgb(var(--sc-p-color-white-rgb) / 0.06), 2px -2px 4px rgb(var(--sc-p-color-white-rgb) / 0.04)` | SUPERSEDED 2026-10-07 by control.key (Drams OP-1 Keys); no SCDS web consumer. |
-| `shadow/control/inset` | `--sc-shadow-control-inset` | _literal_ | `inset 0 1px 3px rgb(var(--sc-p-color-ink-rgb) / 0.08), inset 0 0 0 1px rgb(var(--sc-p-color-ink-rgb) / 0.06)` | _literal_ | `inset 0 1px 3px rgb(0 0 0 / 0.40), inset 0 0 0 1px rgb(var(--sc-p-color-white-rgb) / 0.05)` | Fill-only inset feedback · soft inner ring for interactive surfaces on hover/focus (cards, tiles). scds-v2 Phase 2 — replaces the resting stroke frame: rest carries no shadow, the inset appears only on hover/focus to narrate interactivity without an outline. |
-| `shadow/control/key` | `--sc-shadow-control-key` | _literal_ | `2px 2px 6px 0 rgb(100 91 79 / 0.50), -1px -1px 1px 1px rgb(253 250 246 / 1)` | _literal_ | `3px 3px 7px 0 rgb(0 0 0 / 0.50), -1px -1px 1px 1px rgb(219 235 255 / 0.17)` | 2026-10-07 · Button primary = Drams OP-1 Keys (drams/036), horizontal, on the page surface (Levi). |
-| `shadow/control/keyHover` | `--sc-shadow-control-key-hover` | _literal_ | `2px 2px 6px 0 rgb(100 91 79 / 0.50), -1px -1px 1px 1px rgb(253 250 246 / 1)` | _literal_ | `3px 3px 7px 0 rgb(0 0 0 / 0.50), -1px -1px 1px 1px rgb(219 235 255 / 0.17)` | 2026-10-07 · Button primary key on hover. |
-| `shadow/control/keyPressed` | `--sc-shadow-control-key-pressed` | _literal_ | `2px 2px 6px 0 rgb(100 91 79 / 0.37), -1px -1px 1px 1px rgb(253 250 246 / 0.90), inset 1px 1px 8px 0 rgb(var(--sc-p-color-white-rgb) / 0.30)` | _literal_ | `3px 3px 7px 0 rgb(0 0 0 / 0.38), -1px -1px 1px 1px rgb(219 235 255 / 0.14), inset 1px 1px 8px 0 rgb(var(--sc-p-color-white-rgb) / 0.06)` | 2026-10-07 · Button primary = Drams OP-1 Keys (drams/036), horizontal, on the page surface (Levi). |
+| `shadow/control/raised` | `--sc-shadow-control-raised` | _literal_ | `-4px 4px 8px rgb(var(--sc-p-color-ink-rgb) / 0.10), -2px 2px 4px rgb(var(--sc-p-color-ink-rgb) / 0.08), 4px -4px 8px rgb(var(--sc-p-color-white-rgb) / 0.90), 2px -2px 4px rgb(var(--sc-p-color-white-rgb) / 0.70)` | _literal_ | `-4px 4px 8px rgb(var(--sc-p-color-black-rgb) / 0.24), -2px 2px 4px rgb(var(--sc-p-color-black-rgb) / 0.16), 4px -4px 8px rgb(var(--sc-p-color-white-rgb) / 0.06), 2px -2px 4px rgb(var(--sc-p-color-white-rgb) / 0.04)` | SUPERSEDED 2026-10-07 by control.key (Drams OP-1 Keys); no SCDS web consumer. |
+| `shadow/control/inset` | `--sc-shadow-control-inset` | _literal_ | `inset 0 1px 3px rgb(var(--sc-p-color-ink-rgb) / 0.08), inset 0 0 0 1px rgb(var(--sc-p-color-ink-rgb) / 0.06)` | _literal_ | `inset 0 1px 3px rgb(var(--sc-p-color-black-rgb) / 0.40), inset 0 0 0 1px rgb(var(--sc-p-color-white-rgb) / 0.05)` | Fill-only inset feedback · soft inner ring for interactive surfaces on hover/focus (cards, tiles). scds-v2 Phase 2 — replaces the resting stroke frame: rest carries no shadow, the inset appears only on hover/focus to narrate interactivity without an outline. |
+| `shadow/control/key` | `--sc-shadow-control-key` | _literal_ | `2px 2px 6px 0 rgb(var(--sc-p-color-shade-warm-rgb) / 0.50), -1px -1px 1px 1px rgb(var(--sc-p-color-highlight-warm-rgb) / 1)` | _literal_ | `3px 3px 7px 0 rgb(var(--sc-p-color-black-rgb) / 0.50), -1px -1px 1px 1px rgb(var(--sc-p-color-highlight-cool-rgb) / 0.17)` | 2026-10-07 · Button primary = Drams OP-1 Keys (drams/036), horizontal, on the page surface (Levi). |
+| `shadow/control/keyHover` | `--sc-shadow-control-key-hover` | _literal_ | `2px 2px 6px 0 rgb(var(--sc-p-color-shade-warm-rgb) / 0.50), -1px -1px 1px 1px rgb(var(--sc-p-color-highlight-warm-rgb) / 1)` | _literal_ | `3px 3px 7px 0 rgb(var(--sc-p-color-black-rgb) / 0.50), -1px -1px 1px 1px rgb(var(--sc-p-color-highlight-cool-rgb) / 0.17)` | 2026-10-07 · Button primary key on hover. |
+| `shadow/control/keyPressed` | `--sc-shadow-control-key-pressed` | _literal_ | `2px 2px 6px 0 rgb(var(--sc-p-color-shade-warm-rgb) / 0.37), -1px -1px 1px 1px rgb(var(--sc-p-color-highlight-warm-rgb) / 0.90), inset 1px 1px 8px 0 rgb(var(--sc-p-color-white-rgb) / 0.30)` | _literal_ | `3px 3px 7px 0 rgb(var(--sc-p-color-black-rgb) / 0.38), -1px -1px 1px 1px rgb(var(--sc-p-color-highlight-cool-rgb) / 0.14), inset 1px 1px 8px 0 rgb(var(--sc-p-color-white-rgb) / 0.06)` | 2026-10-07 · Button primary = Drams OP-1 Keys (drams/036), horizontal, on the page surface (Levi). |
 
 #### `shadow/switch`
 
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
 |---|---|---|---|---|---|---|
-| `shadow/switch/track` | `--sc-shadow-switch-track` | _literal_ | `inset 0 0.45px 0.9px rgb(var(--sc-p-color-ink-rgb) / 0.25)` | _literal_ | `inset 0 0.45px 0.9px rgb(0 0 0 / 0.45)` | 2026-10-07 · Switch restyled to the Drams Standard Switch (drams/001) at SCDS size. |
-| `shadow/switch/thumb` | `--sc-shadow-switch-thumb` | _literal_ | `0 0.37px 0.52px -0.28px rgb(var(--sc-p-color-ink-rgb) / 0.26), 0 0.95px 1.33px -0.56px rgb(var(--sc-p-color-ink-rgb) / 0.25), 0 1.9px 2.66px -0.84px rgb(var(--sc-p-color-ink-rgb) / 0.24), 0 3.6px 5.05px -1.13px rgb(var(--sc-p-color-ink-rgb) / 0.22), 0 7.16px 10.03px -1.41px rgb(var(--sc-p-color-ink-rgb) / 0.18), 0 15.75px 22.05px 0 rgb(var(--sc-p-color-ink-rgb) / 0.09)` | _literal_ | `0 0.37px 0.52px -0.28px rgb(0 0 0 / 0.42), 0 0.95px 1.33px -0.56px rgb(0 0 0 / 0.40), 0 1.9px 2.66px -0.84px rgb(0 0 0 / 0.38), 0 3.6px 5.05px -1.13px rgb(0 0 0 / 0.35), 0 7.16px 10.03px -1.41px rgb(0 0 0 / 0.29), 0 15.75px 22.05px 0 rgb(0 0 0 / 0.14)` | 2026-10-07 · Switch restyled to the Drams Standard Switch (drams/001) at SCDS size. |
+| `shadow/switch/track` | `--sc-shadow-switch-track` | _literal_ | `inset 0 0.45px 0.9px rgb(var(--sc-p-color-ink-rgb) / 0.25)` | _literal_ | `inset 0 0.45px 0.9px rgb(var(--sc-p-color-black-rgb) / 0.45)` | 2026-10-07 · Switch restyled to the Drams Standard Switch (drams/001) at SCDS size. |
+| `shadow/switch/thumb` | `--sc-shadow-switch-thumb` | _literal_ | `0 0.37px 0.52px -0.28px rgb(var(--sc-p-color-ink-rgb) / 0.26), 0 0.95px 1.33px -0.56px rgb(var(--sc-p-color-ink-rgb) / 0.25), 0 1.9px 2.66px -0.84px rgb(var(--sc-p-color-ink-rgb) / 0.24), 0 3.6px 5.05px -1.13px rgb(var(--sc-p-color-ink-rgb) / 0.22), 0 7.16px 10.03px -1.41px rgb(var(--sc-p-color-ink-rgb) / 0.18), 0 15.75px 22.05px 0 rgb(var(--sc-p-color-ink-rgb) / 0.09)` | _literal_ | `0 0.37px 0.52px -0.28px rgb(var(--sc-p-color-black-rgb) / 0.42), 0 0.95px 1.33px -0.56px rgb(var(--sc-p-color-black-rgb) / 0.40), 0 1.9px 2.66px -0.84px rgb(var(--sc-p-color-black-rgb) / 0.38), 0 3.6px 5.05px -1.13px rgb(var(--sc-p-color-black-rgb) / 0.35), 0 7.16px 10.03px -1.41px rgb(var(--sc-p-color-black-rgb) / 0.29), 0 15.75px 22.05px 0 rgb(var(--sc-p-color-black-rgb) / 0.14)` | 2026-10-07 · Switch restyled to the Drams Standard Switch (drams/001) at SCDS size. |
 
 #### `shadow/segmentedControl`
 
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
 |---|---|---|---|---|---|---|
-| `shadow/segmentedControl/track` | `--sc-shadow-segmented-control-track` | _literal_ | `inset 0.71px 0.71px 2px 0 rgb(var(--sc-p-color-ink-rgb) / 0.25)` | _literal_ | `inset 0.71px 0.71px 2px 0 rgb(0 0 0 / 0.45)` | 2026-10-07 · SegmentedControl material (physical-controls Tier 1), lit from the top left (Gate 1 pick 1). |
-| `shadow/segmentedControl/indicator` | `--sc-shadow-segmented-control-indicator` | _literal_ | `2px 2px 6px 0 rgb(100 91 79 / 0.50), -1px -1px 1px 1px rgb(253 250 246 / 1)` | _literal_ | `3px 3px 7px 0 rgb(0 0 0 / 0.50), -1px -1px 1px 1px rgb(219 235 255 / 0.17)` | 2026-10-07 · SegmentedControl material (physical-controls Tier 1), lit from the top left (Gate 1 pick 1). |
+| `shadow/segmentedControl/track` | `--sc-shadow-segmented-control-track` | _literal_ | `inset 0.71px 0.71px 2px 0 rgb(var(--sc-p-color-ink-rgb) / 0.25)` | _literal_ | `inset 0.71px 0.71px 2px 0 rgb(var(--sc-p-color-black-rgb) / 0.45)` | 2026-10-07 · SegmentedControl material (physical-controls Tier 1), lit from the top left (Gate 1 pick 1). |
+| `shadow/segmentedControl/indicator` | `--sc-shadow-segmented-control-indicator` | _literal_ | `2px 2px 6px 0 rgb(var(--sc-p-color-shade-warm-rgb) / 0.50), -1px -1px 1px 1px rgb(var(--sc-p-color-highlight-warm-rgb) / 1)` | _literal_ | `3px 3px 7px 0 rgb(var(--sc-p-color-black-rgb) / 0.50), -1px -1px 1px 1px rgb(var(--sc-p-color-highlight-cool-rgb) / 0.17)` | 2026-10-07 · SegmentedControl material (physical-controls Tier 1), lit from the top left (Gate 1 pick 1). |
 
 #### `shadow/stepper`
 
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
 |---|---|---|---|---|---|---|
-| `shadow/stepper/track` | `--sc-shadow-stepper-track` | _literal_ | `inset 0.71px 0.71px 2px 0 rgb(var(--sc-p-color-ink-rgb) / 0.25)` | _literal_ | `inset 0.71px 0.71px 2px 0 rgb(0 0 0 / 0.45)` | 2026-10-07 · Stepper material (physical-controls Tier 1: ± as small Drams 036 keys on a recessed pill; the numeral sits flat, no window, Levi 2026-10-07), tuned in sc-tune. |
+| `shadow/stepper/track` | `--sc-shadow-stepper-track` | _literal_ | `inset 0.71px 0.71px 2px 0 rgb(var(--sc-p-color-ink-rgb) / 0.25)` | _literal_ | `inset 0.71px 0.71px 2px 0 rgb(var(--sc-p-color-black-rgb) / 0.45)` | 2026-10-07 · Stepper material (physical-controls Tier 1: ± as small Drams 036 keys on a recessed pill; the numeral sits flat, no window, Levi 2026-10-07), tuned in sc-tune. |
 | `shadow/stepper/key` | `--sc-shadow-stepper-key` | `shadow/control/key` | `⚠ unresolved` | `shadow/control/key` | `⚠ unresolved` | 2026-10-07 · Stepper material (physical-controls Tier 1: ± as small Drams 036 keys on a recessed pill; the numeral sits flat, no window, Levi 2026-10-07), tuned in sc-tune. |
 | `shadow/stepper/keyHover` | `--sc-shadow-stepper-key-hover` | `shadow/control/keyHover` | `⚠ unresolved` | `shadow/control/keyHover` | `⚠ unresolved` | 2026-10-07 · Stepper material (physical-controls Tier 1). |
 | `shadow/stepper/keyPressed` | `--sc-shadow-stepper-key-pressed` | `shadow/control/keyPressed` | `⚠ unresolved` | `shadow/control/keyPressed` | `⚠ unresolved` | 2026-10-07 · Stepper material (physical-controls Tier 1). |
@@ -1079,7 +1129,7 @@ channel-triplet primitives) rather than an alias to a single primitive.
 
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
 |---|---|---|---|---|---|---|
-| `shadow/slider/track` | `--sc-shadow-slider-track` | _literal_ | `inset 0.71px 0.71px 2px 0 rgb(var(--sc-p-color-ink-rgb) / 0.25)` | _literal_ | `inset 0.71px 0.71px 2px 0 rgb(0 0 0 / 0.45)` | 2026-10-07 · Slider material (physical-controls Tier 1; split from ProgressIndicator's interactive bar, Levi 2026-10-07: a progress indicator is read, a slider is moved. |
+| `shadow/slider/track` | `--sc-shadow-slider-track` | _literal_ | `inset 0.71px 0.71px 2px 0 rgb(var(--sc-p-color-ink-rgb) / 0.25)` | _literal_ | `inset 0.71px 0.71px 2px 0 rgb(var(--sc-p-color-black-rgb) / 0.45)` | 2026-10-07 · Slider material (physical-controls Tier 1; split from ProgressIndicator's interactive bar, Levi 2026-10-07: a progress indicator is read, a slider is moved. |
 | `shadow/slider/thumb` | `--sc-shadow-slider-thumb` | `shadow/control/key` | `⚠ unresolved` | `shadow/control/key` | `⚠ unresolved` | 2026-10-07 · Slider material (physical-controls Tier 1; split from ProgressIndicator's interactive bar, Levi 2026-10-07: a progress indicator is read, a slider is moved. |
 | `shadow/slider/thumbPressed` | `--sc-shadow-slider-thumb-pressed` | `shadow/control/keyPressed` | `⚠ unresolved` | `shadow/control/keyPressed` | `⚠ unresolved` | 2026-10-07 · Slider material (physical-controls Tier 1; split from ProgressIndicator's interactive bar, Levi 2026-10-07: a progress indicator is read, a slider is moved. |
 
@@ -1093,24 +1143,24 @@ channel-triplet primitives) rather than an alias to a single primitive.
 
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
 |---|---|---|---|---|---|---|
-| `shadow/card/glass/clear` | `--sc-shadow-card-glass-clear` | _literal_ | `inset 1px 1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.20), inset -1px -1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.1), 4px 4px 16px 0 rgb(100 91 79 / 0.12)` | _literal_ | `inset 1px 1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.20), inset -1px -1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.1), 4px 4px 16px 0 rgb(0 0 0 / 0.24)` | 2026-10-08 · Card glass (physical-controls Tier 2). |
-| `shadow/card/glass/frosted` | `--sc-shadow-card-glass-frosted` | _literal_ | `inset 1px 1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.30), inset -1px -1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.15), 6px 6px 24px 0 rgb(100 91 79 / 0.14)` | _literal_ | `inset 1px 1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.30), inset -1px -1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.15), 6px 6px 24px 0 rgb(0 0 0 / 0.30)` | 2026-10-08 · Card glass (physical-controls Tier 2). |
-| `shadow/card/glass/thick` | `--sc-shadow-card-glass-thick` | _literal_ | `inset 1px 1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.45), inset -1px -1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.225), 10px 10px 32px 0 rgb(100 91 79 / 0.18)` | _literal_ | `inset 1px 1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.45), inset -1px -1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.225), 10px 10px 32px 0 rgb(0 0 0 / 0.38)` | 2026-10-08 · Card glass (physical-controls Tier 2). |
-| `shadow/card/glass/text/light` | `--sc-shadow-card-glass-text-light` | _literal_ | `0 0 2px rgb(var(--sc-p-color-white-rgb) / 0.60)` | _literal_ | `0 0 2px rgb(0 0 0 / 0.60)` | 2026-10-08 · Card glass (physical-controls Tier 2). |
-| `shadow/card/glass/text/dark` | `--sc-shadow-card-glass-text-dark` | _literal_ | `0 0 2px rgb(var(--sc-p-color-white-rgb) / 0.50)` | _literal_ | `0 0 2px rgb(0 0 0 / 0.70)` | 2026-10-08 · Card glass (physical-controls Tier 2). |
+| `shadow/card/glass/clear` | `--sc-shadow-card-glass-clear` | _literal_ | `inset 1px 1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.20), inset -1px -1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.1), 4px 4px 16px 0 rgb(var(--sc-p-color-shade-warm-rgb) / 0.12)` | _literal_ | `inset 1px 1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.20), inset -1px -1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.1), 4px 4px 16px 0 rgb(var(--sc-p-color-black-rgb) / 0.24)` | 2026-10-08 · Card glass (physical-controls Tier 2). |
+| `shadow/card/glass/frosted` | `--sc-shadow-card-glass-frosted` | _literal_ | `inset 1px 1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.30), inset -1px -1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.15), 6px 6px 24px 0 rgb(var(--sc-p-color-shade-warm-rgb) / 0.14)` | _literal_ | `inset 1px 1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.30), inset -1px -1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.15), 6px 6px 24px 0 rgb(var(--sc-p-color-black-rgb) / 0.30)` | 2026-10-08 · Card glass (physical-controls Tier 2). |
+| `shadow/card/glass/thick` | `--sc-shadow-card-glass-thick` | _literal_ | `inset 1px 1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.45), inset -1px -1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.225), 10px 10px 32px 0 rgb(var(--sc-p-color-shade-warm-rgb) / 0.18)` | _literal_ | `inset 1px 1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.45), inset -1px -1px 0 0 rgb(var(--sc-p-color-white-rgb) / 0.225), 10px 10px 32px 0 rgb(var(--sc-p-color-black-rgb) / 0.38)` | 2026-10-08 · Card glass (physical-controls Tier 2). |
+| `shadow/card/glass/text/light` | `--sc-shadow-card-glass-text-light` | _literal_ | `0 0 2px rgb(var(--sc-p-color-white-rgb) / 0.60)` | _literal_ | `0 0 2px rgb(var(--sc-p-color-black-rgb) / 0.60)` | 2026-10-08 · Card glass (physical-controls Tier 2). |
+| `shadow/card/glass/text/dark` | `--sc-shadow-card-glass-text-dark` | _literal_ | `0 0 2px rgb(var(--sc-p-color-white-rgb) / 0.50)` | _literal_ | `0 0 2px rgb(var(--sc-p-color-black-rgb) / 0.70)` | 2026-10-08 · Card glass (physical-controls Tier 2). |
 | `shadow/card/glass/text/auto` | `--sc-shadow-card-glass-text-auto` | `shadow/card/glass/text/light` | `⚠ unresolved` | `shadow/card/glass/text/dark` | `⚠ unresolved` | 2026-10-08 · Card glass (physical-controls Tier 2). |
 
 #### `shadow/tooltip`
 
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
 |---|---|---|---|---|---|---|
-| `shadow/tooltip/plate` | `--sc-shadow-tooltip-plate` | _literal_ | `2px 2px 6px 0 rgb(100 91 79 / 0.50)` | _literal_ | `3px 3px 7px 0 rgb(0 0 0 / 0.50)` | 2026-10-08 · Tooltip (physical-controls Tier 2: a raised plate with a short lift), tuned in sc-tune. |
+| `shadow/tooltip/plate` | `--sc-shadow-tooltip-plate` | _literal_ | `2px 2px 6px 0 rgb(var(--sc-p-color-shade-warm-rgb) / 0.50)` | _literal_ | `3px 3px 7px 0 rgb(var(--sc-p-color-black-rgb) / 0.50)` | 2026-10-08 · Tooltip (physical-controls Tier 2: a raised plate with a short lift), tuned in sc-tune. |
 
 #### `shadow/toast`
 
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
 |---|---|---|---|---|---|---|
-| `shadow/toast/plate` | `--sc-shadow-toast-plate` | _literal_ | `2px 2px 6px 0 rgb(100 91 79 / 0.50)` | _literal_ | `3px 3px 7px 0 rgb(0 0 0 / 0.50)` | 2026-10-10 · Toast (Alert folds into Toast, decisions 2026-10-08; physical-controls Tier 2), tuned in sc-tune. |
+| `shadow/toast/plate` | `--sc-shadow-toast-plate` | _literal_ | `2px 2px 6px 0 rgb(var(--sc-p-color-shade-warm-rgb) / 0.50)` | _literal_ | `3px 3px 7px 0 rgb(var(--sc-p-color-black-rgb) / 0.50)` | 2026-10-10 · Toast (Alert folds into Toast, decisions 2026-10-08; physical-controls Tier 2), tuned in sc-tune. |
 | `shadow/toast/glass` | `--sc-shadow-toast-glass` | `shadow/card/glass/frosted` | `⚠ unresolved` | `shadow/card/glass/frosted` | `⚠ unresolved` | 2026-10-10 · Toast (Alert folds into Toast, decisions 2026-10-08; physical-controls Tier 2), tuned in sc-tune. |
 | `shadow/toast/glassText` | `--sc-shadow-toast-glass-text` | `shadow/card/glass/text/auto` | `⚠ unresolved` | `shadow/card/glass/text/auto` | `⚠ unresolved` | 2026-10-10 · Toast (Alert folds into Toast, decisions 2026-10-08; physical-controls Tier 2), tuned in sc-tune. |
 
@@ -1240,6 +1290,13 @@ channel-triplet primitives) rather than an alias to a single primitive.
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
 |---|---|---|---|---|---|---|
 | `size/touch-target` | `--sc-size-touch-target` | `space/48` | `48px` | `space/48` | `48px` | WQ-038 addition · minimum interactive hit area, 44×44 rule (#112 hit-test), nearest 8pt value. |
+
+### `opacity` · Semantic
+
+| Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
+|---|---|---|---|---|---|---|
+| `opacity/disabled` | `--sc-opacity-disabled` | `opacity/60` | `0.6` | `opacity/60` | `0.6` | The disabled dim (0.6) on a control whose parts have no disabled colours of their own. |
+| `opacity/loading` | `--sc-opacity-loading` | `opacity/60` | `0.6` | `opacity/60` | `0.6` | The dim (0.6) on a label while its control is busy. |
 
 ---
 
