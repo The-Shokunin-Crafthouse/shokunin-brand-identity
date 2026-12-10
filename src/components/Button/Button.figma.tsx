@@ -58,7 +58,7 @@ figma.connect(
       disabled: figma.enum('State', {
         Disabled: true,
       }),
-      // Figma "Icon" variant → Button.jsx arrow (default true).
+      // Figma "Icon" variant → Button.jsx arrow (default false, ADR-211).
       arrow: figma.enum('Icon', {
         Trailing: true,
         None: false,

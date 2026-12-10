@@ -172,7 +172,7 @@ export function SpecimenSection() {
       >
         <div className={styles.blocks}>
           <Block name="NavBar" count="desktop + compact" wide>
-            <NavBar brand={<span style={navBrand}>Shokunin</span>} links={navLinks} trailing={<Button variant="secondary">Start a project</Button>} />
+            <NavBar brand={<span style={navBrand}>Shokunin</span>} links={navLinks} trailing={<Button variant="secondary" arrow>Start a project</Button>} />
           </Block>
           <Block name="Tooltip" count="2 states" wide>
             <div className={`${styles.row} ${styles.tipRow}`}>
