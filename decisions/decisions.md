@@ -3054,5 +3054,5 @@ Levi: the trailing arrow uses Phosphor's bold weight, not regular. Code: `ArrowR
 
 - **Context:** the 2026-09-23 entry kept `arrow=true` as a temporary exception to the slop blocklist, pending research. ADR-211 settles it: the arrow means "this leaves the page".
 - **Decision:** `Button.jsx` defaults `arrow` to `false`. A Button that opens another page sets `arrow`. A Button that acts in place (submit, toggle, open a dialog, copy, cancel, delete) shows none. The exception is closed. The arrow, the Button and the loading mark are otherwise unchanged.
-- **Change:** `Button.jsx` default and docblock; `Button.tokens.md`; the Code Connect comment; the tune registry default; the showcase call sites (five opens-page Buttons now set `arrow`, two `arrow={false}` props removed as redundant).
+- **Change:** `Button.jsx` default and docblock; `Button.tokens.md`; the Code Connect comment; the tune registry default; the showcase call sites (five opens-page Buttons now set `arrow`, two `arrow={false}` props removed as redundant); the PlusField doc examples (three opens-page Buttons set `arrow`: Get in touch, View work, Back home).
 - **Not done here:** the Figma set still draws `Icon=Trailing` as its default variant, and Code Connect maps it to `arrow` true, so Figma and code agree per instance. Other repos' Buttons are counted in the PR (WQ-208 slice 2), not edited.
