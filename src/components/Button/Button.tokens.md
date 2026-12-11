@@ -2,7 +2,7 @@
 
 Spec ref: §2 Tier 3 · 4.0 · Variants: primary, secondary, tertiary, destructive, disabled, loading.
 
-Pill-radius control with a trailing arrow (Phosphor `ArrowRight`, scds-v2 default icon family, `currentColor`). **The accent is a hover state, never a resting one** — primary rests neutral (a Drams OP-1 key) and turns teal on hover; secondary is an ink outline on a transparent ground (the outline returned 2026-10-05, ADR studio-pm-shell-blocklist-exception, superseding the scds-v2 Phase 2 fill-only chip) that goes teal on hover/focus; tertiary is a persistent teal ghost.
+Pill-radius control; a trailing arrow (Phosphor `ArrowRight`, scds-v2 default icon family, `currentColor`) shows only when `arrow` is set, and `arrow` defaults to false: set it on a Button that opens another page, leave it off on one that acts in place (ADR-211, 2026-12-07). **The accent is a hover state, never a resting one** — primary rests neutral (a Drams OP-1 key) and turns teal on hover; secondary is an ink outline on a transparent ground (the outline returned 2026-10-05, ADR studio-pm-shell-blocklist-exception, superseding the scds-v2 Phase 2 fill-only chip) that goes teal on hover/focus; tertiary is a persistent teal ghost.
 
 ## Shared (every variant)
 

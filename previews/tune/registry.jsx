@@ -383,7 +383,7 @@ export const REGISTRY = {
               onMouseEnter={() => { if (p.show === 'hover') sound(); }}
               onFocus={() => { if (p.show === 'hover') sound(); }}
             >
-              <Button variant="primary" size="sm" arrow={false} sound={false}>Copy</Button>
+              <Button variant="primary" size="sm" sound={false}>Copy</Button>
             </span>
           </Tooltip>
         </span>
@@ -694,7 +694,7 @@ export const REGISTRY = {
       { name: 'size', type: 'enum', options: ['lg', 'sm'], default: 'lg' },
       { name: 'disabled', type: 'boolean', default: false },
       { name: 'loading', type: 'boolean', default: false },
-      { name: 'arrow', type: 'boolean', default: true },
+      { name: 'arrow', type: 'boolean', default: false },
       { name: 'children', type: 'text', default: 'Continue' },
     ],
     play: null,

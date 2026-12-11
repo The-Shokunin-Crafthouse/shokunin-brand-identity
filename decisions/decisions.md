@@ -3046,3 +3046,13 @@ Levi: the trailing arrow uses Phosphor's bold weight, not regular. Code: `ArrowR
   - Code Connect maps `arrow` from `Icon` (`Trailing` true, `None` false), in place of `Show Icon`. `npm run figma:parse` passes.
 - **Proof:** a read-back of all 60 variants. `None` variants have the label 29.94 / 20.65 from both edges (17 / 25 for tertiary), which is the code measurement "a no-arrow clone reads 28.94 both sides" plus the 1px border. `Trailing` variants are unchanged. No variants overlap. The default variant is still Large, Primary, Trailing, Default. A screenshot of the set showed no clipping.
 - **Named here, not fixed here:** a Button instance in another file that set `Show Icon` off shows the arrow again after it accepts the library update. Set it to `Icon=None`. Only the library file was checked.
+
+### 2026-12-10: the Button arrow defaults to off and marks a Button that opens another page
+
+**Status:** Accepted. Closes the 2026-09-23 arrow exception (WQ-055). Levi chose option B, "arrow only when it takes you somewhere", on 2026-12-07 (studio-memory ADR-211).
+**Slug:** button-arrow-default-off
+
+- **Context:** the 2026-09-23 entry kept `arrow=true` as a temporary exception to the slop blocklist, pending research. ADR-211 settles it: the arrow means "this leaves the page".
+- **Decision:** `Button.jsx` defaults `arrow` to `false`. A Button that opens another page sets `arrow`. A Button that acts in place (submit, toggle, open a dialog, copy, cancel, delete) shows none. The exception is closed. The arrow, the Button and the loading mark are otherwise unchanged.
+- **Change:** `Button.jsx` default and docblock; `Button.tokens.md`; the Code Connect comment; the tune registry default; the showcase call sites (five opens-page Buttons now set `arrow`, two `arrow={false}` props removed as redundant); the PlusField doc examples (three opens-page Buttons set `arrow`: Get in touch, View work, Back home).
+- **Not done here:** the Figma set still draws `Icon=Trailing` as its default variant, and Code Connect maps it to `arrow` true, so Figma and code agree per instance. Other repos' Buttons are counted in the PR (WQ-208 slice 2), not edited.

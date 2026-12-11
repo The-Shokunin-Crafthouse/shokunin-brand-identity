@@ -33,7 +33,7 @@ const SCALE_MAX = 32;
 
 const COMPONENTS = [
   { name: 'Button label', rule: '1–3 words. A verb and its object. Never a sentence.',
-    demo: <Button variant="primary">Start a project</Button>, count: '3 words' },
+    demo: <Button variant="primary" arrow>Start a project</Button>, count: '3 words' },
   { name: 'Tooltip', rule: 'One line, no period. A hint, not a statement.',
     demo: <div className={styles.tipStage}><Tooltip content="Saved to the binder"><span className={styles.tipTarget}>hover me</span></Tooltip></div>, count: '4 words · no period' },
   { name: 'Error message', rule: 'Subject, problem, path forward. 15 words or fewer.',

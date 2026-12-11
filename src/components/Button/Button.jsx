@@ -1,8 +1,8 @@
 /**
  * Button — 4.0 · primary, secondary, tertiary, destructive, disabled, loading.
  *
- * Pill-radius control with a monospace-free NHG label and a trailing
- * arrow. Primary rests neutral and turns teal on hover — the accent is
+ * Pill-radius control with a monospace-free NHG label and, when it opens
+ * another page, a trailing arrow. Primary rests neutral and turns teal on hover — the accent is
  * a hover state, never a resting one. Filled variants (primary,
  * destructive) are keys (2026-10-07): the Drams OP-1 Keys face and
  * shadows, horizontal, lit from the top left, softening on press. Secondary is
@@ -10,7 +10,9 @@
  * (the ink outline was retired in scds-v2 Phase 2, 2026-07-27); tertiary
  * is a teal ghost.
  *
- * `arrow` (default true) toggles the trailing arrow. `disabled` and
+ * `arrow` (default false, ADR-211) draws the trailing arrow. Set it on a
+ * Button that opens another page; a Button that acts in place (submit,
+ * toggle, open a dialog, copy, cancel, delete) shows none. `disabled` and
  * `loading` are independent of variant; loading suppresses the click
  * handler and renders the studio's WorkingMark in place of the arrow.
  *
@@ -44,7 +46,7 @@ export function Button({
   size = 'lg',
   disabled = false,
   loading = false,
-  arrow = true,
+  arrow = false,
   type = 'button',
   sound = true,
   children,

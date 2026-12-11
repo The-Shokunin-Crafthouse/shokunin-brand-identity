@@ -47,7 +47,7 @@ Two chevrons on the inverse surface framing centred copy and one secondary butto
   <PlusField art="ucta" backdrop />
   <div style={{ position: 'relative', height: '100%', display: 'grid', placeContent: 'center', justifyItems: 'center', gap: 'var(--sc-space-layout-stack-md)' }}>
     <p style={{ font: 'var(--sc-font-text-title-section)', color: 'var(--sc-color-text-on-inverse)' }}>Start a project</p>
-    <Button variant="secondary">Get in touch</Button>
+    <Button variant="secondary" arrow>Get in touch</Button>
   </div>
 </div>
 ```
@@ -84,7 +84,7 @@ A wide zigzag that bleeds off the right edge. The headline sits in the clear lef
   <PlusField art="uhero" surface="raised" backdrop />
   <div style={{ position: 'relative', height: '100%', maxWidth: '46%', paddingLeft: 'var(--sc-space-layout-inset-lg)', display: 'grid', alignContent: 'center', justifyItems: 'start', gap: 'var(--sc-space-layout-stack-md)' }}>
     <h1 style={{ font: 'var(--sc-font-text-display-md)' }}>Page headline sits here</h1>
-    <Button>View work</Button>
+    <Button arrow>View work</Button>
   </div>
 </section>
 ```
@@ -138,7 +138,7 @@ Halftone text on the inverse surface. `text` sets the string; `textScale` (defau
 <div style={{ background: 'var(--sc-color-surface-inverse)', display: 'grid', justifyItems: 'center', gap: 'var(--sc-space-layout-stack-sm)', paddingBottom: 'var(--sc-space-layout-stack-lg)' }}>
   <div style={{ width: '100%', height: 280 }}><PlusField art="type" text="404" textScale={0.85} /></div>
   <p style={{ color: 'var(--sc-color-text-on-inverse)' }}>Page not found</p>
-  <Button variant="secondary">Back home</Button>
+  <Button variant="secondary" arrow>Back home</Button>
 </div>
 ```
 

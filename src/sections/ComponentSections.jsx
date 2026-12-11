@@ -44,15 +44,15 @@ export function ButtonPage() {
         { title: 'The token gap, and how it closed', body: 'The first loading state was a spinner ring. The motion layer had no continuous-rotation duration, so the ring borrowed --sc-motion-mode-duration (380ms). The ring is gone. Loading now draws the studio\'s WorkingMark at the arrow\'s size, and the mark keeps its own 1600ms beat. That beat stays a WorkingMark constant until a second component needs a loop of its own.' },
       ]}
       states={[
-        { name: 'Primary', token: '--sc-shadow-control-key', render: <Button variant="primary">Start a project</Button> },
-        { name: 'Secondary', token: '--sc-color-border-strong', render: <Button variant="secondary">View work</Button> },
+        { name: 'Primary', token: '--sc-shadow-control-key', render: <Button variant="primary" arrow>Start a project</Button> },
+        { name: 'Secondary', token: '--sc-color-border-strong', render: <Button variant="secondary" arrow>View work</Button> },
         { name: 'Tertiary', token: '--sc-color-brand-accent-deep', render: <Button variant="tertiary">Cancel</Button> },
         { name: 'Destructive', token: '--sc-color-status-error', render: <Button variant="destructive">Delete draft</Button> },
         { name: 'Disabled', token: '--sc-color-text-disabled', render: <Button disabled>Unavailable</Button> },
         { name: 'Loading', token: '--sc-size-button-icon-lg', render: <Button loading>Saving</Button> },
         { name: 'Small · primary', token: '--sc-font-text-label-button-sm', render: <Button size="sm">Update</Button> },
         { name: 'Small · secondary', token: '--sc-space-component-padding-inline-button-sm', render: <Button size="sm" variant="secondary">Merge</Button> },
-        { name: 'Small · tertiary', token: '--sc-space-component-padding-block-button-sm', render: <Button size="sm" variant="tertiary">View all</Button> },
+        { name: 'Small · tertiary', token: '--sc-space-component-padding-block-button-sm', render: <Button size="sm" variant="tertiary" arrow>View all</Button> },
         { name: 'Small · disabled', token: '--sc-size-button-icon-sm', render: <Button size="sm" disabled>Unavailable</Button> },
       ]}
       tokenRows={[
@@ -322,7 +322,7 @@ function ToastLiveDemo() {
   };
   return (
     <ToastStage>
-      <Button variant="secondary" size="sm" arrow={false} onClick={add}>Show a toast</Button>
+      <Button variant="secondary" size="sm" onClick={add}>Show a toast</Button>
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--sc-space-layout-stack-md)', inlineSize: '100%', justifyItems: 'start' }}>
         {toasts.map((t) => (
           <Toast key={t.id} tone={t.tone} placement="floating" onDismiss={() => setToasts((list) => list.filter((x) => x.id !== t.id))}>{t.message}</Toast>
@@ -732,8 +732,8 @@ export function NavBarPage() {
         { title: 'Compact folds, it does not shrink', body: 'The compact variant moves the same links into an expandable menu. Nothing is dropped — the link model is identical to desktop.' },
       ]}
       states={[
-        { name: 'Desktop · horizontal', token: '--sc-color-brand-accent-ink', render: <NavBar brand={<span style={navBrand}>Shokunin</span>} links={links} trailing={<Button variant="secondary">Start a project</Button>} /> },
-        { name: 'Compact · toggle', token: '--sc-space-layout-inset-md', render: <NavBar compact brand={<span style={navBrand}>Shokunin</span>} links={links} trailing={<Button variant="primary">Start</Button>} /> },
+        { name: 'Desktop · horizontal', token: '--sc-color-brand-accent-ink', render: <NavBar brand={<span style={navBrand}>Shokunin</span>} links={links} trailing={<Button variant="secondary" arrow>Start a project</Button>} /> },
+        { name: 'Compact · toggle', token: '--sc-space-layout-inset-md', render: <NavBar compact brand={<span style={navBrand}>Shokunin</span>} links={links} trailing={<Button variant="primary" arrow>Start</Button>} /> },
       ]}
       tokenRows={[
         { prop: 'Nav inset', token: '--sc-space-layout-inset-md' },
