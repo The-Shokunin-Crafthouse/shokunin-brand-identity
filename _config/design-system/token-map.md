@@ -5,7 +5,7 @@
 # Design Token Map — The Shokunin Crafthouse · Brand Identity
 
 **Generated** from `tokens/primitives.json` + `tokens/semantic.json`.
-**Source fingerprint:** `22683b1c0575` · **218 primitives · 383 semantic tokens.**
+**Source fingerprint:** `c4c4a2c1294c` · **218 primitives · 386 semantic tokens.**
 
 > **This file is a mirror, not the source.** `tokens/*.json` is upstream; this document and the Figma
 > library are generated from / synced to it. It previously claimed the opposite — that both were
@@ -745,6 +745,13 @@ channel-triplet primitives) rather than an alias to a single primitive.
 |---|---|---|---|---|---|---|
 | `color/avatar/ground` | `--sc-color-avatar-ground` | `color/warmGray/200` | `#D8D1CC` | `color/dark/deep8` | `#07090A` | 2026-10-08 · Avatar (physical-controls Tier 2). |
 
+#### `color/folderTabs`
+
+| Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
+|---|---|---|---|---|---|---|
+| `color/folderTabs/surface` | `--sc-color-folder-tabs-surface` | `color/surface/floating` | `⚠ unresolved` | `color/surface/floating` | `⚠ unresolved` | 2026-12-12 · FolderTabs (Ariakit folder-tab reel, instagram.com/reel/Dgncu2YCZOm, Levi: 'these exact specs'). |
+| `color/folderTabs/edge` | `--sc-color-folder-tabs-edge` | `color/border/default` | `⚠ unresolved` | `color/border/default` | `⚠ unresolved` | 2026-12-12 · FolderTabs (Ariakit folder-tab reel, instagram.com/reel/Dgncu2YCZOm, Levi: 'these exact specs'). |
+
 #### `color/toast`
 
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
@@ -869,6 +876,12 @@ channel-triplet primitives) rather than an alias to a single primitive.
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
 |---|---|---|---|---|---|---|
 | `radius/card` | `--sc-radius-card` | `radius/surface` | `⚠ unresolved` | `radius/surface` | `⚠ unresolved` | 2026-10-07 · Card (physical-controls Tier 2: flat, or liquid glass in three levels and two tones, Levi 2026-10-08). |
+
+#### `radius/folderTabs`
+
+| Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
+|---|---|---|---|---|---|---|
+| `radius/folderTabs` | `--sc-radius-folder-tabs` | `space/12` | `12px` | `space/12` | `12px` | 2026-12-12 · FolderTabs (Ariakit folder-tab reel, instagram.com/reel/Dgncu2YCZOm, Levi: 'these exact specs'). |
 
 #### `radius/toast`
 

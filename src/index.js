@@ -23,6 +23,7 @@ export { Avatar } from './components/Avatar/Avatar.jsx';
 export { Button } from './components/Button/Button.jsx';
 export { Card } from './components/Card/Card.jsx';
 export { Divider } from './components/Divider/Divider.jsx';
+export { FolderTabs } from './components/FolderTabs/FolderTabs.jsx';
 export { Icon, IconProvider } from './components/Icon/Icon.jsx';
 export { TextField } from './components/TextField/TextField.jsx';
 /** @deprecated renamed TextField (name sync, 2026-10-18). Remove after consumers move. */

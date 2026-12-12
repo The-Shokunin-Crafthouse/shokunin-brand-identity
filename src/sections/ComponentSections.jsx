@@ -23,6 +23,7 @@ import { Tooltip } from '../components/Tooltip/Tooltip.jsx';
 import { Divider } from '../components/Divider/Divider.jsx';
 import { NavBar } from '../components/NavBar/NavBar.jsx';
 import { SegmentedControl } from '../components/SegmentedControl/SegmentedControl.jsx';
+import { FolderTabs } from '../components/FolderTabs/FolderTabs.jsx';
 import { Stepper } from '../components/Stepper/Stepper.jsx';
 import { WorkingMark } from '../components/WorkingMark/WorkingMark.jsx';
 import avatarImg from '../../assets/logo/mark-icon-dark.png';
@@ -850,6 +851,74 @@ export function SegmentedControlPage() {
         { name: 'The key is the only signal', text: 'Selection reads by the key under the label and the label\'s ink. Never add a stroke to make it clearer: a border on the track or the key reads as a grid line and flattens the material. The one exception is forced colors, where the shadows drop and a system edge takes their place.' },
         { name: 'Options stay short', text: 'Segment labels are one word or a short numeral (Day, Week, Month; 1, 2, 3). A segment that wraps to two lines has outgrown this component. Reach for tabs or a select instead.' },
         { name: 'Never nest a segmented control in a segmented control', text: 'It is a flat, single-level chooser. A control that needs sub-choices per segment is describing a different information architecture, not a sizing problem.' },
+      ]}
+    />
+  );
+}
+
+/* ── NEW · FolderTabs ────────────────────────────────────── */
+
+const panelText = { margin: 0, font: 'var(--sc-font-text-body-dense)', color: 'var(--sc-color-text-secondary)' };
+
+const FOLDER_ITEMS = [
+  { value: 'post', label: 'Post', content: <p style={panelText}>The post sits on the same sheet as its tab. Select Post and the panel's top-left corner squares off.</p> },
+  { value: 'comments', label: 'Comments', content: <p style={panelText}>Twelve comments. The tab curves out into the panel on both sides, one ring around both.</p> },
+  { value: 'files', label: 'Files', content: <p style={panelText}>Three files attached.</p> },
+];
+
+const FOLDER_ITEMS_DISABLED = FOLDER_ITEMS.map((item) => (item.value === 'files' ? { ...item, disabled: true } : item));
+
+function FolderTabsDemo({ defaultValue = 'comments', items = FOLDER_ITEMS }) {
+  return (
+    <div style={{ inlineSize: '100%', maxInlineSize: 'calc(var(--sc-p-space-64) * 5)' }}>
+      <FolderTabs items={items} defaultValue={defaultValue} label="Post views" />
+    </div>
+  );
+}
+
+export function FolderTabsPage() {
+  return (
+    <ComponentPage
+      id="folder-tabs" label="Folder Tabs"
+      eyebrow={<>Folder Tabs<Slash />new · Ariakit reel</>}
+      title={<>A tab and its panel, <Em>one sheet.</Em></>}
+      lead={<>Tabs drawn as folder tabs. The selected tab shares its panel's fill and edge, and curves outward where it meets the panel. CSS cannot curve a corner outward, so each foot is a box the size of the radius painted by one radial gradient: Ariakit's four steps, transcribed exactly.</>}
+      statesTitle="Five states, one tablist."
+      callouts={[
+        { title: 'The curve is a gradient, not a mask', body: 'A pseudo-element the size of the radius sits at each foot of the selected tab. One radial gradient fills it outside a circle on its outer top corner, so the tab flares into the panel with no SVG and no clip path.' },
+        { title: 'The edge lands on the circle', body: 'The ring runs from r minus one pixel to r. Its inner column lines up with the tab side and its bottom row with the panel top, and every stop moves a fifth of a pixel either side so the arc antialiases like a border does.' },
+        { title: 'The first tab squares the corner', body: 'When the first tab is selected, one :has() selector sets the panel\'s top-left radius to zero and drops that tab\'s left curve, which would otherwise hang in the air past the panel.' },
+      ]}
+      states={[
+        { name: 'Default (middle selected)', token: '--sc-color-folder-tabs-surface', render: <FolderTabsDemo defaultValue="comments" /> },
+        { name: 'First tab selected', token: '--sc-radius-folder-tabs', render: <FolderTabsDemo defaultValue="post" /> },
+        { name: 'Hover (hover a tab)', token: '--sc-color-text-primary', render: <FolderTabsDemo defaultValue="files" /> },
+        { name: 'Focus (tab to the tablist)', token: '--sc-color-border-focus', render: <FolderTabsDemo defaultValue="comments" /> },
+        { name: 'Active (hold a tab)', token: '--sc-motion-press-scale', render: <FolderTabsDemo defaultValue="comments" /> },
+        { name: 'Disabled tab', token: '--sc-color-text-disabled', render: <FolderTabsDemo defaultValue="post" items={FOLDER_ITEMS_DISABLED} /> },
+      ]}
+      tokenRows={[
+        { prop: 'Sheet fill (tab, curves, panel)', token: '--sc-color-folder-tabs-surface' },
+        { prop: 'Sheet edge', token: '--sc-color-folder-tabs-edge' },
+        { prop: 'Edge width', token: '--sc-border-width-default', light: '1px' },
+        { prop: 'Radius and curve box', token: '--sc-radius-folder-tabs', light: '12px' },
+        { prop: 'Unselected label', token: '--sc-color-text-secondary' },
+        { prop: 'Selected and hover label', token: '--sc-color-text-primary' },
+        { prop: 'Disabled label', token: '--sc-color-text-disabled' },
+        { prop: 'Focus ring', token: '--sc-color-border-focus' },
+        { prop: 'Label type', token: '--sc-font-text-label-tab', light: '13 / medium' },
+        { prop: 'Tab inline padding', token: '--sc-space-component-padding-inline-md', light: '12px' },
+        { prop: 'Tab block padding', token: '--sc-space-component-padding-block-md', light: '8px' },
+        { prop: 'Tab gap', token: '--sc-space-component-gap-sm', light: '4px' },
+        { prop: 'Panel padding', token: '--sc-space-layout-inset-sm', light: '16px' },
+        { prop: 'Press scale', token: '--sc-motion-press-scale' },
+        { prop: 'Text motion', token: '--sc-motion-hover-duration' },
+      ]}
+      rulesTitle="Three rules for a tab that belongs to its panel."
+      rules={[
+        { name: 'The edge is an exception, not a precedent', text: 'SCDS boxes are fills. The ring here is the reel\'s step 2, kept because the curve needs a line to follow. Set the edge token to the surface token for a fill-only sheet; nothing else changes.' },
+        { name: 'Few, short labels', text: 'Tabs never scroll or wrap: a scroll container would clip the curves. Three to five one-word labels fit at 390. More than that is a select.' },
+        { name: 'Press the label, never the tab', text: 'The tab is joined to the panel by its curves. Scaling it would tear the join, so only the label takes the press.' },
       ]}
     />
   );
