@@ -59,6 +59,16 @@ test('a face gradient that is not 135deg fails; the Switch is exempt', () => {
   assert.match(f[0], /Card\.module\.css.*135deg/);
 });
 
+test('a mask gradient is alpha, not a face: it is not graded, a face beside it still is', () => {
+  const css = [{
+    file: 'src/components/FolderTabs/FolderTabs.module.css',
+    text: '.list { mask-image: linear-gradient(\n  to right,\n  transparent,\n  var(--s) 0px\n); -webkit-mask: linear-gradient(90deg, transparent, var(--s)); }\n.key { background-image: linear-gradient(180deg, transparent, var(--shade)); }',
+  }];
+  const f = checkLight({ semantic: {}, css, exempt: [] });
+  assert.equal(f.length, 1);
+  assert.match(f[0], /180deg/);
+});
+
 test('every exemption names a token that still exists', () => {
   const f = checkLight({ semantic: {}, css: [], exempt: [{ path: 'shadow.gone', why: 'test' }] });
   assert.match(f[0], /shadow\.gone.*no longer exists/);

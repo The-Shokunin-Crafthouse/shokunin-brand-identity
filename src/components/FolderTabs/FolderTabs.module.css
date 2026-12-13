@@ -14,11 +14,31 @@
  *   --sc-motion-hover-duration / -easing · label colour
  *   --sc-motion-press-scale / -duration / -easing, --sc-motion-press-release-duration / -easing · label press
  *   --sc-size-touch-target               · hit slop on coarse pointers
+ *   Overflow (the scrollable-tabs post):
+ *   --sc-size-icon-sm, --sc-space-component-padding-sm · scroll key (glyph + inset, as the Stepper key)
+ *   --sc-space-component-gap-md          · key to first whole tab; fade = key + this
+ *   --sc-color-surface-raised, --sc-color-control-key-shade, --sc-shadow-control-key · key at rest (the shared control key)
+ *   --sc-color-control-key-hover-fill / -hover-ink, --sc-shadow-control-key-hover · key hover
+ *   --sc-color-brand-accent-deep, --sc-color-text-on-accent, --sc-shadow-control-key-pressed · key pressed
+ *   --sc-radius-pill                     · key shape
  *
- * Component constant, not a token: --folder-aa (0.2px), the reel's step 3.
- * A gradient stop is a hard edge, so each stop is softened by a fifth of a
- * pixel either side; that is antialiasing for this one gradient, not a size.
+ * Component constants, not tokens:
+ *   --folder-aa (0.2px), the reel's step 3. A gradient stop is a hard edge, so
+ *   each stop is softened by a fifth of a pixel either side; that is
+ *   antialiasing for this one gradient, not a size.
+ *   --folder-key-from (0.75), the scroll key's scale at the row's edge, from
+ *   the post's slide 3 (75% at rest, 100% once the first tab is a fade away).
  */
+
+/* The row's scroll progress at each end, 0 to 1, driven by the scroll
+   itself (detail 3). Registered so they animate; inherited so the mask on
+   the row and the two keys read the one pair of numbers. 0 when the row
+   does not overflow: no fade and no keys. */
+@property --folder-start { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --folder-end { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+@keyframes folderStart { from { --folder-start: 0; } to { --folder-start: 1; } }
+@keyframes folderEnd { from { --folder-end: 1; } to { --folder-end: 0; } }
 
 .tabs {
   --r: var(--sc-radius-folder-tabs);
@@ -26,23 +46,133 @@
   --edge: var(--sc-color-folder-tabs-edge);
   --edge-width: var(--sc-border-width-default);
   --folder-aa: 0.2px;
+  --folder-key-from: 0.75;
+  --key: calc(var(--sc-size-icon-sm) + 2 * var(--sc-space-component-padding-sm));
+  /* The fade covers the key and the gap after it (detail 1), and is the
+     row's scroll-padding (detail 5). */
+  --fade: calc(var(--key) + var(--sc-space-component-gap-md));
+  /* The tab's drawn height, for the touch slop below. */
+  --tab-block: calc(
+    2 * var(--sc-space-component-padding-block-md) + var(--edge-width)
+      + var(--sc-font-text-label-tab-size) * var(--sc-font-text-label-tab-line-height)
+  );
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-/* Above the panel, so the selected tab's fill covers the panel's top edge
-   under it and its curves paint over the panel's edge beside it. */
-.list {
+/* Above the panel, and one edge into it, so the selected tab's fill covers
+   the panel's top edge under it and its curves paint over the panel's edge
+   beside it. The overlap sits on the bar, not the tab, because the row
+   clips what leaves it. */
+.bar {
   position: relative;
   z-index: 1;
+  margin-block-end: calc(-1 * var(--edge-width));
+  timeline-scope: --folder-row;
+  animation: folderStart linear both, folderEnd linear both;
+  animation-timeline: --folder-row, --folder-row;
+  animation-range: 0px var(--fade), calc(100% - var(--fade)) 100%;
+}
+
+/* The row scrolls sideways with no scrollbar. The mask fades each end by
+   the scroll progress times the fade (details 1 and 3); a mask reads alpha
+   only, so the stops take the sheet's own opaque fill. */
+.list {
+  position: relative;
   display: flex;
   gap: var(--sc-space-component-gap-sm);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-timeline: --folder-row inline;
+  scroll-padding-inline: var(--fade);
+  --fade-start: calc(var(--folder-start) * var(--fade));
+  --fade-end: calc(var(--folder-end) * var(--fade));
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    var(--surface) var(--fade-start),
+    var(--surface) calc(100% - var(--fade-end)),
+    transparent
+  );
+}
+.list::-webkit-scrollbar { display: none; }
+
+/* Detail 2: a key on each side that has more tabs, for a fine pointer.
+   Detail 3: it grows in with the fade, from --folder-key-from to full.
+   Detail 4: it takes the pointer only while present (data-present), so at
+   rest it never blocks the tab under it. */
+.key {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--key);
+  block-size: var(--key);
+  padding: 0;
+  border: none;
+  border-radius: var(--sc-radius-pill);
+  background-color: var(--sc-color-surface-raised);
+  background-image: linear-gradient(135deg, transparent, var(--sc-color-control-key-shade));
+  box-shadow: var(--sc-shadow-control-key);
+  color: var(--sc-color-text-primary);
+  cursor: pointer;
+  pointer-events: none;
+  opacity: var(--p);
+  translate: 0 -50%;
+  scale: calc(var(--folder-key-from) + (1 - var(--folder-key-from)) * var(--p));
+  transition:
+    background-color var(--sc-motion-hover-duration) var(--sc-motion-hover-easing),
+    color var(--sc-motion-hover-duration) var(--sc-motion-hover-easing);
+}
+.key[data-side="start"] { inset-inline-start: 0; --p: var(--folder-start); }
+.key[data-side="end"] { inset-inline-end: 0; --p: var(--folder-end); }
+.key[data-present] { pointer-events: auto; }
+
+.key:hover:not([aria-disabled="true"]) {
+  background-color: var(--sc-color-control-key-hover-fill);
+  color: var(--sc-color-control-key-hover-ink);
+  box-shadow: var(--sc-shadow-control-key-hover);
+}
+.key:active:not([aria-disabled="true"]) {
+  background-color: var(--sc-color-brand-accent-deep);
+  color: var(--sc-color-text-on-accent);
+  box-shadow: var(--sc-shadow-control-key-pressed);
+}
+.keyGlyph { transition: scale var(--sc-motion-press-duration) var(--sc-motion-press-easing); }
+.key:active:not([aria-disabled="true"]) .keyGlyph { scale: var(--sc-motion-press-scale); }
+
+/* Detail 4: at the end of the row the key is spent but still under the
+   pointer. It stays, flat and disabled, until the pointer leaves. */
+.key[aria-disabled="true"] {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  color: var(--sc-color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Touch swipes the row, so no keys, and the fade only has to say "more":
+   one tab's inline padding either side. */
+@media (hover: none), (pointer: coarse) {
+  .tabs { --fade: calc(2 * var(--sc-space-component-padding-inline-md)); }
+  .key { display: none; }
+}
+
+/* No scroll-driven animations (Firefox today): each end's fade and key are
+   on or off by the scroll position the component measures. */
+@supports not (animation-timeline: scroll()) {
+  .tabs[data-scroll-start] { --folder-start: 1; }
+  .tabs[data-scroll-end] { --folder-end: 1; }
 }
 
 .tab {
   position: relative;
-  margin-block-end: calc(-1 * var(--edge-width));
+  flex: none;
   padding-block: var(--sc-space-component-padding-block-md);
   padding-inline: var(--sc-space-component-padding-inline-md);
   border: var(--edge-width) solid transparent;
@@ -110,8 +240,9 @@
 }
 
 /* Step 4, the first tab: one :has() selector squares off the panel's corner
-   and drops the curve that would hang past it. */
-.tabs:has(.tab:first-child[aria-selected="true"]) .panel { border-start-start-radius: 0; }
+   and drops the curve that would hang past it. Once the row has scrolled
+   the first tab away, the corner is round again: no tab stands on it. */
+.tabs:has(.tab:first-child[aria-selected="true"]):not([data-scroll-start]) .panel { border-start-start-radius: 0; }
 .tabs:has(.tab:first-child[aria-selected="true"]) .tab[aria-selected="true"]::before { content: none; }
 
 .tab:hover:not([aria-selected="true"]):not([aria-disabled="true"]) {
@@ -144,8 +275,15 @@
 
 /* Touch: the tab draws 36.5px tall. Hit slop on the label's ::after (the
    tab's pseudo-elements are the curves) grows the target to the touch size,
-   upward from the tab's foot, so the drawing does not change. */
+   upward from the tab's foot, so the drawing does not change. The row clips
+   what leaves it, so it opens room for the slop above the tabs and pulls
+   itself back up by the same amount: the layout does not move. */
 @media (pointer: coarse) {
+  .list {
+    --slop: max(0px, calc(var(--sc-size-touch-target) - var(--tab-block)));
+    padding-block-start: var(--slop);
+    margin-block-start: calc(-1 * var(--slop));
+  }
   .label::after {
     content: "";
     position: absolute;
@@ -170,6 +308,10 @@
    the tab's sheet and the label ink. */
 @media (prefers-reduced-motion: reduce) {
   .tab,
-  .label { transition: none; }
+  .label,
+  .key,
+  .keyGlyph { transition: none; }
   .tab:active:not([aria-disabled="true"]) .label { transform: none; }
+  .key,
+  .key:active .keyGlyph { scale: none; }
 }

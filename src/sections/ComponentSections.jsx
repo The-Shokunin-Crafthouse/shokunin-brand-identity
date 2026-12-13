@@ -868,6 +868,12 @@ const FOLDER_ITEMS = [
 
 const FOLDER_ITEMS_DISABLED = FOLDER_ITEMS.map((item) => (item.value === 'files' ? { ...item, disabled: true } : item));
 
+const FOLDER_ITEMS_LONG = ['Overview', 'Activity', 'Members', 'Files', 'Reports', 'Settings', 'Billing', 'Integrations', 'Webhooks'].map((name) => ({
+  value: name.toLowerCase(),
+  label: name,
+  content: <p style={panelText}>{name}. The row is wider than its box, so it scrolls: the edges fade, a mouse gets a key on each side with more tabs, and the selected tab is always scrolled clear of the fade.</p>,
+}));
+
 function FolderTabsDemo({ defaultValue = 'comments', items = FOLDER_ITEMS }) {
   return (
     <div style={{ inlineSize: '100%', maxInlineSize: 'calc(var(--sc-p-space-64) * 5)' }}>
@@ -896,6 +902,7 @@ export function FolderTabsPage() {
         { name: 'Focus (tab to the tablist)', token: '--sc-color-border-focus', render: <FolderTabsDemo defaultValue="comments" /> },
         { name: 'Active (hold a tab)', token: '--sc-motion-press-scale', render: <FolderTabsDemo defaultValue="comments" /> },
         { name: 'Disabled tab', token: '--sc-color-text-disabled', render: <FolderTabsDemo defaultValue="post" items={FOLDER_ITEMS_DISABLED} /> },
+        { name: 'Overflow (scroll, wheel or arrow keys)', token: '--sc-shadow-control-key', render: <FolderTabsDemo defaultValue="overview" items={FOLDER_ITEMS_LONG} /> },
       ]}
       tokenRows={[
         { prop: 'Sheet fill (tab, curves, panel)', token: '--sc-color-folder-tabs-surface' },
@@ -913,11 +920,16 @@ export function FolderTabsPage() {
         { prop: 'Panel padding', token: '--sc-space-layout-inset-sm', light: '16px' },
         { prop: 'Press scale', token: '--sc-motion-press-scale' },
         { prop: 'Text motion', token: '--sc-motion-hover-duration' },
+        { prop: 'Scroll key face', token: '--sc-color-surface-raised' },
+        { prop: 'Scroll key lift', token: '--sc-shadow-control-key' },
+        { prop: 'Scroll key hover', token: '--sc-color-control-key-hover-fill' },
+        { prop: 'Scroll key size', token: '--sc-size-icon-sm', light: '16 + 2 × 8 = 32px' },
+        { prop: 'Fade and scroll-padding', token: '--sc-space-component-gap-md', light: 'key + 8 = 40px (touch 24px)' },
       ]}
       rulesTitle="Three rules for a tab that belongs to its panel."
       rules={[
         { name: 'The edge is an exception, not a precedent', text: 'SCDS boxes are fills. The ring here is the reel\'s step 2, kept because the curve needs a line to follow. Set the edge token to the surface token for a fill-only sheet; nothing else changes.' },
-        { name: 'Few, short labels', text: 'Tabs never scroll or wrap: a scroll container would clip the curves. Three to five one-word labels fit at 390. More than that is a select.' },
+        { name: 'A long row scrolls, never wraps', text: 'From Ariakit\'s scrollable-tabs post: the edges fade, a mouse gets a key on each side with more tabs, the fade and key grow in as the first tab leaves, a spent key stays under the pointer so a fast click hits nothing, and scroll-padding keeps the focused tab clear of the fade.' },
         { name: 'Press the label, never the tab', text: 'The tab is joined to the panel by its curves. Scaling it would tear the join, so only the label takes the press.' },
       ]}
     />

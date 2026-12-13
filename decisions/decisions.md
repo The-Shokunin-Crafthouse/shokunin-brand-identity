@@ -3075,3 +3075,22 @@ Levi: the trailing arrow uses Phosphor's bold weight, not regular. Code: `ArrowR
 
 - The 1px ring (`color.folderTabs.edge` = `border.default`) stays as shipped. It remains a named exception for FolderTabs only, not a precedent for other boxes.
 - The Figma master in the SCDS library draws the same ring.
+
+### 2026-12-12: FolderTabs scrolls, from Ariakit's scrollable-tabs post
+
+**Source.** Levi, 2026-12-12: "add more to it from this reel" (instagram.com/p/DgX5GxIFg6V, Ariakit, five slides, one detail each, no code shown). Supersedes the 2026-12-12 FolderTabs limit "tabs do not scroll or wrap".
+
+**Decision.** A FolderTabs row wider than its box scrolls sideways with no scrollbar, with the post's five details: (1) the edges fade by a mask; (2) a fine pointer gets a key on each side that has more tabs, touch gets none; (3) the fade and the key grow in over the first fade's width of scroll, on a CSS scroll-driven animation; (4) a spent key stays under the pointer, flat and disabled, until the pointer leaves, so a fast extra click hits nothing; (5) `scroll-padding-inline` equals the fade, and every focused or selected tab is scrolled inside it.
+
+**Claude's calls (reversible, in standard).**
+- The key is the shared control key (surface.raised, control.keyShade at 135deg, shadow.control.key, the Button primary hover and press), sized as the Stepper key with the small glyph: 32px. No new tokens.
+- Fade = key + gap.md = 40px on a fine pointer; 2 × tab inline padding = 24px on touch. The post showed 69px at 1080 wide.
+- Key scale at the edge 0.75, from slide 3; a component constant, `--folder-key-from`.
+- The 1px overlap onto the panel moved from the tab to the bar, because the scrolling row clips what leaves it. The touch slop opens room above the row and pulls the row back up by the same amount.
+- Once the first tab has scrolled away, the panel's corner is round again even if the first tab is selected.
+- `scripts/verify-light.mjs` graded every linear-gradient as a key face, so the mask failed it. A mask is alpha only, so mask declarations are no longer graded; a test proves a face beside a mask is still graded (red before the fix, green after).
+- No scroll-driven animation support (Firefox today): each end is fully on or off by the measured scroll position.
+
+**Proof.** Chrome, built-in browser: the fade and key track scroll 0, 20, 40px as 0, 0.5, 1 and reverse at the far end; three clicks on the end key reached the end, the spent key held with `not-allowed` and the third click selected nothing, focus stayed off the key, the key let go when the pointer left; End and ArrowLeft put the focused tab exactly 40px in from the edge; at 390 with touch emulation the keys are gone, the fade is 24px, the slop reaches 47px above a tab's foot, the bar stays 37px, no page overflow. `npm run build`, `components:index:check`, `tokens:map:check`, `test:scripts` 49/49.
+
+**Not in this change.** Firefox and Safari not verified; reduced motion not exercised in a browser; right-to-left rows not handled; the Figma master does not draw the overflow state yet.
