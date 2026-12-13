@@ -20,6 +20,7 @@
  *   4. Inset layers obey 1 only: a recess darkens its top-left wall (+,+) and
  *      a convex face may light it (+,+); both are the same light.
  *   5. Every face gradient in a component's CSS is linear-gradient(135deg, …).
+ *      A mask gradient is alpha only and is not a face (FolderTabs, 2026-12-12).
  *   6. No component transitions box-shadow (or `all`): Button, Card, TextField
  *      and the rest repeat 10+ times on a page, and a shadow transition
  *      repaints every frame. Press motion stays on transform.
@@ -157,7 +158,10 @@ export function checkLight({ semantic, css, exempt = EXEMPT, exemptCss = EXEMPT_
       if (/\bbox-shadow\b|\ball\b/.test(m[1])) failures.push(`${file}: transitions box-shadow; shadow changes snap on controls that repeat (press stays on transform)`);
     }
     if (exemptCss.some((e) => e.file === file)) continue;
-    for (const m of clean.matchAll(/linear-gradient\(\s*([^,]+),/g)) {
+    // A mask gradient carries alpha only, so no light: drop mask declarations
+    // (mask, mask-image, -webkit- forms) before grading face gradients.
+    const faces = clean.replace(/(?:-webkit-)?mask(?:-image)?\s*:[^;}]*/g, '');
+    for (const m of faces.matchAll(/linear-gradient\(\s*([^,]+),/g)) {
       if (m[1].trim() !== '135deg') failures.push(`${file}: face gradient "${m[0]}…" must run at 135deg`);
     }
   }

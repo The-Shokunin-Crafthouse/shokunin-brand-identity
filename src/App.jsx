@@ -23,7 +23,7 @@ import { MarkSection } from './sections/MarkSection.jsx';
 import {
   ButtonPage, StatusPillPage, CardPage, TextFieldPage, ToastPage, SwitchPage,
   AvatarPage, ProgressPage, TooltipPage, DividerPage, NavBarPage,
-  SegmentedControlPage, StepperPage, SliderPage, WorkingMarkPage,
+  SegmentedControlPage, FolderTabsPage, StepperPage, SliderPage, WorkingMarkPage,
 } from './sections/ComponentSections.jsx';
 import {
   PlusFieldPage, SectionDividerPage, HeadingRulePage, PlusUnderlinePage, PlusProgressPage,
@@ -97,6 +97,7 @@ const NAV = [
       { id: 'divider', label: 'Divider' },
       { id: 'navbar', label: 'NavBar' },
       { id: 'segmented-control', label: 'Segmented Control' },
+      { id: 'folder-tabs', label: 'Folder Tabs' },
       { id: 'stepper', label: 'Stepper' },
       { id: 'working-mark', label: 'Working Mark' },
       { id: 'specimen', label: 'Specimen' },
@@ -178,6 +179,7 @@ const SECTIONS = {
   divider: DividerPage,
   navbar: NavBarPage,
   'segmented-control': SegmentedControlPage,
+  'folder-tabs': FolderTabsPage,
   stepper: StepperPage,
   'working-mark': WorkingMarkPage,
   specimen: SpecimenSection,

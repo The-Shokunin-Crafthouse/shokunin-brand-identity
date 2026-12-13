@@ -3056,3 +3056,51 @@ Levi: the trailing arrow uses Phosphor's bold weight, not regular. Code: `ArrowR
 - **Decision:** `Button.jsx` defaults `arrow` to `false`. A Button that opens another page sets `arrow`. A Button that acts in place (submit, toggle, open a dialog, copy, cancel, delete) shows none. The exception is closed. The arrow, the Button and the loading mark are otherwise unchanged.
 - **Change:** `Button.jsx` default and docblock; `Button.tokens.md`; the Code Connect comment; the tune registry default; the showcase call sites (five opens-page Buttons now set `arrow`, two `arrow={false}` props removed as redundant); the PlusField doc examples (three opens-page Buttons set `arrow`: Get in touch, View work, Back home).
 - **Not done here:** the Figma set still draws `Icon=Trailing` as its default variant, and Code Connect maps it to `arrow` true, so Figma and code agree per instance. Other repos' Buttons are counted in the PR (WQ-208 slice 2), not edited.
+
+### 2026-12-12: FolderTabs, a new component from Ariakit's folder-tab reel
+
+**Status:** Accepted. Levi: "add a folder tab component to SCDS based on these exact specs" (instagram.com/reel/Dgncu2YCZOm, Ariakit).
+**Slug:** folder-tabs
+
+- **Source:** the reel's video, read frame by frame (the caption names only the four steps). The code in the reel, transcribed: `[aria-selected="true"]::before, ::after { position: absolute; bottom: 0; width: var(--r); height: var(--r) }`, `::before { right: 100%; --x: 0% }`, `::after { left: 100%; --x: 100% }`, background `radial-gradient(circle at var(--x) 0, transparent calc(var(--r) - 1.2px), var(--edge) calc(var(--r) - 0.8px) calc(var(--r) - 0.2px), var(--surface) calc(var(--r) + 0.2px))`, and `.tabs:has(:first-child[aria-selected="true"]) { [role="tabpanel"] { border-top-left-radius: 0 } [aria-selected="true"]::before { content: none } }`. The reel's curve box is 12 × 12.
+- **Decision:** `src/components/FolderTabs/` ships the reel's four steps as written. `--r`, `--surface` and `--edge` read three new role tokens: `radius.folderTabs` (= `space.12`, no radius primitive sits at 12px; the tooltip precedent), `color.folderTabs.surface` (= `surface.floating`) and `color.folderTabs.edge` (= `border.default`). `1px` reads `border.width.default`; the fifth of a pixel is a component constant, `--folder-aa`, documented as antialiasing, not a size.
+- **Blocklist exception (named, not a precedent):** the edge is a 1px ring around the selected tab and the panel, an outline-stroke match and against "boxes are fills" (2026-10-09). The reel's step 2 is the ring and Levi asked for the exact spec, so it ships for FolderTabs only, like the Secondary Button outline (ADR studio-pm-shell-blocklist-exception). Setting `color.folderTabs.edge` to `color.folderTabs.surface` makes the sheet fill-only with no other change.
+- **Claude's calls (reversible):** WAI-ARIA tabs with automatic activation, roving tabindex, Home / End, disabled tabs skipped; the press scales the label, not the tab, so the curves stay joined; the focus ring sits inside the tab; the `select` role sound, as SegmentedControl; on coarse pointers the label's `::after` grows the hit area to `size.touch-target` (48px) upward from the tab's foot, since the tab draws 36.5px; forced colors drop the curves and keep a `Highlight` tab edge. Tabs never scroll or wrap (a scroll container would clip the curves). Package export added (`FolderTabs`), showcase page `#folder-tabs`.
+- **Proof:** computed `::before` background resolves to the reel's stops (10.8, 11.2 to 11.8, 12.2px at r = 12); at 6× zoom the tab side, the curve and the panel edge are one line with no seam; first tab selected gives panel radius 0 and no `::before`; keyboard: Right / Left wrap, Home / End, a disabled tab is skipped and a click on it does nothing; light and dark render; at 390 nothing overflows and the hit test reaches every tab 47px above its foot and not at 50px. `npm run build`, `components:index:check`, `tokens:map:check` and 48/48 script tests pass. No console errors.
+- **Not in this change:** no Figma master in the SCDS library; no Code Connect mapping; no sc-tune registry entry; the edge's non-text contrast against the page is not graded (border.default is 2.34:1 on the light page).
+
+### 2026-12-12 amendment: FolderTabs keeps the edge
+
+**Status:** Accepted. Levi chose "Keep the edge" on 2026-12-12, asked after PR #146 opened.
+
+- The 1px ring (`color.folderTabs.edge` = `border.default`) stays as shipped. It remains a named exception for FolderTabs only, not a precedent for other boxes.
+- The Figma master in the SCDS library draws the same ring.
+
+### 2026-12-12: FolderTabs scrolls, from Ariakit's scrollable-tabs post
+
+**Source.** Levi, 2026-12-12: "add more to it from this reel" (instagram.com/p/DgX5GxIFg6V, Ariakit, five slides, one detail each, no code shown). Supersedes the 2026-12-12 FolderTabs limit "tabs do not scroll or wrap".
+
+**Decision.** A FolderTabs row wider than its box scrolls sideways with no scrollbar, with the post's five details: (1) the edges fade by a mask; (2) a fine pointer gets a key on each side that has more tabs, touch gets none; (3) the fade and the key grow in over the first fade's width of scroll, on a CSS scroll-driven animation; (4) a spent key stays under the pointer, flat and disabled, until the pointer leaves, so a fast extra click hits nothing; (5) `scroll-padding-inline` equals the fade, and every focused or selected tab is scrolled inside it.
+
+**Claude's calls (reversible, in standard).**
+- The key is the shared control key (surface.raised, control.keyShade at 135deg, shadow.control.key, the Button primary hover and press), sized as the Stepper key with the small glyph: 32px. No new tokens.
+- Fade = key + gap.md = 40px on a fine pointer; 2 × tab inline padding = 24px on touch. The post showed 69px at 1080 wide.
+- Key scale at the edge 0.75, from slide 3; a component constant, `--folder-key-from`.
+- The 1px overlap onto the panel moved from the tab to the bar, because the scrolling row clips what leaves it. The touch slop opens room above the row and pulls the row back up by the same amount.
+- Once the first tab has scrolled away, the panel's corner is round again even if the first tab is selected.
+- `scripts/verify-light.mjs` graded every linear-gradient as a key face, so the mask failed it. A mask is alpha only, so mask declarations are no longer graded; a test proves a face beside a mask is still graded (red before the fix, green after).
+- No scroll-driven animation support (Firefox today): each end is fully on or off by the measured scroll position.
+
+**Proof.** Chrome, built-in browser: the fade and key track scroll 0, 20, 40px as 0, 0.5, 1 and reverse at the far end; three clicks on the end key reached the end, the spent key held with `not-allowed` and the third click selected nothing, focus stayed off the key, the key let go when the pointer left; End and ArrowLeft put the focused tab exactly 40px in from the edge; at 390 with touch emulation the keys are gone, the fade is 24px, the slop reaches 47px above a tab's foot, the bar stays 37px, no page overflow. `npm run build`, `components:index:check`, `tokens:map:check`, `test:scripts` 49/49.
+
+**Not in this change.** Firefox and Safari not verified; reduced motion not exercised in a browser; right-to-left rows not handled; the Figma master does not draw the overflow state yet.
+
+### 2026-12-12 amendment: FolderTabs Figma master
+
+The SCDS library (`0zVoxaLJQkjHENYJlQk1VT`) has a FolderTabs page (`670:2`) in the Global section, after Avatar:
+- Variables `color/folderTabs/surface` (= `color/surface/floating`, fill scopes), `color/folderTabs/edge` (= `color/border/default`, stroke scope) and `radius/folderTabs` (= Primitives `space/12`, corner-radius scope), with WEB code syntax `var(--sc-...)`.
+- `FolderTabs/Tab` (`673:27`): State = Default, Hover, Active, Disabled, Selected, Selected focus. The selected tab carries both outward curves as 12 x 12 vectors (fill outside r 12, edge ring between 11 and 12), pinned to the tab's feet by constraints so they track any label width.
+- `FolderTabs/Key` (`673:68`): Side = Start, End × State = Rest, Hover, Pressed, Spent; the shared control key (surface.raised, control.keyShade at 135deg, shadow/control/key styles), the library caret rotated, 32px.
+- `FolderTabs` (`674:95`): Layout = Fits, First selected, Overflow. Overflow clips the row under an alpha fade mask of 40px per end, with a key on each side and the selected tab one fade in.
+
+Every fill, stroke, radius, padding and gap is bound to a variable, except the fade mask's alpha stops (a mask reads alpha only). Not published: library publish is Levi's step.

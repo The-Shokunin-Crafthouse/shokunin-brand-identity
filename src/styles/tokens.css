@@ -529,6 +529,8 @@
   --sc-color-tooltip-surface: var(--sc-p-color-utility-white);
   --sc-color-tooltip-text: var(--sc-p-color-warm-gray-800);
   --sc-color-avatar-ground: var(--sc-p-color-warm-gray-200);
+  --sc-color-folder-tabs-surface: var(--sc-color-surface-floating);
+  --sc-color-folder-tabs-edge: var(--sc-color-border-default);
   --sc-color-toast-surface: var(--sc-color-surface-raised);
   --sc-color-toast-text: var(--sc-color-text-primary);
   --sc-color-toast-badge-success: var(--sc-color-status-success);
@@ -548,6 +550,7 @@
   --sc-border-focus-offset: var(--sc-p-space-micro-2);
   --sc-radius-field: var(--sc-p-radius-default);
   --sc-radius-card: var(--sc-radius-surface);
+  --sc-radius-folder-tabs: var(--sc-p-space-12);
   --sc-radius-toast-plate: var(--sc-radius-pill);
   --sc-radius-toast-badge: var(--sc-radius-pill);
   --sc-radius-toast-dismiss: var(--sc-radius-pill);
@@ -1066,6 +1069,8 @@
   --sc-color-tooltip-surface: var(--sc-p-color-dark-deep4);
   --sc-color-tooltip-text: var(--sc-p-color-dark-text-primary);
   --sc-color-avatar-ground: var(--sc-p-color-dark-deep8);
+  --sc-color-folder-tabs-surface: var(--sc-color-surface-floating);
+  --sc-color-folder-tabs-edge: var(--sc-color-border-default);
   --sc-color-toast-surface: var(--sc-color-surface-raised);
   --sc-color-toast-text: var(--sc-color-text-primary);
   --sc-color-toast-badge-success: var(--sc-color-status-success);
@@ -1085,6 +1090,7 @@
   --sc-border-focus-offset: var(--sc-p-space-micro-2);
   --sc-radius-field: var(--sc-p-radius-default);
   --sc-radius-card: var(--sc-radius-surface);
+  --sc-radius-folder-tabs: var(--sc-p-space-12);
   --sc-radius-toast-plate: var(--sc-radius-pill);
   --sc-radius-toast-badge: var(--sc-radius-pill);
   --sc-radius-toast-dismiss: var(--sc-radius-pill);
