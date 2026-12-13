@@ -171,8 +171,8 @@ public enum SCDS {
     public static let semanticVersion = "0.1.0"
     public static let sourceGenerated = "2026-05-26"
     public static let primitivesHash = "0f16fdaa6edac4a0"
-    public static let semanticHash = "eee81cb191714a40"
-    public static let tokenCount = 383
+    public static let semanticHash = "d3624d535ca7598f"
+    public static let tokenCount = 386
   }
 
   // MARK: - Color
@@ -881,6 +881,18 @@ public enum SCDS {
         dark:  (0.027451, 0.035294, 0.039216, 1)
     )
 
+    /// `color.folderTabs.surface`
+    public static let folderTabsSurface = SwiftUI.Color.scdsDynamic(
+        light: (0.972549, 0.964706, 0.94902, 1),
+        dark:  (0.090196, 0.109804, 0.129412, 1)
+    )
+
+    /// `color.folderTabs.edge`
+    public static let folderTabsEdge = SwiftUI.Color.scdsDynamic(
+        light: (0.603922, 0.568627, 0.52549, 1),
+        dark:  (0.301961, 0.32549, 0.356863, 1)
+    )
+
     /// `color.toast.surface`
     public static let toastSurface = SwiftUI.Color.scdsDynamic(
         light: (0.945098, 0.937255, 0.921569, 1),
@@ -1416,6 +1428,9 @@ public enum SCDS {
 
     /// `radius.card`
     public static let card: CGFloat = 8
+
+    /// `radius.folderTabs`
+    public static let folderTabs: CGFloat = 12
 
     /// `radius.toast.plate`
     public static let toastPlate: CGFloat = 9999
