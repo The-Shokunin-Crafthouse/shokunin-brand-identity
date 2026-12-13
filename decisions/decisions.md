@@ -3068,3 +3068,10 @@ Levi: the trailing arrow uses Phosphor's bold weight, not regular. Code: `ArrowR
 - **Claude's calls (reversible):** WAI-ARIA tabs with automatic activation, roving tabindex, Home / End, disabled tabs skipped; the press scales the label, not the tab, so the curves stay joined; the focus ring sits inside the tab; the `select` role sound, as SegmentedControl; on coarse pointers the label's `::after` grows the hit area to `size.touch-target` (48px) upward from the tab's foot, since the tab draws 36.5px; forced colors drop the curves and keep a `Highlight` tab edge. Tabs never scroll or wrap (a scroll container would clip the curves). Package export added (`FolderTabs`), showcase page `#folder-tabs`.
 - **Proof:** computed `::before` background resolves to the reel's stops (10.8, 11.2 to 11.8, 12.2px at r = 12); at 6× zoom the tab side, the curve and the panel edge are one line with no seam; first tab selected gives panel radius 0 and no `::before`; keyboard: Right / Left wrap, Home / End, a disabled tab is skipped and a click on it does nothing; light and dark render; at 390 nothing overflows and the hit test reaches every tab 47px above its foot and not at 50px. `npm run build`, `components:index:check`, `tokens:map:check` and 48/48 script tests pass. No console errors.
 - **Not in this change:** no Figma master in the SCDS library; no Code Connect mapping; no sc-tune registry entry; the edge's non-text contrast against the page is not graded (border.default is 2.34:1 on the light page).
+
+### 2026-12-12 amendment: FolderTabs keeps the edge
+
+**Status:** Accepted. Levi chose "Keep the edge" on 2026-12-12, asked after PR #146 opened.
+
+- The 1px ring (`color.folderTabs.edge` = `border.default`) stays as shipped. It remains a named exception for FolderTabs only, not a precedent for other boxes.
+- The Figma master in the SCDS library draws the same ring.
