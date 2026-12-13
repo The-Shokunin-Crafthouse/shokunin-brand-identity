@@ -3094,3 +3094,13 @@ Levi: the trailing arrow uses Phosphor's bold weight, not regular. Code: `ArrowR
 **Proof.** Chrome, built-in browser: the fade and key track scroll 0, 20, 40px as 0, 0.5, 1 and reverse at the far end; three clicks on the end key reached the end, the spent key held with `not-allowed` and the third click selected nothing, focus stayed off the key, the key let go when the pointer left; End and ArrowLeft put the focused tab exactly 40px in from the edge; at 390 with touch emulation the keys are gone, the fade is 24px, the slop reaches 47px above a tab's foot, the bar stays 37px, no page overflow. `npm run build`, `components:index:check`, `tokens:map:check`, `test:scripts` 49/49.
 
 **Not in this change.** Firefox and Safari not verified; reduced motion not exercised in a browser; right-to-left rows not handled; the Figma master does not draw the overflow state yet.
+
+### 2026-12-12 amendment: FolderTabs Figma master
+
+The SCDS library (`0zVoxaLJQkjHENYJlQk1VT`) has a FolderTabs page (`670:2`) in the Global section, after Avatar:
+- Variables `color/folderTabs/surface` (= `color/surface/floating`, fill scopes), `color/folderTabs/edge` (= `color/border/default`, stroke scope) and `radius/folderTabs` (= Primitives `space/12`, corner-radius scope), with WEB code syntax `var(--sc-...)`.
+- `FolderTabs/Tab` (`673:27`): State = Default, Hover, Active, Disabled, Selected, Selected focus. The selected tab carries both outward curves as 12 x 12 vectors (fill outside r 12, edge ring between 11 and 12), pinned to the tab's feet by constraints so they track any label width.
+- `FolderTabs/Key` (`673:68`): Side = Start, End × State = Rest, Hover, Pressed, Spent; the shared control key (surface.raised, control.keyShade at 135deg, shadow/control/key styles), the library caret rotated, 32px.
+- `FolderTabs` (`674:95`): Layout = Fits, First selected, Overflow. Overflow clips the row under an alpha fade mask of 40px per end, with a key on each side and the selected tab one fade in.
+
+Every fill, stroke, radius, padding and gap is bound to a variable, except the fade mask's alpha stops (a mask reads alpha only). Not published: library publish is Levi's step.
