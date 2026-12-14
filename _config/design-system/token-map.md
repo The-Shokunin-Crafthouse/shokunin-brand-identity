@@ -5,7 +5,7 @@
 # Design Token Map — The Shokunin Crafthouse · Brand Identity
 
 **Generated** from `tokens/primitives.json` + `tokens/semantic.json`.
-**Source fingerprint:** `c4c4a2c1294c` · **218 primitives · 386 semantic tokens.**
+**Source fingerprint:** `f6c3675d2f98` · **220 primitives · 394 semantic tokens.**
 
 > **This file is a mirror, not the source.** `tokens/*.json` is upstream; this document and the Figma
 > library are generated from / synced to it. It previously claimed the opposite — that both were
@@ -196,6 +196,18 @@ primitives directly. Surfaced here for traceability.
 | Token Name | CSS var | Value | Notes |
 |---|---|---|---|
 | `color/tealRgb` | `--sc-p-color-teal-rgb` | `3 142 147` | Channel triplet (sRGB) of teal.500 (#038E93) for rgb() composition. |
+
+#### `color/errorLightRgb`
+
+| Token Name | CSS var | Value | Notes |
+|---|---|---|---|
+| `color/errorLightRgb` | `--sc-p-color-error-light-rgb` | `127 29 29` | Channel triplet (sRGB) of status.error.light (#7F1D1D) for rgb() composition. |
+
+#### `color/errorDarkRgb`
+
+| Token Name | CSS var | Value | Notes |
+|---|---|---|---|
+| `color/errorDarkRgb` | `--sc-p-color-error-dark-rgb` | `254 107 103` | Channel triplet (sRGB) of status.error.dark (#FE6B67) for rgb() composition. |
 
 #### `color/shadeWarmRgb`
 
@@ -752,6 +764,15 @@ channel-triplet primitives) rather than an alias to a single primitive.
 | `color/folderTabs/surface` | `--sc-color-folder-tabs-surface` | `color/surface/floating` | `⚠ unresolved` | `color/surface/floating` | `⚠ unresolved` | 2026-12-12 · FolderTabs (Ariakit folder-tab reel, instagram.com/reel/Dgncu2YCZOm, Levi: 'these exact specs'). |
 | `color/folderTabs/edge` | `--sc-color-folder-tabs-edge` | `color/border/default` | `⚠ unresolved` | `color/border/default` | `⚠ unresolved` | 2026-12-12 · FolderTabs (Ariakit folder-tab reel, instagram.com/reel/Dgncu2YCZOm, Levi: 'these exact specs'). |
 
+#### `color/fileUpload`
+
+| Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
+|---|---|---|---|---|---|---|
+| `color/fileUpload/well` | `--sc-color-file-upload-well` | `color/input/well` | `⚠ unresolved` | `color/input/well` | `⚠ unresolved` | 2026-12-14 · FileUpload (designmotionhq file-upload reel, instagram.com/reel/Df2asmwDvzX: react on drag, show real progress, explain errors, preview the file). |
+| `color/fileUpload/wellDrag` | `--sc-color-file-upload-well-drag` | _literal_ | `rgb(var(--sc-p-color-teal-rgb) / 0.08)` | _literal_ | `rgb(var(--sc-p-color-teal-rgb) / 0.16)` | 2026-12-14 · FileUpload (designmotionhq file-upload reel, instagram.com/reel/Df2asmwDvzX: react on drag, show real progress, explain errors, preview the file). |
+| `color/fileUpload/wellReject` | `--sc-color-file-upload-well-reject` | _literal_ | `rgb(var(--sc-p-color-error-light-rgb) / 0.1)` | _literal_ | `rgb(var(--sc-p-color-error-dark-rgb) / 0.24)` | 2026-12-14 · FileUpload (designmotionhq file-upload reel, instagram.com/reel/Df2asmwDvzX: react on drag, show real progress, explain errors, preview the file). |
+| `color/fileUpload/thumb` | `--sc-color-file-upload-thumb` | `color/surface/sunk` | `⚠ unresolved` | `color/surface/sunk` | `⚠ unresolved` | 2026-12-14 · FileUpload (designmotionhq file-upload reel, instagram.com/reel/Df2asmwDvzX: react on drag, show real progress, explain errors, preview the file). |
+
 #### `color/toast`
 
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
@@ -882,6 +903,12 @@ channel-triplet primitives) rather than an alias to a single primitive.
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
 |---|---|---|---|---|---|---|
 | `radius/folderTabs` | `--sc-radius-folder-tabs` | `space/12` | `12px` | `space/12` | `12px` | 2026-12-12 · FolderTabs (Ariakit folder-tab reel, instagram.com/reel/Dgncu2YCZOm, Levi: 'these exact specs'). |
+
+#### `radius/fileUpload`
+
+| Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
+|---|---|---|---|---|---|---|
+| `radius/fileUpload` | `--sc-radius-file-upload` | `radius/card` | `⚠ unresolved` | `radius/card` | `⚠ unresolved` | 2026-12-14 · FileUpload (designmotionhq file-upload reel, instagram.com/reel/Df2asmwDvzX: react on drag, show real progress, explain errors, preview the file). |
 
 #### `radius/toast`
 
@@ -1169,6 +1196,13 @@ channel-triplet primitives) rather than an alias to a single primitive.
 |---|---|---|---|---|---|---|
 | `shadow/tooltip/plate` | `--sc-shadow-tooltip-plate` | _literal_ | `2px 2px 6px 0 rgb(var(--sc-p-color-shade-warm-rgb) / 0.50)` | _literal_ | `3px 3px 7px 0 rgb(var(--sc-p-color-black-rgb) / 0.50)` | 2026-10-08 · Tooltip (physical-controls Tier 2: a raised plate with a short lift), tuned in sc-tune. |
 
+#### `shadow/fileUpload`
+
+| Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
+|---|---|---|---|---|---|---|
+| `shadow/fileUpload/well` | `--sc-shadow-file-upload-well` | _literal_ | `inset 1px 1px 3px 0 rgb(var(--sc-p-color-shade-warm-rgb) / 0.32), inset -1px -1px 1px 0 rgb(var(--sc-p-color-highlight-warm-rgb) / 0.80)` | _literal_ | `inset 2px 2px 4px 0 rgb(var(--sc-p-color-black-rgb) / 0.4), inset -1px -1px 1px 0 rgb(var(--sc-p-color-highlight-cool-rgb) / 0.08)` | 2026-12-14 · FileUpload (designmotionhq file-upload reel, instagram.com/reel/Df2asmwDvzX: react on drag, show real progress, explain errors, preview the file). |
+| `shadow/fileUpload/drag` | `--sc-shadow-file-upload-drag` | _literal_ | `inset 0 0 0 2px rgb(var(--sc-p-color-teal-rgb) / 1), 0 0 0 4px rgb(var(--sc-p-color-teal-rgb) / 0.16), 0 0 24px 0 rgb(var(--sc-p-color-teal-rgb) / 0.32)` | _literal_ | `inset 0 0 0 2px rgb(var(--sc-p-color-teal-rgb) / 1), 0 0 0 4px rgb(var(--sc-p-color-teal-rgb) / 0.16), 0 0 24px 0 rgb(var(--sc-p-color-teal-rgb) / 0.32)` | 2026-12-14 · FileUpload (designmotionhq file-upload reel, instagram.com/reel/Df2asmwDvzX: react on drag, show real progress, explain errors, preview the file). |
+
 #### `shadow/toast`
 
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
@@ -1178,6 +1212,12 @@ channel-triplet primitives) rather than an alias to a single primitive.
 | `shadow/toast/glassText` | `--sc-shadow-toast-glass-text` | `shadow/card/glass/text/auto` | `⚠ unresolved` | `shadow/card/glass/text/auto` | `⚠ unresolved` | 2026-10-10 · Toast (Alert folds into Toast, decisions 2026-10-08; physical-controls Tier 2), tuned in sc-tune. |
 
 ### Size · Semantic
+
+#### `size/fileUpload`
+
+| Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
+|---|---|---|---|---|---|---|
+| `size/fileUpload/thumb` | `--sc-size-file-upload-thumb` | `space/48` | `48px` | `space/48` | `48px` | 2026-12-14 · FileUpload (designmotionhq file-upload reel, instagram.com/reel/Df2asmwDvzX: react on drag, show real progress, explain errors, preview the file). |
 
 #### `size/toast`
 

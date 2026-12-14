@@ -8,6 +8,7 @@ Import from `src/components/<Name>/<Name>.jsx`. One component: `node scripts/scd
 - **Button**: 4.0 · primary, secondary, tertiary, destructive, disabled, loading. Pill-radius control with a monospace-free… Props: variant, size, disabled, loading, arrow, type, sound, onClick.
 - **Card**: 3.3 · two styles (Levi, 2026-10-08). flat: surface.floating, no border, no shadow. glass: liquid glass over w… Props: variant, level, tone, interactive, as, onClick, style.
 - **Divider**: 3.5 · horizontal, vertical, with label. States ship in showcase grid: orientation × label-presence. Props: orientation, label.
+- **FileUpload**: NEW · a dropzone and its file list, from designmotionhq's file-upload reel (instagram.com/reel/Df2asmwDvzX, L… Props: upload, accept, maxSize, maxFiles, multiple, resumable, label, hint, disabled, onComplete, onRemove, sound, initialItems, previewDrag.
 - **FolderTabs**: NEW · tabs drawn as folder tabs, from Ariakit's folder-tab reel (instagram.com/reel/Dgncu2YCZOm, Levi 2026-12… Props: items, value, defaultValue, onChange, label, sound.
 - **HeadingRule**: brand element 2b · a heading followed by a plus-grid rule that fills the rest of the line and fades out at th… Props: variant, as, surface, shape, density.
 - **Icon**: studio wrapper around @phosphor-icons/react (scds-v2 default icon family). Props: glyph, weight, size, label.

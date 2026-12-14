@@ -23,6 +23,7 @@ export { Avatar } from './components/Avatar/Avatar.jsx';
 export { Button } from './components/Button/Button.jsx';
 export { Card } from './components/Card/Card.jsx';
 export { Divider } from './components/Divider/Divider.jsx';
+export { FileUpload } from './components/FileUpload/FileUpload.jsx';
 export { FolderTabs } from './components/FolderTabs/FolderTabs.jsx';
 export { Icon, IconProvider } from './components/Icon/Icon.jsx';
 export { TextField } from './components/TextField/TextField.jsx';

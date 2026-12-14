@@ -170,9 +170,9 @@ public enum SCDS {
     public static let primitivesVersion = "0.1.0"
     public static let semanticVersion = "0.1.0"
     public static let sourceGenerated = "2026-05-26"
-    public static let primitivesHash = "0f16fdaa6edac4a0"
-    public static let semanticHash = "d3624d535ca7598f"
-    public static let tokenCount = 386
+    public static let primitivesHash = "94c704ee7f911a90"
+    public static let semanticHash = "c09f305fd83184e6"
+    public static let tokenCount = 394
   }
 
   // MARK: - Color
@@ -893,6 +893,30 @@ public enum SCDS {
         dark:  (0.301961, 0.32549, 0.356863, 1)
     )
 
+    /// `color.fileUpload.well`
+    public static let fileUploadWell = SwiftUI.Color.scdsDynamic(
+        light: (1, 1, 1, 0.46),
+        dark:  (1, 1, 1, 0.15)
+    )
+
+    /// `color.fileUpload.wellDrag`
+    public static let fileUploadWellDrag = SwiftUI.Color.scdsDynamic(
+        light: (0.011765, 0.556863, 0.576471, 0.08),
+        dark:  (0.011765, 0.556863, 0.576471, 0.16)
+    )
+
+    /// `color.fileUpload.wellReject`
+    public static let fileUploadWellReject = SwiftUI.Color.scdsDynamic(
+        light: (0.498039, 0.113725, 0.113725, 0.1),
+        dark:  (0.996078, 0.419608, 0.403922, 0.24)
+    )
+
+    /// `color.fileUpload.thumb`
+    public static let fileUploadThumb = SwiftUI.Color.scdsDynamic(
+        light: (0.847059, 0.819608, 0.8, 1),
+        dark:  (0.027451, 0.035294, 0.039216, 1)
+    )
+
     /// `color.toast.surface`
     public static let toastSurface = SwiftUI.Color.scdsDynamic(
         light: (0.945098, 0.937255, 0.921569, 1),
@@ -1432,6 +1456,9 @@ public enum SCDS {
     /// `radius.folderTabs`
     public static let folderTabs: CGFloat = 12
 
+    /// `radius.fileUpload`
+    public static let fileUpload: CGFloat = 8
+
     /// `radius.toast.plate`
     public static let toastPlate: CGFloat = 9999
 
@@ -1487,6 +1514,9 @@ public enum SCDS {
 
   /// Named element sizes, including the touch-target floor.
   public enum Size {
+    /// `size.fileUpload.thumb`
+    public static let fileUploadThumb: CGFloat = 48
+
     /// `size.toast.width`
     public static let toastWidth: CGFloat = 380
 
@@ -2198,6 +2228,32 @@ public enum SCDS {
         ],
         dark: [
             SCDSShadowLayer(inset: false, x: 3, y: 3, blur: 7, spread: 0, rgb: (0, 0, 0), alpha: 0.5),
+        ]
+    )
+
+    /// `shadow.fileUpload.well` · 2 layers
+    public static let fileUploadWell = SCDSShadow(
+        light: [
+            SCDSShadowLayer(inset: true, x: 1, y: 1, blur: 3, spread: 0, rgb: (0.392157, 0.356863, 0.309804), alpha: 0.32),
+            SCDSShadowLayer(inset: true, x: -1, y: -1, blur: 1, spread: 0, rgb: (0.992157, 0.980392, 0.964706), alpha: 0.8),
+        ],
+        dark: [
+            SCDSShadowLayer(inset: true, x: 2, y: 2, blur: 4, spread: 0, rgb: (0, 0, 0), alpha: 0.4),
+            SCDSShadowLayer(inset: true, x: -1, y: -1, blur: 1, spread: 0, rgb: (0.858824, 0.921569, 1), alpha: 0.08),
+        ]
+    )
+
+    /// `shadow.fileUpload.drag` · 3 layers
+    public static let fileUploadDrag = SCDSShadow(
+        light: [
+            SCDSShadowLayer(inset: true, x: 0, y: 0, blur: 0, spread: 2, rgb: (0.011765, 0.556863, 0.576471), alpha: 1),
+            SCDSShadowLayer(inset: false, x: 0, y: 0, blur: 0, spread: 4, rgb: (0.011765, 0.556863, 0.576471), alpha: 0.16),
+            SCDSShadowLayer(inset: false, x: 0, y: 0, blur: 24, spread: 0, rgb: (0.011765, 0.556863, 0.576471), alpha: 0.32),
+        ],
+        dark: [
+            SCDSShadowLayer(inset: true, x: 0, y: 0, blur: 0, spread: 2, rgb: (0.011765, 0.556863, 0.576471), alpha: 1),
+            SCDSShadowLayer(inset: false, x: 0, y: 0, blur: 0, spread: 4, rgb: (0.011765, 0.556863, 0.576471), alpha: 0.16),
+            SCDSShadowLayer(inset: false, x: 0, y: 0, blur: 24, spread: 0, rgb: (0.011765, 0.556863, 0.576471), alpha: 0.32),
         ]
     )
 

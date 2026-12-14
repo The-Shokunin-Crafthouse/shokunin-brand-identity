@@ -99,6 +99,8 @@
   --sc-p-color-ink-rgb: 26 24 21;
   --sc-p-color-black-rgb: 0 0 0;
   --sc-p-color-teal-rgb: 3 142 147;
+  --sc-p-color-error-light-rgb: 127 29 29;
+  --sc-p-color-error-dark-rgb: 254 107 103;
   --sc-p-color-shade-warm-rgb: 100 91 79;
   --sc-p-color-highlight-warm-rgb: 253 250 246;
   --sc-p-color-highlight-cool-rgb: 219 235 255;
@@ -531,6 +533,10 @@
   --sc-color-avatar-ground: var(--sc-p-color-warm-gray-200);
   --sc-color-folder-tabs-surface: var(--sc-color-surface-floating);
   --sc-color-folder-tabs-edge: var(--sc-color-border-default);
+  --sc-color-file-upload-well: var(--sc-color-input-well);
+  --sc-color-file-upload-well-drag: rgb(var(--sc-p-color-teal-rgb) / 0.08);
+  --sc-color-file-upload-well-reject: rgb(var(--sc-p-color-error-light-rgb) / 0.1);
+  --sc-color-file-upload-thumb: var(--sc-color-surface-sunk);
   --sc-color-toast-surface: var(--sc-color-surface-raised);
   --sc-color-toast-text: var(--sc-color-text-primary);
   --sc-color-toast-badge-success: var(--sc-color-status-success);
@@ -551,6 +557,7 @@
   --sc-radius-field: var(--sc-p-radius-default);
   --sc-radius-card: var(--sc-radius-surface);
   --sc-radius-folder-tabs: var(--sc-p-space-12);
+  --sc-radius-file-upload: var(--sc-radius-card);
   --sc-radius-toast-plate: var(--sc-radius-pill);
   --sc-radius-toast-badge: var(--sc-radius-pill);
   --sc-radius-toast-dismiss: var(--sc-radius-pill);
@@ -586,6 +593,8 @@
   --sc-shadow-card-glass-text-dark: 0 0 2px rgb(var(--sc-p-color-white-rgb) / 0.50);
   --sc-shadow-card-glass-text-auto: var(--sc-shadow-card-glass-text-light);
   --sc-shadow-tooltip-plate: 2px 2px 6px 0 rgb(var(--sc-p-color-shade-warm-rgb) / 0.50);
+  --sc-shadow-file-upload-well: inset 1px 1px 3px 0 rgb(var(--sc-p-color-shade-warm-rgb) / 0.32), inset -1px -1px 1px 0 rgb(var(--sc-p-color-highlight-warm-rgb) / 0.80);
+  --sc-shadow-file-upload-drag: inset 0 0 0 2px rgb(var(--sc-p-color-teal-rgb) / 1), 0 0 0 4px rgb(var(--sc-p-color-teal-rgb) / 0.16), 0 0 24px 0 rgb(var(--sc-p-color-teal-rgb) / 0.32);
   --sc-shadow-toast-plate: 2px 2px 6px 0 rgb(var(--sc-p-color-shade-warm-rgb) / 0.50);
   --sc-shadow-toast-glass: var(--sc-shadow-card-glass-frosted);
   --sc-shadow-toast-glass-text: var(--sc-shadow-card-glass-text-auto);
@@ -837,6 +846,7 @@
   --sc-font-text-nav-node-line-height: var(--sc-p-font-text-text-tight-13-line-height);
   --sc-font-text-nav-node-letter-spacing: var(--sc-p-font-text-text-tight-13-letter-spacing);
   --sc-font-text-nav-node: var(--sc-p-font-text-text-tight-13);
+  --sc-size-file-upload-thumb: var(--sc-p-space-48);
   --sc-size-toast-width: 380px;
   --sc-size-toast-badge: 50px;
   --sc-size-toast-icon: var(--sc-p-space-20);
@@ -1071,6 +1081,10 @@
   --sc-color-avatar-ground: var(--sc-p-color-dark-deep8);
   --sc-color-folder-tabs-surface: var(--sc-color-surface-floating);
   --sc-color-folder-tabs-edge: var(--sc-color-border-default);
+  --sc-color-file-upload-well: var(--sc-color-input-well);
+  --sc-color-file-upload-well-drag: rgb(var(--sc-p-color-teal-rgb) / 0.16);
+  --sc-color-file-upload-well-reject: rgb(var(--sc-p-color-error-dark-rgb) / 0.24);
+  --sc-color-file-upload-thumb: var(--sc-color-surface-sunk);
   --sc-color-toast-surface: var(--sc-color-surface-raised);
   --sc-color-toast-text: var(--sc-color-text-primary);
   --sc-color-toast-badge-success: var(--sc-color-status-success);
@@ -1091,6 +1105,7 @@
   --sc-radius-field: var(--sc-p-radius-default);
   --sc-radius-card: var(--sc-radius-surface);
   --sc-radius-folder-tabs: var(--sc-p-space-12);
+  --sc-radius-file-upload: var(--sc-radius-card);
   --sc-radius-toast-plate: var(--sc-radius-pill);
   --sc-radius-toast-badge: var(--sc-radius-pill);
   --sc-radius-toast-dismiss: var(--sc-radius-pill);
@@ -1126,6 +1141,8 @@
   --sc-shadow-card-glass-text-dark: 0 0 2px rgb(var(--sc-p-color-black-rgb) / 0.70);
   --sc-shadow-card-glass-text-auto: var(--sc-shadow-card-glass-text-dark);
   --sc-shadow-tooltip-plate: 3px 3px 7px 0 rgb(var(--sc-p-color-black-rgb) / 0.50);
+  --sc-shadow-file-upload-well: inset 2px 2px 4px 0 rgb(var(--sc-p-color-black-rgb) / 0.4), inset -1px -1px 1px 0 rgb(var(--sc-p-color-highlight-cool-rgb) / 0.08);
+  --sc-shadow-file-upload-drag: inset 0 0 0 2px rgb(var(--sc-p-color-teal-rgb) / 1), 0 0 0 4px rgb(var(--sc-p-color-teal-rgb) / 0.16), 0 0 24px 0 rgb(var(--sc-p-color-teal-rgb) / 0.32);
   --sc-shadow-toast-plate: 3px 3px 7px 0 rgb(var(--sc-p-color-black-rgb) / 0.50);
   --sc-shadow-toast-glass: var(--sc-shadow-card-glass-frosted);
   --sc-shadow-toast-glass-text: var(--sc-shadow-card-glass-text-auto);
@@ -1377,6 +1394,7 @@
   --sc-font-text-nav-node-line-height: var(--sc-p-font-text-text-tight-13-line-height);
   --sc-font-text-nav-node-letter-spacing: var(--sc-p-font-text-text-tight-13-letter-spacing);
   --sc-font-text-nav-node: var(--sc-p-font-text-text-tight-13);
+  --sc-size-file-upload-thumb: var(--sc-p-space-48);
   --sc-size-toast-width: 380px;
   --sc-size-toast-badge: 50px;
   --sc-size-toast-icon: var(--sc-p-space-20);

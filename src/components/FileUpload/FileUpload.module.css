@@ -1,0 +1,390 @@
+/* tokens:
+ *   --sc-color-file-upload-well / -well-drag / -well-reject · zone fill (rest, accepted drag, refused drag)
+ *   --sc-shadow-file-upload-well     · zone recess, lit top left (physical UI)
+ *   --sc-shadow-file-upload-drag     · accepted drag: inset teal ring, halo, glow (the reel's border + glow)
+ *   --sc-radius-file-upload          · zone and row corner (= radius.card)
+ *   --sc-color-file-upload-thumb     · thumbnail ground
+ *   --sc-size-file-upload-thumb      · thumbnail, 48 square
+ *   --sc-color-surface-hover         · zone hover fill, remove-key hover
+ *   --sc-color-brand-accent-ink      · zone glyph and title on an accepted drag
+ *   --sc-color-status-error-ink      · zone glyph and title on a refused drag, row reason text
+ *   --sc-color-status-success-ink    · done tick
+ *   --sc-color-text-primary / -secondary / -disabled
+ *   --sc-color-border-focus, --sc-border-width-focus, --sc-border-focus-offset · focus ring
+ *   --sc-font-text-label-ui-medium-*  · zone title, file name
+ *   --sc-font-text-caption-*          · zone hint, row meta, row reason
+ *   --sc-font-text-mono-chrome-*      · row percent, thumbnail extension
+ *   --sc-space-layout-inset-md        · zone padding
+ *   --sc-space-component-gap-sm / -md / -lg · gaps
+ *   --sc-space-component-padding-sm   · row padding
+ *   --sc-size-icon-md / -sm, --sc-size-touch-target · glyph, remove key, hit slop
+ *   --sc-motion-hover-duration / -easing        · fill, ink (box-shadow snaps)
+ *   --sc-motion-press-scale / -duration / -easing, --sc-motion-press-release-* · zone press
+ *   --sc-motion-entrance-duration / -easing      · row arrival
+ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sc-space-component-gap-md);
+  width: 100%;
+}
+
+/* ── the zone ──────────────────────────────────────────────── */
+
+.zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sc-space-component-gap-sm);
+  width: 100%;
+  min-height: calc(var(--sc-size-touch-target) * 3);
+  padding: var(--sc-space-layout-inset-md);
+  border: none;
+  border-radius: var(--sc-radius-file-upload);
+  background-color: var(--sc-color-file-upload-well);
+  box-shadow: var(--sc-shadow-file-upload-well);
+  color: var(--sc-color-text-secondary);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--sc-motion-hover-duration) var(--sc-motion-hover-easing),
+    color var(--sc-motion-hover-duration) var(--sc-motion-hover-easing),
+    transform var(--sc-motion-press-release-duration) var(--sc-motion-press-release-easing);
+  /* box-shadow snaps (verify-light rule 6): the drag ring is on or off. */
+}
+
+.zone:hover:not([aria-disabled='true']) {
+  background-color: var(--sc-color-surface-hover);
+  color: var(--sc-color-text-primary);
+}
+
+.zone:focus-visible {
+  outline: var(--sc-border-width-focus) solid var(--sc-color-border-focus);
+  outline-offset: var(--sc-border-focus-offset);
+}
+
+.zone:active:not([aria-disabled='true']) {
+  transform: scale(var(--sc-motion-press-scale));
+  transition-duration: var(--sc-motion-press-duration);
+  transition-timing-function: var(--sc-motion-press-easing);
+}
+
+/* Signal 1: it answers back before the drop. Border, glow, copy. */
+.zone[data-state='drag'] {
+  background-color: var(--sc-color-file-upload-well-drag);
+  box-shadow: var(--sc-shadow-file-upload-drag);
+  color: var(--sc-color-brand-accent-ink);
+}
+
+.zone[data-state='reject'] {
+  background-color: var(--sc-color-file-upload-well-reject);
+  color: var(--sc-color-status-error-ink);
+  cursor: no-drop;
+}
+
+.zone[aria-disabled='true'] {
+  box-shadow: none;
+  color: var(--sc-color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Children never catch drag events, so dragenter/leave fire on the zone only. */
+.zone > * {
+  pointer-events: none;
+}
+
+.glyph {
+  display: inline-flex;
+  line-height: 0;
+  transition: transform var(--sc-motion-hover-duration) var(--sc-motion-hover-easing);
+}
+
+/* The glyph rises a step toward the drop: a cause (a file is over the zone),
+   not ornament. */
+.zone[data-state='drag'] .glyph {
+  transform: translateY(calc(var(--sc-space-component-gap-sm) * -1));
+}
+
+.title {
+  font-family: var(--sc-font-text-label-ui-medium-family);
+  font-size: var(--sc-font-text-label-ui-medium-size);
+  font-weight: var(--sc-font-text-label-ui-medium-weight);
+  line-height: var(--sc-font-text-label-ui-medium-line-height);
+  letter-spacing: var(--sc-font-text-label-ui-medium-letter-spacing);
+  color: var(--sc-color-text-primary);
+}
+
+.zone[data-state='drag'] .title,
+.zone[data-state='reject'] .title {
+  color: inherit;
+}
+
+.zone[aria-disabled='true'] .title,
+.zone[aria-disabled='true'] .titleSub {
+  color: var(--sc-color-text-disabled);
+}
+
+.titleSub {
+  color: var(--sc-color-text-secondary);
+  font-weight: var(--sc-font-text-caption-weight);
+}
+
+/* A touch screen has nothing to drop: it reads "Upload files", not "drop here". */
+.coarse { display: none; }
+
+@media (pointer: coarse) {
+  .fine { display: none; }
+  .coarse { display: inline; }
+}
+
+.hint {
+  font-family: var(--sc-font-text-caption-family);
+  font-size: var(--sc-font-text-caption-size);
+  font-weight: var(--sc-font-text-caption-weight);
+  line-height: var(--sc-font-text-caption-line-height);
+  letter-spacing: var(--sc-font-text-caption-letter-spacing);
+  color: inherit;
+}
+
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── the list ──────────────────────────────────────────────── */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sc-space-component-gap-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--sc-space-component-gap-md);
+  padding: var(--sc-space-component-padding-sm);
+  border-radius: var(--sc-radius-file-upload);
+  animation: arrive var(--sc-motion-entrance-duration) var(--sc-motion-entrance-easing) both;
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(var(--sc-space-component-gap-sm)); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Signal 4: the file's own pixels, not its name. */
+.thumb {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--sc-size-file-upload-thumb);
+  height: var(--sc-size-file-upload-thumb);
+  overflow: hidden;
+  border-radius: calc(var(--sc-radius-file-upload) - var(--sc-space-component-gap-sm));
+  background-color: var(--sc-color-file-upload-thumb);
+  color: var(--sc-color-text-secondary);
+}
+
+.thumbImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbType {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  line-height: 0;
+}
+
+.row[data-status='refused'] .thumbType {
+  color: var(--sc-color-status-error-ink);
+}
+
+.ext {
+  font-family: var(--sc-font-text-mono-chrome-family);
+  font-size: var(--sc-font-text-mono-chrome-size);
+  font-weight: var(--sc-font-text-mono-chrome-weight);
+  line-height: var(--sc-font-text-mono-chrome-line-height);
+  letter-spacing: var(--sc-font-text-mono-chrome-letter-spacing);
+}
+
+/* The text keeps at least four touch targets of width (192px). When the
+   keys do not fit beside it (Retry in a narrow column) they wrap to their own
+   line, right-aligned, instead of squeezing the text. No breakpoint: the row
+   answers to its own width. */
+.body {
+  flex: 1 1 calc(var(--sc-size-touch-target) * 4);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sc-space-component-gap-sm);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sc-space-component-gap-md);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--sc-font-text-label-ui-medium-family);
+  font-size: var(--sc-font-text-label-ui-medium-size);
+  font-weight: var(--sc-font-text-label-ui-medium-weight);
+  line-height: var(--sc-font-text-label-ui-medium-line-height);
+  letter-spacing: var(--sc-font-text-label-ui-medium-letter-spacing);
+  color: var(--sc-color-text-primary);
+}
+
+/* Signal 2: a number, in tabular figures so it never jitters as it climbs. */
+.pct {
+  flex: none;
+  font-family: var(--sc-font-text-mono-chrome-family);
+  font-size: var(--sc-font-text-mono-chrome-size);
+  font-weight: var(--sc-font-text-mono-chrome-weight);
+  line-height: var(--sc-font-text-mono-chrome-line-height);
+  letter-spacing: var(--sc-font-text-mono-chrome-letter-spacing);
+  font-variant-numeric: tabular-nums;
+  color: var(--sc-color-text-primary);
+}
+
+.ok {
+  flex: none;
+  display: inline-flex;
+  line-height: 0;
+  color: var(--sc-color-status-success-ink);
+}
+
+.bar {
+  width: 100%;
+}
+
+.meta,
+.error {
+  font-family: var(--sc-font-text-caption-family);
+  font-size: var(--sc-font-text-caption-size);
+  font-weight: var(--sc-font-text-caption-weight);
+  line-height: var(--sc-font-text-caption-line-height);
+  letter-spacing: var(--sc-font-text-caption-letter-spacing);
+  font-variant-numeric: tabular-nums;
+  color: var(--sc-color-text-secondary);
+}
+
+.error {
+  color: var(--sc-color-status-error-ink);
+}
+
+.actions {
+  flex: none;
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sc-space-component-gap-sm);
+}
+
+/* Remove / Cancel: an icon key, fill only, with hit slop to the touch target. */
+.remove {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: calc(var(--sc-size-icon-sm) + var(--sc-space-component-gap-md) * 2);
+  height: calc(var(--sc-size-icon-sm) + var(--sc-space-component-gap-md) * 2);
+  padding: 0;
+  border: none;
+  border-radius: var(--sc-radius-pill);
+  background: transparent;
+  color: var(--sc-color-text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--sc-motion-hover-duration) var(--sc-motion-hover-easing),
+    color var(--sc-motion-hover-duration) var(--sc-motion-hover-easing),
+    transform var(--sc-motion-press-release-duration) var(--sc-motion-press-release-easing);
+}
+
+.remove::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: var(--sc-size-touch-target);
+  height: var(--sc-size-touch-target);
+  transform: translate(-50%, -50%);
+}
+
+.remove:hover {
+  background-color: var(--sc-color-surface-hover);
+  color: var(--sc-color-text-primary);
+}
+
+.remove:focus-visible {
+  outline: var(--sc-border-width-focus) solid var(--sc-color-border-focus);
+  outline-offset: var(--sc-border-focus-offset);
+}
+
+.remove:active {
+  transform: scale(var(--sc-motion-press-scale));
+  transition-duration: var(--sc-motion-press-duration);
+  transition-timing-function: var(--sc-motion-press-easing);
+}
+
+.remove:disabled {
+  color: var(--sc-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zone,
+  .glyph,
+  .remove {
+    transition: none;
+  }
+  .zone:active:not([aria-disabled='true']),
+  .remove:active,
+  .zone[data-state='drag'] .glyph {
+    transform: none;
+  }
+  .row {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .zone {
+    outline: 1px solid CanvasText;
+  }
+  .zone[data-state='drag'] {
+    outline: 2px solid Highlight;
+  }
+  .zone[data-state='reject'] {
+    outline: 2px dashed CanvasText;
+  }
+}
