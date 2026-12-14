@@ -94,6 +94,10 @@ const extensionOf = (name) => {
   return m ? m[1].toUpperCase() : 'FILE';
 };
 
+/* "a PDF", "an EXE", "an SVG": an extension is read out letter by letter, so
+   the article follows the first letter's spoken name, not its spelling. */
+const articleFor = (ext) => (/^(?!FILE$)[AEFHILMNORSX]/.test(ext) ? 'an' : 'a');
+
 /* accept string → readable list for the default hint: "image/*,.pdf" → "Images, PDF" */
 function describeAccept(accept) {
   if (!accept) return '';
@@ -269,7 +273,7 @@ export function FileUpload({
   const check = useCallback((file) => {
     if (!accepts(accept, file.type, file.name)) {
       const what = describeAccept(accept);
-      return `${file.name} is a ${extensionOf(file.name)} file. This takes ${what}.`;
+      return `${file.name} is ${articleFor(extensionOf(file.name))} ${extensionOf(file.name)} file. This takes ${what}.`;
     }
     if (maxSize && file.size > maxSize) {
       return `${file.name} is ${formatBytes(file.size)}. The limit is ${formatBytes(maxSize)}.`;
@@ -432,7 +436,9 @@ function FileRow({ item, resumable, onRemove, onRetry }) {
   const removeRef = useRef(null);
   const pct = size ? Math.min(100, Math.floor((loaded / size) * 100)) : 0;
   const busy = status === 'uploading' || status === 'queued';
-  const img = previewUrl && status !== 'refused';
+  // A file that says image/* but will not decode shows its type, not a broken image.
+  const [unreadable, setUnreadable] = useState(false);
+  const img = previewUrl && status !== 'refused' && !unreadable;
 
   let meta;
   if (busy) {
@@ -453,7 +459,7 @@ function FileRow({ item, resumable, onRemove, onRetry }) {
   return (
     <li className={styles.row} data-status={status}>
       <span className={styles.thumb} aria-hidden="true">
-        {img ? <img src={previewUrl} alt="" className={styles.thumbImg} /> : (
+        {img ? <img src={previewUrl} alt="" className={styles.thumbImg} onError={() => setUnreadable(true)} /> : (
           <span className={styles.thumbType}>
             {status === 'refused' ? <Icon glyph={WarningCircle} weight="bold" size="sm" /> : <Icon glyph={FileText} size="sm" />}
             <span className={styles.ext}>{extensionOf(name)}</span>
