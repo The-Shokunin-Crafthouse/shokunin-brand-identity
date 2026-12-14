@@ -24,6 +24,7 @@ import { Divider } from '../components/Divider/Divider.jsx';
 import { NavBar } from '../components/NavBar/NavBar.jsx';
 import { SegmentedControl } from '../components/SegmentedControl/SegmentedControl.jsx';
 import { FolderTabs } from '../components/FolderTabs/FolderTabs.jsx';
+import { FileUpload } from '../components/FileUpload/FileUpload.jsx';
 import { Stepper } from '../components/Stepper/Stepper.jsx';
 import { WorkingMark } from '../components/WorkingMark/WorkingMark.jsx';
 import avatarImg from '../../assets/logo/mark-icon-dark.png';
@@ -931,6 +932,110 @@ export function FolderTabsPage() {
         { name: 'The edge is an exception, not a precedent', text: 'SCDS boxes are fills. The ring here is the reel\'s step 2, kept because the curve needs a line to follow. Set the edge token to the surface token for a fill-only sheet; nothing else changes.' },
         { name: 'A long row scrolls, never wraps', text: 'From Ariakit\'s scrollable-tabs post: the edges fade, a mouse gets a key on each side with more tabs, the fade and key grow in as the first tab leaves, a spent key stays under the pointer so a fast click hits nothing, and scroll-padding keeps the focused tab clear of the fade.' },
         { name: 'Press the label, never the tab', text: 'The tab is joined to the panel by its curves. Scaling it would tear the join, so only the label takes the press.' },
+      ]}
+    />
+  );
+}
+
+/* ── NEW · FileUpload ────────────────────────────────────── */
+
+const MB = 1024 * 1024;
+
+/* A pretend network for the docs: about 1.6 MB/s with jitter, honours the
+   abort signal, resumes from resumeFrom. `failAt` stops it once at that
+   fraction with the reel's reason. */
+function simulatedUpload({ failAt } = {}) {
+  let failed = false;
+  return (file, { onProgress, signal, resumeFrom = 0 }) => new Promise((resolve, reject) => {
+    let sent = resumeFrom;
+    const tick = () => {
+      if (signal.aborted) { reject(new DOMException('Aborted', 'AbortError')); return; }
+      const rate = 1.6 * MB * (0.7 + Math.random() * 0.6);
+      sent = Math.min(file.size, sent + rate * 0.1);
+      if (failAt && !failed && sent >= file.size * failAt) {
+        failed = true;
+        onProgress(Math.ceil(file.size * failAt), file.size);
+        reject(new Error('The connection dropped.'));
+        return;
+      }
+      onProgress(sent, file.size);
+      if (sent >= file.size) resolve({ ok: true });
+      else setTimeout(tick, 100);
+    };
+    setTimeout(tick, 100);
+  });
+}
+
+const fakeFile = (name, size, type) => new File([new Uint8Array(Math.min(size, 64))], name, { type });
+/* new File() takes its size from its bytes; the docs file only has to say it is big. */
+const bigFile = (name, size, type) => Object.defineProperty(fakeFile(name, size, type), 'size', { value: size });
+
+const UPLOAD_ACCEPT = 'image/*,.pdf';
+const UPLOAD_MAX = 25 * MB;
+
+function FileUploadDemo(props) {
+  return (
+    <div style={{ inlineSize: '100%', maxInlineSize: 'calc(var(--sc-p-space-64) * 6)' }}>
+      <FileUpload accept={UPLOAD_ACCEPT} maxSize={UPLOAD_MAX} upload={simulatedUpload()} {...props} />
+    </div>
+  );
+}
+
+export function FileUploadPage() {
+  return (
+    <ComponentPage
+      id="file-upload" label="File Upload"
+      eyebrow={<>File Upload<Slash />new · designmotionhq reel</>}
+      title={<>It has to <Em>answer back.</Em></>}
+      lead={<>A dropzone and its file list. Four signals from designmotionhq's file-upload reel: the zone reacts before the drop, progress is a number with time left and speed, a failed upload stops in place and retries without a second pick, and a finished image shows its own pixels.</>}
+      statesTitle="Five zone states, two drag states, five row states."
+      statesVariant="stack"
+      callouts={[
+        { title: 'Three signals before the drop', body: 'An accepted drag lights an inset teal ring, a halo and a glow, and the copy turns to Release to upload. A drag the zone will refuse tints it in the error fill and says why. The browser gives the type during a drag, not the name, so the zone checks the type then and the name on drop.' },
+        { title: 'A spinner hides the truth', body: 'Each row shows percent, bytes sent of bytes total, time left and speed, measured over the last three seconds so a stall reads as a stall. Time left waits for one second of data instead of guessing.' },
+        { title: 'Never make them start over', body: 'A failed row stops at the percent it reached, keeps the file and offers Retry. With resumable, Retry hands upload the bytes already sent; without it, the copy says Retry sends it again. Nobody picks the file twice.' },
+      ]}
+      states={[
+        { name: 'Default (drop a file or click)', token: '--sc-color-file-upload-well', render: <FileUploadDemo /> },
+        { name: 'Hover', token: '--sc-color-surface-hover', render: <FileUploadDemo /> },
+        { name: 'Focus (tab to the zone)', token: '--sc-color-border-focus', render: <FileUploadDemo /> },
+        { name: 'Active (hold the zone)', token: '--sc-motion-press-scale', render: <FileUploadDemo /> },
+        { name: 'Disabled', token: '--sc-color-text-disabled', render: <FileUploadDemo disabled /> },
+        { name: 'Drag, accepted', token: '--sc-shadow-file-upload-drag', render: <FileUploadDemo previewDrag="accept" /> },
+        { name: 'Drag, refused', token: '--sc-color-file-upload-well-reject', render: <FileUploadDemo previewDrag="reject" /> },
+        { name: 'Uploading (held at 62%)', token: '--sc-color-brand-accent', render: <FileUploadDemo initialItems={[{ name: 'demo-recording.mp4', size: 48 * MB, type: 'video/mp4', status: 'uploading', loaded: 29.8 * MB, speed: 1.9 * MB, eta: 9.6 }]} /> },
+        { name: 'Stopped at 90% (Retry resumes)', token: '--sc-color-status-warning', render: <FileUploadDemo resumable upload={simulatedUpload()} initialItems={[{ name: 'demo-recording.mp4', size: 12 * MB, type: 'video/mp4', status: 'failed', loaded: 10.8 * MB, error: 'The connection dropped.', file: bigFile('demo-recording.mp4', 12 * MB, 'video/mp4') }]} /> },
+        { name: 'Live: drops at 90%, then Retry', token: '--sc-color-status-error-ink', render: <FileUploadDemo resumable upload={simulatedUpload({ failAt: 0.9 })} /> },
+        { name: 'Refused before upload', token: '--sc-color-status-error-ink', render: <FileUploadDemo initialItems={[{ name: 'hero-master.psd', size: 140 * MB, type: 'image/vnd.adobe.photoshop', status: 'refused', error: 'hero-master.psd is 140 MB. The limit is 25 MB.' }]} /> },
+        { name: 'Done, image and file', token: '--sc-color-file-upload-thumb', render: <FileUploadDemo initialItems={[{ name: 'IMG_4032.png', size: 2.4 * MB, type: 'image/png', status: 'done', loaded: 2.4 * MB, previewUrl: avatarImg }, { name: 'brief-v3.pdf', size: 860 * 1024, type: 'application/pdf', status: 'done', loaded: 860 * 1024 }]} /> },
+      ]}
+      tokenRows={[
+        { prop: 'Zone fill', token: '--sc-color-file-upload-well' },
+        { prop: 'Zone recess', token: '--sc-shadow-file-upload-well' },
+        { prop: 'Zone hover fill', token: '--sc-color-surface-hover' },
+        { prop: 'Accepted drag fill', token: '--sc-color-file-upload-well-drag' },
+        { prop: 'Accepted drag ring and glow', token: '--sc-shadow-file-upload-drag' },
+        { prop: 'Accepted drag ink', token: '--sc-color-brand-accent-ink' },
+        { prop: 'Refused drag fill', token: '--sc-color-file-upload-well-reject' },
+        { prop: 'Refused ink and row reason', token: '--sc-color-status-error-ink' },
+        { prop: 'Corner', token: '--sc-radius-file-upload', light: '8px' },
+        { prop: 'Thumbnail', token: '--sc-size-file-upload-thumb', light: '48px' },
+        { prop: 'Thumbnail ground', token: '--sc-color-file-upload-thumb' },
+        { prop: 'Progress fill (running / stopped)', token: '--sc-color-brand-accent / --sc-color-status-warning' },
+        { prop: 'Title and file name', token: '--sc-font-text-label-ui-medium' },
+        { prop: 'Hint, meta, reason', token: '--sc-font-text-caption' },
+        { prop: 'Percent and extension', token: '--sc-font-text-mono-chrome' },
+        { prop: 'Done tick', token: '--sc-color-status-success-ink' },
+        { prop: 'Focus ring', token: '--sc-color-border-focus' },
+        { prop: 'Press', token: '--sc-motion-press-scale' },
+        { prop: 'Row arrival', token: '--sc-motion-entrance-duration' },
+      ]}
+      rulesTitle="Four rules for an upload people trust."
+      rules={[
+        { name: 'Say no before the drop', text: 'A refused type or count shows on the zone while the file is still over it. A file that still slips through joins the list with its reason in a sentence: name, what it is, what the zone takes.' },
+        { name: 'Show the bytes, not a spinner', text: 'Percent, bytes of total, time left and speed come from the bytes upload reports. If upload cannot report bytes, it is not ready for this component.' },
+        { name: 'Stop in place, keep the file', text: 'A failure never clears the row. It holds its percent, says what happened and offers Retry. Only claim a resume when the backend can resume; otherwise say Retry sends it again.' },
+        { name: 'Show the file, not its name', text: 'An image shows its own pixels from the local file, before the server answers. Anything else shows its extension, so a PDF and a ZIP never look alike.' },
       ]}
     />
   );

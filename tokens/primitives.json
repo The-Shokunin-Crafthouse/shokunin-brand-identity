@@ -401,6 +401,16 @@
       "$value": "3 142 147",
       "$description": "Channel triplet (sRGB) of teal.500 (#038E93) for rgb() composition. Added 2026-12-07 so the selected tint is teal plus an opacity step, not an 8-digit hex."
     },
+    "errorLightRgb": {
+      "$type": "color",
+      "$value": "127 29 29",
+      "$description": "Channel triplet (sRGB) of status.error.light (#7F1D1D) for rgb() composition. Added 2026-12-14 for the FileUpload refused-drag tint, so it is the error hue plus an opacity step."
+    },
+    "errorDarkRgb": {
+      "$type": "color",
+      "$value": "254 107 103",
+      "$description": "Channel triplet (sRGB) of status.error.dark (#FE6B67) for rgb() composition. Added 2026-12-14 for the FileUpload refused-drag tint in dark mode."
+    },
     "shadeWarmRgb": {
       "$type": "color",
       "$value": "100 91 79",
