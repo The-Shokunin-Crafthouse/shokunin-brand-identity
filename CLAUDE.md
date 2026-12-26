@@ -50,6 +50,16 @@ Project-specific learnings live in `LEARNINGS.md`. Read at session start; append
 
 Studio content — identity, principles, quality criteria, stack defaults, gates, creative defaults — loads globally via the import chain, not here. Project rules live in `WORKSPACE.md` so they bind every model and contributor. Pointers only.
 
+## In a cloud thread
+
+A cloud thread, such as one Claude starts in a project on claude.ai, has no `~/.claude/CLAUDE.md` and none of the Mac paths in this file, so the learnings import below loads nothing there. Do this instead, before any other work:
+
+1. Load the `sc-studio-core` account skill.
+2. In the `studio-memory` clone beside this repo (`../studio-memory`), read `WORKFLOW.md`, `learnings/INDEX-process.md` and `learnings/INDEX-web-static.md`. Do not edit that repo from here.
+3. If there is no such clone, attach `The-Shokunin-Crafthouse/studio-memory`. If that fails, load the `sc-studio-context` account skill, which carries the full learnings index.
+
+The deny rules and hooks in `.claude/settings.json` do not run there either. Follow them as written rules.
+
 ## Learnings index (by surface)
 
 This project's `workspace.manifest.yaml` declares `surface: "web-static"`. The import below loads the web learnings a static site needs (no `web-app` lines: Prisma, Supabase, OAuth, Stripe, R2, Clerk, server actions, managed Node; ADR-121); the `process` learnings load from the global `~/.claude/CLAUDE.md`. Never import `INDEX-process.md` or `INDEX.md` here (a line would load twice). To look up a learning outside this surface, grep `studio-memory/learnings/INDEX.md`.
