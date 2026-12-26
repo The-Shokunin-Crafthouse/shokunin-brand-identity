@@ -171,5 +171,4 @@ Parseable index: `workspace.manifest.yaml`.
 - Output format: Markdown unless specified
 - File location: save all outputs inside this project folder unless directed otherwise
 - Approval gate: stop and confirm before modifying any file that already exists
-- Context to load: read cowork-context.md from ~/Projects/shokunin-crafthouse/studio-memory/ 
-  at the start of every session
+- Context to load: the `sc-studio-context` account skill, at the start of every session
