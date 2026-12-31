@@ -171,8 +171,8 @@ public enum SCDS {
     public static let semanticVersion = "0.1.0"
     public static let sourceGenerated = "2026-05-26"
     public static let primitivesHash = "94c704ee7f911a90"
-    public static let semanticHash = "c09f305fd83184e6"
-    public static let tokenCount = 394
+    public static let semanticHash = "546b6802a29bf81a"
+    public static let tokenCount = 434
   }
 
   // MARK: - Color
@@ -663,6 +663,66 @@ public enum SCDS {
     public static let sliderThumbFaceBottom = SwiftUI.Color.scdsDynamic(
         light: (0.890196, 0.87451, 0.847059, 1),
         dark:  (0.701961, 0.694118, 0.678431, 1)
+    )
+
+    /// `color.fader.slot`
+    public static let faderSlot = SwiftUI.Color.scdsDynamic(
+        light: (0.690196, 0.65098, 0.611765, 1),
+        dark:  (0.231373, 0.258824, 0.286275, 1)
+    )
+
+    /// `color.fader.tick`
+    public static let faderTick = SwiftUI.Color.scdsDynamic(
+        light: (0.4, 0.380392, 0.352941, 1),
+        dark:  (0.701961, 0.694118, 0.678431, 1)
+    )
+
+    /// `color.fader.tickStrong`
+    public static let faderTickStrong = SwiftUI.Color.scdsDynamic(
+        light: (0.101961, 0.094118, 0.082353, 1),
+        dark:  (0.917647, 0.909804, 0.890196, 1)
+    )
+
+    /// `color.fader.needle`
+    public static let faderNeedle = SwiftUI.Color.scdsDynamic(
+        light: (0.019608, 0.384314, 0.407843, 1),
+        dark:  (0.560784, 0.823529, 0.835294, 1)
+    )
+
+    /// `color.fader.cap`
+    public static let faderCap = SwiftUI.Color.scdsDynamic(
+        light: (0.011765, 0.556863, 0.576471, 1),
+        dark:  (0.011765, 0.556863, 0.576471, 1)
+    )
+
+    /// `color.fader.capHover`
+    public static let faderCapHover = SwiftUI.Color.scdsDynamic(
+        light: (0.015686, 0.47451, 0.490196, 1),
+        dark:  (0.015686, 0.47451, 0.490196, 1)
+    )
+
+    /// `color.fader.capDisabled`
+    public static let faderCapDisabled = SwiftUI.Color.scdsDynamic(
+        light: (0.517647, 0.486275, 0.443137, 1),
+        dark:  (0.486275, 0.478431, 0.462745, 1)
+    )
+
+    /// `color.fader.lens`
+    public static let faderLens = SwiftUI.Color.scdsDynamic(
+        light: (0.972549, 0.964706, 0.94902, 1),
+        dark:  (0.090196, 0.109804, 0.129412, 1)
+    )
+
+    /// `color.fader.bankCap`
+    public static let faderBankCap = SwiftUI.Color.scdsDynamic(
+        light: (0.945098, 0.937255, 0.921569, 1),
+        dark:  (0.847059, 0.819608, 0.8, 1)
+    )
+
+    /// `color.fader.bankLine`
+    public static let faderBankLine = SwiftUI.Color.scdsDynamic(
+        light: (0.101961, 0.094118, 0.082353, 1),
+        dark:  (0.101961, 0.094118, 0.082353, 1)
     )
 
     /// `color.input.well`
@@ -1453,6 +1513,15 @@ public enum SCDS {
     /// `radius.card`
     public static let card: CGFloat = 8
 
+    /// `radius.photo`
+    public static let photo: CGFloat = 16
+
+    /// `radius.fader.cap`
+    public static let faderCap: CGFloat = 10
+
+    /// `radius.fader.bankCap`
+    public static let faderBankCap: CGFloat = 2
+
     /// `radius.folderTabs`
     public static let folderTabs: CGFloat = 12
 
@@ -1702,6 +1771,72 @@ public enum SCDS {
 
     /// `size.slider.thumb`
     public static let sliderThumb: CGFloat = 16
+
+    /// `size.fader.height`
+    public static let faderHeight: CGFloat = 100
+
+    /// `size.fader.inset`
+    public static let faderInset: CGFloat = 36
+
+    /// `size.fader.slot`
+    public static let faderSlot: CGFloat = 10
+
+    /// `size.fader.axis`
+    public static let faderAxis: CGFloat = 72
+
+    /// `size.fader.fill`
+    public static let faderFill: CGFloat = 4
+
+    /// `size.fader.capWidth`
+    public static let faderCapWidth: CGFloat = 68
+
+    /// `size.fader.capHeight`
+    public static let faderCapHeight: CGFloat = 36
+
+    /// `size.fader.needle`
+    public static let faderNeedle: CGFloat = 2
+
+    /// `size.fader.needleTop`
+    public static let faderNeedleTop: CGFloat = 23
+
+    /// `size.fader.needleHeight`
+    public static let faderNeedleHeight: CGFloat = 32
+
+    /// `size.fader.rulerFoot`
+    public static let faderRulerFoot: CGFloat = 42
+
+    /// `size.fader.tickMinor`
+    public static let faderTickMinor: CGFloat = 6
+
+    /// `size.fader.tickMiddle`
+    public static let faderTickMiddle: CGFloat = 12
+
+    /// `size.fader.tickMajor`
+    public static let faderTickMajor: CGFloat = 18
+
+    /// `size.fader.markWidth`
+    public static let faderMarkWidth: CGFloat = 10
+
+    /// `size.fader.markHeight`
+    public static let faderMarkHeight: CGFloat = 8
+
+    /// `size.fader.lens`
+    public static let faderLens: CGFloat = 124
+
+    /// `size.fader.bank.height`
+    public static let faderBankHeight: CGFloat = 88
+
+    /// `size.fader.bank.slot`
+    public static let faderBankSlot: CGFloat = 4
+
+    /// `size.fader.bank.travel`
+    public static let faderBankTravel: CGFloat = 52
+
+    /// `size.fader.bank.capWidth`
+    public static let faderBankCapWidth: CGFloat = 18
+
+    /// `size.fader.bank.capHeight`
+    public static let faderBankCapHeight: CGFloat = 8
 
     /// `size.button.icon.lg`
     public static let buttonIconLg: CGFloat = 14
@@ -2136,6 +2271,62 @@ public enum SCDS {
             SCDSShadowLayer(inset: false, x: 3, y: 3, blur: 7, spread: 0, rgb: (0, 0, 0), alpha: 0.38),
             SCDSShadowLayer(inset: false, x: -1, y: -1, blur: 1, spread: 1, rgb: (0.858824, 0.921569, 1), alpha: 0.14),
             SCDSShadowLayer(inset: true, x: 1, y: 1, blur: 8, spread: 0, rgb: (1, 1, 1), alpha: 0.06),
+        ]
+    )
+
+    /// `shadow.fader.slot` · 1 layers
+    public static let faderSlot = SCDSShadow(
+        light: [
+            SCDSShadowLayer(inset: true, x: 0.71, y: 0.71, blur: 2, spread: 0, rgb: (0.101961, 0.094118, 0.082353), alpha: 0.25),
+        ],
+        dark: [
+            SCDSShadowLayer(inset: true, x: 0.71, y: 0.71, blur: 2, spread: 0, rgb: (0, 0, 0), alpha: 0.45),
+        ]
+    )
+
+    /// `shadow.fader.cap` · 2 layers
+    public static let faderCap = SCDSShadow(
+        light: [
+            SCDSShadowLayer(inset: false, x: 2, y: 2, blur: 6, spread: 0, rgb: (0.392157, 0.356863, 0.309804), alpha: 0.5),
+            SCDSShadowLayer(inset: false, x: -1, y: -1, blur: 1, spread: 1, rgb: (0.992157, 0.980392, 0.964706), alpha: 1),
+        ],
+        dark: [
+            SCDSShadowLayer(inset: false, x: 3, y: 3, blur: 7, spread: 0, rgb: (0, 0, 0), alpha: 0.5),
+            SCDSShadowLayer(inset: false, x: -1, y: -1, blur: 1, spread: 1, rgb: (0.858824, 0.921569, 1), alpha: 0.17),
+        ]
+    )
+
+    /// `shadow.fader.capPressed` · 3 layers
+    public static let faderCapPressed = SCDSShadow(
+        light: [
+            SCDSShadowLayer(inset: false, x: 2, y: 2, blur: 6, spread: 0, rgb: (0.392157, 0.356863, 0.309804), alpha: 0.37),
+            SCDSShadowLayer(inset: false, x: -1, y: -1, blur: 1, spread: 1, rgb: (0.992157, 0.980392, 0.964706), alpha: 0.9),
+            SCDSShadowLayer(inset: true, x: 1, y: 1, blur: 8, spread: 0, rgb: (1, 1, 1), alpha: 0.3),
+        ],
+        dark: [
+            SCDSShadowLayer(inset: false, x: 3, y: 3, blur: 7, spread: 0, rgb: (0, 0, 0), alpha: 0.38),
+            SCDSShadowLayer(inset: false, x: -1, y: -1, blur: 1, spread: 1, rgb: (0.858824, 0.921569, 1), alpha: 0.14),
+            SCDSShadowLayer(inset: true, x: 1, y: 1, blur: 8, spread: 0, rgb: (1, 1, 1), alpha: 0.06),
+        ]
+    )
+
+    /// `shadow.fader.lens` · 1 layers
+    public static let faderLens = SCDSShadow(
+        light: [
+            SCDSShadowLayer(inset: false, x: 2, y: 2, blur: 6, spread: 0, rgb: (0.392157, 0.356863, 0.309804), alpha: 0.5),
+        ],
+        dark: [
+            SCDSShadowLayer(inset: false, x: 3, y: 3, blur: 7, spread: 0, rgb: (0, 0, 0), alpha: 0.5),
+        ]
+    )
+
+    /// `shadow.fader.bankCap` · 1 layers
+    public static let faderBankCap = SCDSShadow(
+        light: [
+            SCDSShadowLayer(inset: false, x: 2, y: 2, blur: 6, spread: 0, rgb: (0.392157, 0.356863, 0.309804), alpha: 0.5),
+        ],
+        dark: [
+            SCDSShadowLayer(inset: false, x: 3, y: 3, blur: 7, spread: 0, rgb: (0, 0, 0), alpha: 0.5),
         ]
     )
 

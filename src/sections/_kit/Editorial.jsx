@@ -97,11 +97,11 @@ export function Metabar({ ord, crumb, spec = 'v1.2' }) {
   );
 }
 
-/** Hero — eyebrow + thesis headline + lede. `title`/`eyebrow` accept nodes. */
+/** Hero — thesis headline + lede, with an eyebrow only on older pages (new pages omit it). `title`/`eyebrow` accept nodes. */
 export function Hero({ id, eyebrow, title, lead }) {
   return (
     <header className={styles.hero}>
-      <span className={styles.heroEyebrow}>{eyebrow}</span>
+      {eyebrow && <span className={styles.heroEyebrow}>{eyebrow}</span>}
       <h1 id={id} className={styles.heroTitle}>{title}</h1>
       {lead && <p className={styles.lead}>{lead}</p>}
     </header>

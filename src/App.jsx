@@ -23,7 +23,7 @@ import { MarkSection } from './sections/MarkSection.jsx';
 import {
   ButtonPage, StatusPillPage, CardPage, TextFieldPage, ToastPage, SwitchPage,
   AvatarPage, ProgressPage, TooltipPage, DividerPage, NavBarPage,
-  SegmentedControlPage, FolderTabsPage, FileUploadPage, StepperPage, SliderPage, WorkingMarkPage,
+  SegmentedControlPage, FolderTabsPage, FileUploadPage, StepperPage, SliderPage, FaderPage, FaderBankPage, PhotoPage, WorkingMarkPage,
 } from './sections/ComponentSections.jsx';
 import {
   PlusFieldPage, SectionDividerPage, HeadingRulePage, PlusUnderlinePage, PlusProgressPage,
@@ -93,6 +93,9 @@ const NAV = [
       { id: 'avatar', label: 'Avatar' },
       { id: 'progress', label: 'Progress' },
       { id: 'slider', label: 'Slider' },
+      { id: 'fader', label: 'Fader' },
+      { id: 'fader-bank', label: 'FaderBank' },
+      { id: 'photo', label: 'Photo' },
       { id: 'tooltip', label: 'Tooltip' },
       { id: 'divider', label: 'Divider' },
       { id: 'navbar', label: 'NavBar' },
@@ -176,6 +179,9 @@ const SECTIONS = {
   avatar: AvatarPage,
   progress: ProgressPage,
   slider: SliderPage,
+  fader: FaderPage,
+  'fader-bank': FaderBankPage,
+  photo: PhotoPage,
   tooltip: TooltipPage,
   divider: DividerPage,
   navbar: NavBarPage,

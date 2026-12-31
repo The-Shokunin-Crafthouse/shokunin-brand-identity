@@ -3117,3 +3117,23 @@ Every fill, stroke, radius, padding and gap is bound to a variable, except the f
 - **Claude's calls (reversible):** the refused-drag fill was first the error pill fill; its dark value buried the error ink, so it is a low-alpha error tint (AA measured: 6.06:1 dark, 7.27:1 light, composited over the page). Drag checks map common extensions to MIME types, since the browser gives the type and not the name mid-drag; an unmapped extension passes the drag and is checked on drop. A refused file still joins the list with its reason, never dropped silently. Speed is measured over the last 3 s; time left waits for 1 s of data ("Working out time left"). One polite live region announces start, each quarter, done, stopped, removed. Retry hands focus to the row's Cancel key and Remove hands it to the zone, after a frame. Coarse pointers read "Upload files" without "drop here". Rows wrap their keys under the text when the text would fall below four touch targets wide; no viewport breakpoint. `initialItems` and `previewDrag` are docs-and-tests props.
 - **Proof:** in the showcase, a dropped 4 MB PNG ran 16% → 76% with "2 s left · 1.6 MB/s", stopped at 90% with the reason, resumed at 90% on Retry ("Resumed at 90%"), finished with its own pixels as the thumbnail; a dragged DOCX turned the zone to "Can't take this / This takes Images, PDF" and on drop listed "notes.docx is a DOCX file. This takes Images, PDF."; focus after Retry = "Cancel brief-v3.pdf", after Remove = the zone. Contrast of every zone and row text pair ≥ 5.64:1 both modes. 390: no overflow. `npm run build`, `build:lib`, `tokens:verify`, `tokens:map:check`, `tokens:swift:check`, `components:index:check` and 49/49 script tests pass. No console errors.
 - **Not in this change:** no Figma master in the SCDS library; no Code Connect mapping; no sc-tune registry entry; drag-over on real OS drags verified only through synthetic DragEvents; screen-reader pass not run.
+
+### 2026-12-30: Kata design review, the approved changes
+
+**Status:** Accepted by Levi item by item on the before and after review page; merge waits for Levi.
+**Slug:** kata-design-review
+
+- **Source:** Kata's design (its instrument panel, type and photo grid), sixteen proposed changes, each approved or kept original by Levi on 2026-12-30.
+- **Approved, and in this change:**
+  1. **Fader**, a new part. The Slider is unchanged and stays for small spaces.
+  2. **FaderBank**, a new part.
+  3. **Clicks while you drag**, four sounds from Kata, on the Fader only.
+  4. **Photo corners keep their size and become squircles** (Levi: "they must be squircles, not normal rounded corners"). New `Photo` part, `radius.photo`, and FileUpload's thumbnail.
+- **Kept original by Levi, do not re-propose without a reason:** the warm paper ground, the teal, the single housing colour, the type steps, the label case, the button shape, the segmented control, the status pill, the motion timing. The larger switch was first approved, then withdrawn the same evening ("i actually like the smaller size"); the Switch is unchanged, squish included. Uncut Sans was approved too, then withdrawn on 2026-12-31 after Levi saw it beside today's type, in Bold and in a drawn Black ("dont change to uncut, keep NGH"): Neue Haas Grotesk stays for headlines and text.
+- **Claude's calls (reversible):**
+  - `radius.photo` is 16px: a 16px squircle cuts the corner about as deep (3.6px) as the 8px arc it replaces (3.3px). Browsers without `corner-shape` get the same curve as a mask.
+  - The fader slot is `dark.raised2` in dark mode, lighter than the Slider's track, because the slot is the scale. The resting small cap uses the Slider knob's face for the same reason.
+  - The Photo page shows the studio's mark render, not a personal photo, because this repo is public.
+  - The teal cap is exempt from the 3:1 graphic bar (about 2.99 to 1 on the light page): the needle, the fill and the white line carry the value, and `verify-contrast` now guards those pairs. A darker cap would leave the brand teal.
+  - The three new pages carry no eyebrow above the headline; the shared page template's older chapter eyebrows stay for scds-v2.
+- **Not in this change:** the SCDS Figma library; Safari and Firefox not checked by eye; no screen-reader pass.

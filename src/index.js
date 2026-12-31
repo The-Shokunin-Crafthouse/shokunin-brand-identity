@@ -34,6 +34,9 @@ export { Progress } from './components/Progress/Progress.jsx';
 /** @deprecated renamed Progress (name sync, 2026-10-18). Remove after consumers move. */
 export { Progress as ProgressIndicator } from './components/Progress/Progress.jsx';
 export { SegmentedControl } from './components/SegmentedControl/SegmentedControl.jsx';
+export { Fader } from './components/Fader/Fader.jsx';
+export { FaderBank } from './components/FaderBank/FaderBank.jsx';
+export { Photo } from './components/Photo/Photo.jsx';
 export { Slider } from './components/Slider/Slider.jsx';
 export { StatusPill } from './components/StatusPill/StatusPill.jsx';
 export { Stepper } from './components/Stepper/Stepper.jsx';

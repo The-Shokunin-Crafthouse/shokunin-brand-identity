@@ -198,6 +198,16 @@ export const GRAPHIC_PAIRS = [
   ['color.toast.icon', 'color.toast.badge.info'],
   ['color.toast.dismiss.ink', 'color.toast.dismiss.surface'],
   ['color.toast.dismiss.inkHover', 'color.toast.dismiss.hover'],
+  // Fader (2026-12-30): the needle and the fill say where the value is. The teal
+  // cap is a tint, not the cue, and is exempt (decisions.md, kata-design-review).
+  ['color.fader.needle', 'color.surface.page'],
+  ['color.fader.needle', 'color.surface.raised'],
+  ['color.fader.needle', 'color.fader.lens'],
+  ['color.fader.tick', 'color.surface.page'],
+  ['color.fader.tick', 'color.surface.raised'],
+  ['color.fader.tickStrong', 'color.fader.slot'],
+  ['color.fader.bankLine', 'color.fader.bankCap'],
+  ['color.text.onAccent', 'color.fader.cap'],
 ];
 function checkGraphicPairs() {
   const failures = [];

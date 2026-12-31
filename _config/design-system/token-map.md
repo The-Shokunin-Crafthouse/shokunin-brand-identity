@@ -5,7 +5,7 @@
 # Design Token Map — The Shokunin Crafthouse · Brand Identity
 
 **Generated** from `tokens/primitives.json` + `tokens/semantic.json`.
-**Source fingerprint:** `f6c3675d2f98` · **220 primitives · 394 semantic tokens.**
+**Source fingerprint:** `7fe0a1873a75` · **220 primitives · 434 semantic tokens.**
 
 > **This file is a mirror, not the source.** `tokens/*.json` is upstream; this document and the Figma
 > library are generated from / synced to it. It previously claimed the opposite — that both were
@@ -696,6 +696,21 @@ channel-triplet primitives) rather than an alias to a single primitive.
 | `color/slider/thumbFaceTop` | `--sc-color-slider-thumb-face-top` | `color/warmGray/50` | `#F1EFEB` | `color/warmGray/200` | `#D8D1CC` | 2026-10-07 · Slider material (physical-controls Tier 1; split from ProgressIndicator's interactive bar, Levi 2026-10-07: a progress indicator is read, a slider is moved. |
 | `color/slider/thumbFaceBottom` | `--sc-color-slider-thumb-face-bottom` | `color/warmGray/100` | `#E3DFD8` | `color/dark/textTertiary` | `#B3B1AD` | 2026-10-07 · Slider material (physical-controls Tier 1; split from ProgressIndicator's interactive bar, Levi 2026-10-07: a progress indicator is read, a slider is moved. |
 
+#### `color/fader`
+
+| Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
+|---|---|---|---|---|---|---|
+| `color/fader/slot` | `--sc-color-fader-slot` | `color/warmGray/300` | `#B0A69C` | `color/dark/raised2` | `#3B4249` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `color/fader/tick` | `--sc-color-fader-tick` | `color/text/tertiary` | `⚠ unresolved` | `color/text/tertiary` | `⚠ unresolved` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `color/fader/tickStrong` | `--sc-color-fader-tick-strong` | `color/text/primary` | `⚠ unresolved` | `color/text/primary` | `⚠ unresolved` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `color/fader/needle` | `--sc-color-fader-needle` | `color/brand/accentInk` | `⚠ unresolved` | `color/brand/accentInk` | `⚠ unresolved` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `color/fader/cap` | `--sc-color-fader-cap` | `color/brand/accent` | `⚠ unresolved` | `color/brand/accent` | `⚠ unresolved` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `color/fader/capHover` | `--sc-color-fader-cap-hover` | `color/brand/accentFill` | `⚠ unresolved` | `color/brand/accentFill` | `⚠ unresolved` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `color/fader/capDisabled` | `--sc-color-fader-cap-disabled` | `color/text/disabled` | `⚠ unresolved` | `color/text/disabled` | `⚠ unresolved` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `color/fader/lens` | `--sc-color-fader-lens` | `color/surface/floating` | `⚠ unresolved` | `color/surface/floating` | `⚠ unresolved` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `color/fader/bankCap` | `--sc-color-fader-bank-cap` | `color/warmGray/50` | `#F1EFEB` | `color/warmGray/200` | `#D8D1CC` | 2026-12-30 · FaderBank. |
+| `color/fader/bankLine` | `--sc-color-fader-bank-line` | `color/warmGray/800` | `#1A1815` | `color/warmGray/800` | `#1A1815` | 2026-12-30 · FaderBank. |
+
 #### `color/input`
 
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
@@ -897,6 +912,19 @@ channel-triplet primitives) rather than an alias to a single primitive.
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
 |---|---|---|---|---|---|---|
 | `radius/card` | `--sc-radius-card` | `radius/surface` | `⚠ unresolved` | `radius/surface` | `⚠ unresolved` | 2026-10-07 · Card (physical-controls Tier 2: flat, or liquid glass in three levels and two tones, Levi 2026-10-08). |
+
+#### `radius/photo`
+
+| Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
+|---|---|---|---|---|---|---|
+| `radius/photo` | `--sc-radius-photo` | `radius/large` | `16px` | `radius/large` | `16px` | 2026-12-30 · Photo corner, always drawn as a squircle, never a circular arc (Levi, Kata design review: 'they must be squircles, not normal rounded corners'). |
+
+#### `radius/fader`
+
+| Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
+|---|---|---|---|---|---|---|
+| `radius/fader/cap` | `--sc-radius-fader-cap` | `space/micro/10` | `10px` | `space/micro/10` | `10px` | 2026-12-30 · Fader. |
+| `radius/fader/bankCap` | `--sc-radius-fader-bank-cap` | `space/micro/2` | `2px` | `space/micro/2` | `2px` | 2026-12-30 · FaderBank. |
 
 #### `radius/folderTabs`
 
@@ -1173,6 +1201,16 @@ channel-triplet primitives) rather than an alias to a single primitive.
 | `shadow/slider/thumb` | `--sc-shadow-slider-thumb` | `shadow/control/key` | `⚠ unresolved` | `shadow/control/key` | `⚠ unresolved` | 2026-10-07 · Slider material (physical-controls Tier 1; split from ProgressIndicator's interactive bar, Levi 2026-10-07: a progress indicator is read, a slider is moved. |
 | `shadow/slider/thumbPressed` | `--sc-shadow-slider-thumb-pressed` | `shadow/control/keyPressed` | `⚠ unresolved` | `shadow/control/keyPressed` | `⚠ unresolved` | 2026-10-07 · Slider material (physical-controls Tier 1; split from ProgressIndicator's interactive bar, Levi 2026-10-07: a progress indicator is read, a slider is moved. |
 
+#### `shadow/fader`
+
+| Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
+|---|---|---|---|---|---|---|
+| `shadow/fader/slot` | `--sc-shadow-fader-slot` | `shadow/slider/track` | `⚠ unresolved` | `shadow/slider/track` | `⚠ unresolved` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `shadow/fader/cap` | `--sc-shadow-fader-cap` | `shadow/control/key` | `⚠ unresolved` | `shadow/control/key` | `⚠ unresolved` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `shadow/fader/capPressed` | `--sc-shadow-fader-cap-pressed` | `shadow/control/keyPressed` | `⚠ unresolved` | `shadow/control/keyPressed` | `⚠ unresolved` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `shadow/fader/lens` | `--sc-shadow-fader-lens` | `shadow/tooltip/plate` | `⚠ unresolved` | `shadow/tooltip/plate` | `⚠ unresolved` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `shadow/fader/bankCap` | `--sc-shadow-fader-bank-cap` | `shadow/tooltip/plate` | `⚠ unresolved` | `shadow/tooltip/plate` | `⚠ unresolved` | 2026-12-30 · FaderBank. |
+
 #### `shadow/input`
 
 | Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
@@ -1330,6 +1368,33 @@ channel-triplet primitives) rather than an alias to a single primitive.
 | `size/slider/trackActive` | `--sc-size-slider-track-active` | `space/micro/6` | `6px` | `space/micro/6` | `6px` | 2026-10-07 · Slider (physical-controls Tier 1; split from ProgressIndicator's interactive bar, Levi 2026-10-07). |
 | `size/slider/hitSlop` | `--sc-size-slider-hit-slop` | `space/micro/22` | `22px` | `space/micro/22` | `22px` | 2026-10-07 · Slider (physical-controls Tier 1; split from ProgressIndicator's interactive bar, Levi 2026-10-07). |
 | `size/slider/thumb` | `--sc-size-slider-thumb` | `space/16` | `16px` | `space/16` | `16px` | 2026-10-07 · Slider material (physical-controls Tier 1; split from ProgressIndicator's interactive bar, Levi 2026-10-07: a progress indicator is read, a slider is moved. |
+
+#### `size/fader`
+
+| Token Name | CSS var | Light alias | Light value | Dark alias | Dark value | Notes |
+|---|---|---|---|---|---|---|
+| `size/fader/height` | `--sc-size-fader-height` | _literal_ | `100px` | _literal_ | `100px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/inset` | `--sc-size-fader-inset` | _literal_ | `36px` | _literal_ | `36px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/slot` | `--sc-size-fader-slot` | `space/micro/10` | `10px` | `space/micro/10` | `10px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/axis` | `--sc-size-fader-axis` | _literal_ | `72px` | _literal_ | `72px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/fill` | `--sc-size-fader-fill` | `space/4` | `4px` | `space/4` | `4px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/capWidth` | `--sc-size-fader-cap-width` | _literal_ | `68px` | _literal_ | `68px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/capHeight` | `--sc-size-fader-cap-height` | _literal_ | `36px` | _literal_ | `36px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/needle` | `--sc-size-fader-needle` | `border/width/focus` | `2px` | `border/width/focus` | `2px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/needleTop` | `--sc-size-fader-needle-top` | _literal_ | `23px` | _literal_ | `23px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/needleHeight` | `--sc-size-fader-needle-height` | `space/32` | `32px` | `space/32` | `32px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/rulerFoot` | `--sc-size-fader-ruler-foot` | _literal_ | `42px` | _literal_ | `42px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/tickMinor` | `--sc-size-fader-tick-minor` | `space/micro/6` | `6px` | `space/micro/6` | `6px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/tickMiddle` | `--sc-size-fader-tick-middle` | `space/12` | `12px` | `space/12` | `12px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/tickMajor` | `--sc-size-fader-tick-major` | `space/micro/18` | `18px` | `space/micro/18` | `18px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/markWidth` | `--sc-size-fader-mark-width` | `space/micro/10` | `10px` | `space/micro/10` | `10px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/markHeight` | `--sc-size-fader-mark-height` | `space/8` | `8px` | `space/8` | `8px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/lens` | `--sc-size-fader-lens` | _literal_ | `124px` | _literal_ | `124px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/bank/height` | `--sc-size-fader-bank-height` | _literal_ | `88px` | _literal_ | `88px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/bank/slot` | `--sc-size-fader-bank-slot` | `space/4` | `4px` | `space/4` | `4px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/bank/travel` | `--sc-size-fader-bank-travel` | _literal_ | `52px` | _literal_ | `52px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/bank/capWidth` | `--sc-size-fader-bank-cap-width` | `space/micro/18` | `18px` | `space/micro/18` | `18px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
+| `size/fader/bank/capHeight` | `--sc-size-fader-bank-cap-height` | `space/8` | `8px` | `space/8` | `8px` | 2026-12-30 · Fader (new part from Kata's instrument, approved by Levi in the Kata design review). |
 
 #### `size/button`
 

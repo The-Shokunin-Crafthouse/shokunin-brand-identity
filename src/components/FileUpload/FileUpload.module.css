@@ -186,13 +186,14 @@
 
 /* Signal 4: the file's own pixels, not its name. */
 .thumb {
+  composes: squircle from '../Photo/squircle.module.css';
+  --squircle-radius: var(--sc-radius-file-upload);
   flex: none;
   display: grid;
   place-items: center;
   width: var(--sc-size-file-upload-thumb);
   height: var(--sc-size-file-upload-thumb);
   overflow: hidden;
-  border-radius: calc(var(--sc-radius-file-upload) - var(--sc-space-component-gap-sm));
   background-color: var(--sc-color-file-upload-thumb);
   color: var(--sc-color-text-secondary);
 }
