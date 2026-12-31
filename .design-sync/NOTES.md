@@ -7,7 +7,7 @@ Sync target: claude.ai/design project "SCDS" (`projectId` in `config.json`, http
 - The library is plain JavaScript and ships no `.d.ts`. Every component is pinned in `componentSrcMap`, and every prop contract in `dtsPropsFor` is hand-written from the component source. A new or changed prop needs a matching edit there.
 - The package splits its CSS over three files (`src/styles/tokens.css`, `src/styles/reset.css`, `dist-lib/components.css`). The converter takes one `cssEntry`, so `buildCmd` concatenates them into `dist-lib/scds-design.css` (gitignored, wiped by every `build:lib`). Run the full `buildCmd`, not `npm run build:lib` alone.
 - `reset.css` is included on purpose. The components rely on it (`button` reset, `p` margins, `body` surface and font).
-- Fonts come from `src/styles/fonts.css` through `extraFonts`. Uncut Sans (one variable file) and Cascadia Mono load. The Neue Haas Grotesk woff2 files are still in `src/fonts/` but nothing loads them.
+- Fonts come from `src/styles/fonts.css` through `extraFonts`. Twelve woff2 files ship (Neue Haas Grotesk Display and Text, Cascadia Mono).
 - `@phosphor-icons/react` is merged onto `window.SCDS` through `extraEntries`, so `Icon` has glyphs to render. This takes the bundle to about 6.8 MB. A curated subset would be smaller, but a glyph missing from the subset renders nothing with no error.
 - No `provider`. Tokens sit on `:root`; `ThemeProvider` only toggles `data-theme`.
 - Providers stay out of `componentSrcMap`: `ThemeProvider`, `IconProvider` and `SoundProvider` render no UI of their own, so they get no card. They still ship on `window.SCDS`.

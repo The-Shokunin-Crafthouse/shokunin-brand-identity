@@ -5,7 +5,7 @@ Before hand-building a button, field, toggle, tooltip, toast, avatar, card, pill
 Import from `src/components/<Name>/<Name>.jsx`. One component: `node scripts/scds-component.mjs <Name>`. A section: add `props`, `doc` or `tokens`.
 
 - **Avatar**: 3.6 · 4 sizes, image, initials fallback. Sizes: xs (24), sm (32), md (48), lg (64). Props: size, src, name.
-- **Button**: 4.0 · primary, secondary, tertiary, destructive, disabled, loading. Pill-radius control with a sans label and… Props: variant, size, disabled, loading, arrow, type, sound, onClick.
+- **Button**: 4.0 · primary, secondary, tertiary, destructive, disabled, loading. Pill-radius control with a monospace-free… Props: variant, size, disabled, loading, arrow, type, sound, onClick.
 - **Card**: 3.3 · two styles (Levi, 2026-10-08). flat: surface.floating, no border, no shadow. glass: liquid glass over w… Props: variant, level, tone, interactive, as, onClick, style.
 - **Divider**: 3.5 · horizontal, vertical, with label. States ship in showcase grid: orientation × label-presence. Props: orientation, label.
 - **Fader**: a value set against a printed scale, with a ribbed cap, a needle and a lens that shows the number above your… Props: value, onChange, min, max, step, bigStep, origin, detent, format, label, showValue, disabled, sound.

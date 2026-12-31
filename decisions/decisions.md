@@ -3125,18 +3125,15 @@ Every fill, stroke, radius, padding and gap is bound to a variable, except the f
 
 - **Source:** Kata's design (its instrument panel, type and photo grid), sixteen proposed changes, each approved or kept original by Levi on 2026-12-30.
 - **Approved, and in this change:**
-  1. **Uncut Sans replaces Neue Haas Grotesk** for body and headlines (Levi: "Uncut sans replaces NHG"). One variable file, 300 to 900, SIL Open Font License (`src/fonts/UncutSans-OFL.txt`).
-  2. **Fader**, a new part. The Slider is unchanged and stays for small spaces.
-  3. **FaderBank**, a new part.
-  4. **Clicks while you drag**, four sounds from Kata, on the Fader only.
-  5. **Photo corners keep their size and become squircles** (Levi: "they must be squircles, not normal rounded corners"). New `Photo` part, `radius.photo`, and FileUpload's thumbnail.
-- **Kept original by Levi, do not re-propose without a reason:** the warm paper ground, the teal, the single housing colour, the type steps, the label case, the button shape, the segmented control, the status pill, the motion timing. The larger switch was first approved, then withdrawn the same evening ("i actually like the smaller size"); the Switch is unchanged, squish included.
+  1. **Fader**, a new part. The Slider is unchanged and stays for small spaces.
+  2. **FaderBank**, a new part.
+  3. **Clicks while you drag**, four sounds from Kata, on the Fader only.
+  4. **Photo corners keep their size and become squircles** (Levi: "they must be squircles, not normal rounded corners"). New `Photo` part, `radius.photo`, and FileUpload's thumbnail.
+- **Kept original by Levi, do not re-propose without a reason:** the warm paper ground, the teal, the single housing colour, the type steps, the label case, the button shape, the segmented control, the status pill, the motion timing. The larger switch was first approved, then withdrawn the same evening ("i actually like the smaller size"); the Switch is unchanged, squish included. Uncut Sans was approved too, then withdrawn on 2026-12-31 after Levi saw it beside today's type, in Bold and in a drawn Black ("dont change to uncut, keep NGH"): Neue Haas Grotesk stays for headlines and text.
 - **Claude's calls (reversible):**
-  - Headlines stay Black (900). Uncut Sans ships nothing above Bold, and Bold read too light (Levi, 2026-12-31: "i want it heavier like the before"). `scripts/extend-uncut-sans.py` carries the font's own Regular to Bold line on to 900, where the stem equals Neue Haas Grotesk Black's. Weights 300 to 700 are unchanged (the script checks). The licence allows a modified version; its internal name ends in SCDS. Headlines run about 8% wider than before. `font.weight.thin` stays as a primitive that no composition reads.
-  - Neue Haas Grotesk stays second in the font stacks, so a site that has not loaded Uncut Sans keeps its current face. `fonts.css` no longer loads it. Its woff2 files are still in `src/fonts/`; deleting them is Levi's call.
   - `radius.photo` is 16px: a 16px squircle cuts the corner about as deep (3.6px) as the 8px arc it replaces (3.3px). Browsers without `corner-shape` get the same curve as a mask.
   - The fader slot is `dark.raised2` in dark mode, lighter than the Slider's track, because the slot is the scale. The resting small cap uses the Slider knob's face for the same reason.
   - The Photo page shows the studio's mark render, not a personal photo, because this repo is public.
   - The teal cap is exempt from the 3:1 graphic bar (about 2.99 to 1 on the light page): the needle, the fill and the white line carry the value, and `verify-contrast` now guards those pairs. A darker cap would leave the brand teal.
   - The three new pages carry no eyebrow above the headline; the shared page template's older chapter eyebrows stay for scds-v2.
-- **Not in this change:** the SCDS Figma library (Uncut Sans must be installed there first); Safari and Firefox not checked by eye; no screen-reader pass; consumer sites do not load Uncut Sans yet.
+- **Not in this change:** the SCDS Figma library; Safari and Firefox not checked by eye; no screen-reader pass.

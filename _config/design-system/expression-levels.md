@@ -6,7 +6,7 @@ A surface declares its level before it is styled. sc-artifact-scds and every Sho
 
 ## Rules for every level
 
-- Two faces at every level: Uncut Sans (display and text) and Cascadia Mono. No level adds a face.
+- Two faces at every level: Neue Haas Grotesk (display and text) and Cascadia Mono. No level adds a face.
 - A surface declares one level. Whisper text can appear inside any level.
 - A piece moves one level at a time. A quiet tool never jumps to a loud hero on the same screen.
 - Going up a level may add scale, contrast, motion and color (ADR-195). Whisper and quiet animate only on state change.

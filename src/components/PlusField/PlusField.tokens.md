@@ -21,7 +21,7 @@ Read with `getComputedStyle` on the field's root, so `[data-theme]` on `<html>` 
 
 ## Type
 
-`.root` sets `font: var(--sc-font-text-display-md)`. Nothing renders as DOM text; the `type` art reads the computed font family (Uncut Sans) and draws at weight 500.
+`.root` sets `font: var(--sc-font-text-display-md)`. Nothing renders as DOM text; the `type` art reads the computed font family (Neue Haas Grotesk Display) and draws at weight 500.
 
 ## Size
 

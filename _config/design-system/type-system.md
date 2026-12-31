@@ -3,8 +3,6 @@
 # Last updated: 2026-05-26 (Sprint 2)
 # Resolves: sc-brand-system-spec.md §6 success criteria 2a, 2d
 
-> **2026-12-30:** Uncut Sans replaces Neue Haas Grotesk for every role, and headlines are Black (900, drawn by `scripts/extend-uncut-sans.py`). The tokens in `tokens/primitives.json` and the Type page are current. The Neue Haas Grotesk reasoning below is kept as history.
-
 Primary face: **Neue Haas Grotesk Display Pro** (self-hosted woff2 when shipped; Helvetica Neue → Inter → system-ui fallback chain until the `/fonts` directory lands).
 Secondary face: **Cascadia Mono** (loaded via Google Fonts CDN; see `decisions/decisions.md` Sprint 2 entry for full evaluation).
 

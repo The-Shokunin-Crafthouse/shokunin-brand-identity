@@ -170,7 +170,7 @@ public enum SCDS {
     public static let primitivesVersion = "0.1.0"
     public static let semanticVersion = "0.1.0"
     public static let sourceGenerated = "2026-05-26"
-    public static let primitivesHash = "8e78c551cbbc3c5c"
+    public static let primitivesHash = "94c704ee7f911a90"
     public static let semanticHash = "546b6802a29bf81a"
     public static let tokenCount = 434
   }
@@ -1060,230 +1060,230 @@ public enum SCDS {
 
   /// Type steps, each carrying every axis it needs.
   public enum Typography {
-    /// `font.text.label.chrome` · Uncut Sans 11/1.5
+    /// `font.text.label.chrome` · Neue Haas Grotesk Text Pro 11/1.5
     public static let textLabelChrome = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Text Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 11,
         weight: .medium,
         lineHeightMultiple: 1.5,
         trackingEm: 0.08
     )
 
-    /// `font.text.label.ui` · Uncut Sans 12/1.5
+    /// `font.text.label.ui` · Neue Haas Grotesk Text Pro 12/1.5
     public static let textLabelUi = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Text Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 12,
         weight: .bold,
         lineHeightMultiple: 1.5,
         trackingEm: 0.04
     )
 
-    /// `font.text.label.uiTight` · Uncut Sans 12/1.5
+    /// `font.text.label.uiTight` · Neue Haas Grotesk Text Pro 12/1.5
     public static let textLabelUiTight = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Text Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 12,
         weight: .bold,
         lineHeightMultiple: 1.5,
         trackingEm: 0
     )
 
-    /// `font.text.label.uiMedium` · Uncut Sans 12/1.5
+    /// `font.text.label.uiMedium` · Neue Haas Grotesk Text Pro 12/1.5
     public static let textLabelUiMedium = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Text Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 12,
         weight: .medium,
         lineHeightMultiple: 1.5,
         trackingEm: 0
     )
 
-    /// `font.text.label.buttonSm` · Uncut Sans 12/2
+    /// `font.text.label.buttonSm` · Neue Haas Grotesk Text Pro 12/2
     public static let textLabelButtonSm = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Text Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 12,
         weight: .medium,
         lineHeightMultiple: 2,
         trackingEm: 0.02
     )
 
-    /// `font.text.label.buttonLg` · Uncut Sans 14/2
+    /// `font.text.label.buttonLg` · Neue Haas Grotesk Text Pro 14/2
     public static let textLabelButtonLg = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Text Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 14,
         weight: .medium,
         lineHeightMultiple: 2,
         trackingEm: 0.02
     )
 
-    /// `font.text.label.tab` · Uncut Sans 13/1.5
+    /// `font.text.label.tab` · Neue Haas Grotesk Text Pro 13/1.5
     public static let textLabelTab = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Text Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 13,
         weight: .medium,
         lineHeightMultiple: 1.5,
         trackingEm: 0
     )
 
-    /// `font.text.label.navHeading` · Uncut Sans 11/1.5
+    /// `font.text.label.navHeading` · Neue Haas Grotesk Display Pro 11/1.5
     public static let textLabelNavHeading = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Display Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 11,
         weight: .black,
         lineHeightMultiple: 1.5,
         trackingEm: 0
     )
 
-    /// `font.text.label.navCurrent` · Uncut Sans 13/1.5
+    /// `font.text.label.navCurrent` · Neue Haas Grotesk Text Pro 13/1.5
     public static let textLabelNavCurrent = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Text Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 13,
         weight: .bold,
         lineHeightMultiple: 1.5,
         trackingEm: 0
     )
 
-    /// `font.text.caption` · Uncut Sans 13/1.55
+    /// `font.text.caption` · Neue Haas Grotesk Text Pro 13/1.55
     public static let textCaption = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Text Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 13,
         weight: .regular,
         lineHeightMultiple: 1.55,
         trackingEm: 0
     )
 
-    /// `font.text.body.dense` · Uncut Sans 14/1.5
+    /// `font.text.body.dense` · Neue Haas Grotesk Text Pro 14/1.5
     public static let textBodyDense = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Text Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 14,
         weight: .regular,
         lineHeightMultiple: 1.5,
         trackingEm: 0
     )
 
-    /// `font.text.body.default` · Uncut Sans 16/1.5
+    /// `font.text.body.default` · Neue Haas Grotesk Text Pro 16/1.5
     public static let textBodyDefault = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Text Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 16,
         weight: .regular,
         lineHeightMultiple: 1.5,
         trackingEm: 0
     )
 
-    /// `font.text.body.lead` · Uncut Sans 20/1.55
+    /// `font.text.body.lead` · Neue Haas Grotesk Text Pro 20/1.55
     public static let textBodyLead = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Text Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 20,
         weight: .regular,
         lineHeightMultiple: 1.55,
         trackingEm: 0
     )
 
-    /// `font.text.body.denseBold` · Uncut Sans 14/1.5
+    /// `font.text.body.denseBold` · Neue Haas Grotesk Text Pro 14/1.5
     public static let textBodyDenseBold = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Text Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 14,
         weight: .bold,
         lineHeightMultiple: 1.5,
         trackingEm: 0
     )
 
-    /// `font.text.body.defaultBold` · Uncut Sans 16/1.5
+    /// `font.text.body.defaultBold` · Neue Haas Grotesk Text Pro 16/1.5
     public static let textBodyDefaultBold = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Text Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 16,
         weight: .bold,
         lineHeightMultiple: 1.5,
         trackingEm: 0
     )
 
-    /// `font.text.body.leadBold` · Uncut Sans 20/1.55
+    /// `font.text.body.leadBold` · Neue Haas Grotesk Text Pro 20/1.55
     public static let textBodyLeadBold = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Text Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 20,
         weight: .bold,
         lineHeightMultiple: 1.55,
         trackingEm: 0
     )
 
-    /// `font.text.title.card` · Uncut Sans 24/1.2
+    /// `font.text.title.card` · Neue Haas Grotesk Display Pro 24/1.2
     public static let textTitleCard = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Display Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 24,
         weight: .black,
         lineHeightMultiple: 1.2,
         trackingEm: -0.012
     )
 
-    /// `font.text.title.section` · Uncut Sans 32/1.2
+    /// `font.text.title.section` · Neue Haas Grotesk Display Pro 32/1.2
     public static let textTitleSection = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Display Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 32,
         weight: .black,
         lineHeightMultiple: 1.2,
         trackingEm: -0.018
     )
 
-    /// `font.text.display.xs` · Uncut Sans 32/1.1
+    /// `font.text.display.xs` · Neue Haas Grotesk Display Pro 32/1.1
     public static let textDisplayXs = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Display Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 32,
         weight: .black,
         lineHeightMultiple: 1.1,
         trackingEm: 0
     )
 
-    /// `font.text.display.sm` · Uncut Sans 44/1.1
+    /// `font.text.display.sm` · Neue Haas Grotesk Display Pro 44/1.1
     public static let textDisplaySm = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Display Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 44,
         weight: .black,
         lineHeightMultiple: 1.1,
         trackingEm: -0.018
     )
 
-    /// `font.text.display.md` · Uncut Sans 60/1.1
+    /// `font.text.display.md` · Neue Haas Grotesk Display Pro 60/1.1
     public static let textDisplayMd = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Display Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 60,
         weight: .black,
         lineHeightMultiple: 1.1,
         trackingEm: -0.025
     )
 
-    /// `font.text.display.lg` · Uncut Sans 84/1.1
+    /// `font.text.display.lg` · Neue Haas Grotesk Display Pro 84/1.1
     public static let textDisplayLg = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Display Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 84,
         weight: .black,
         lineHeightMultiple: 1.1,
         trackingEm: -0.04
     )
 
-    /// `font.text.display.xl` · Uncut Sans 120/1
+    /// `font.text.display.xl` · Neue Haas Grotesk Display Pro 120/1
     public static let textDisplayXl = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Display Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 120,
         weight: .black,
         lineHeightMultiple: 1,
@@ -1330,30 +1330,30 @@ public enum SCDS {
         trackingEm: 0
     )
 
-    /// `font.text.toast.message` · Uncut Sans 14/1.5
+    /// `font.text.toast.message` · Neue Haas Grotesk Text Pro 14/1.5
     public static let textToastMessage = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Text Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 14,
         weight: .regular,
         lineHeightMultiple: 1.5,
         trackingEm: 0
     )
 
-    /// `font.text.nav.header` · Uncut Sans 12/1.1
+    /// `font.text.nav.header` · Neue Haas Grotesk Display Pro 12/1.1
     public static let textNavHeader = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Display Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 12,
         weight: .black,
         lineHeightMultiple: 1.1,
         trackingEm: 0
     )
 
-    /// `font.text.nav.node` · Uncut Sans 13/1.1
+    /// `font.text.nav.node` · Neue Haas Grotesk Text Pro 13/1.1
     public static let textNavNode = SCDSTypeStyle(
-        family: "Uncut Sans",
-        fallbacks: ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        family: "Neue Haas Grotesk Text Pro",
+        fallbacks: ["Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 13,
         weight: .regular,
         lineHeightMultiple: 1.1,

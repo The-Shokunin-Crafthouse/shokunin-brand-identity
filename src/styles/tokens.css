@@ -107,9 +107,9 @@
   --sc-p-color-focus-ring-light: #1F2024;
   --sc-p-color-focus-ring-dark: #E9EBEE;
   --sc-p-color-interactive-hover-ink-light: #006D72;
-  --sc-p-font-family-sans: 'Uncut Sans', 'Neue Haas Grotesk Display Pro', 'Neue Haas Grotesk Text Pro', 'Helvetica Neue', Inter, system-ui, sans-serif;
-  --sc-p-font-family-display: 'Uncut Sans', 'Neue Haas Grotesk Display Pro', 'Helvetica Neue', Inter, system-ui, sans-serif;
-  --sc-p-font-family-text: 'Uncut Sans', 'Neue Haas Grotesk Text Pro', 'Helvetica Neue', Inter, system-ui, sans-serif;
+  --sc-p-font-family-sans: 'Neue Haas Grotesk Display Pro', 'Neue Haas Grotesk Text Pro', 'Helvetica Neue', Inter, system-ui, sans-serif;
+  --sc-p-font-family-display: 'Neue Haas Grotesk Display Pro', 'Helvetica Neue', Inter, system-ui, sans-serif;
+  --sc-p-font-family-text: 'Neue Haas Grotesk Text Pro', 'Helvetica Neue', Inter, system-ui, sans-serif;
   --sc-p-font-family-mono: 'Cascadia Mono', 'Cascadia Code', ui-monospace, 'SF Mono', Menlo, monospace;
   --sc-p-font-size-11: 11px;
   --sc-p-font-size-12: 12px;

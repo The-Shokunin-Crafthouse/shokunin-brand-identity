@@ -5,7 +5,7 @@
 # Design Token Map — The Shokunin Crafthouse · Brand Identity
 
 **Generated** from `tokens/primitives.json` + `tokens/semantic.json`.
-**Source fingerprint:** `1819d4811056` · **220 primitives · 434 semantic tokens.**
+**Source fingerprint:** `7fe0a1873a75` · **220 primitives · 434 semantic tokens.**
 
 > **This file is a mirror, not the source.** `tokens/*.json` is upstream; this document and the Figma
 > library are generated from / synced to it. It previously claimed the opposite — that both were
@@ -246,9 +246,9 @@ primitives directly. Surfaced here for traceability.
 
 | Token Name | CSS var | Value | Notes |
 |---|---|---|---|
-| `font/family/sans` | `--sc-p-font-family-sans` | `Uncut Sans, Neue Haas Grotesk Display Pro, Neue Haas Grotesk Text Pro, Helvetica Neue, Inter, system-ui, sans-serif` | Combined sans stack, kept for back-compat. |
-| `font/family/display` | `--sc-p-font-family-display` | `Uncut Sans, Neue Haas Grotesk Display Pro, Helvetica Neue, Inter, system-ui, sans-serif` | Headings, section and card titles. |
-| `font/family/text` | `--sc-p-font-family-text` | `Uncut Sans, Neue Haas Grotesk Text Pro, Helvetica Neue, Inter, system-ui, sans-serif` | Body, labels and controls. |
+| `font/family/sans` | `--sc-p-font-family-sans` | `Neue Haas Grotesk Display Pro, Neue Haas Grotesk Text Pro, Helvetica Neue, Inter, system-ui, sans-serif` | Legacy combined sans stack · kept for back-compat. scds-v2 splits this into family.display (headings) + family.text (body/chrome); new surfaces should reach for those. |
+| `font/family/display` | `--sc-p-font-family-display` | `Neue Haas Grotesk Display Pro, Helvetica Neue, Inter, system-ui, sans-serif` | Display cut · headings + section/subheads. scds-v2 extends Display below the hero (section + card titles). |
+| `font/family/text` | `--sc-p-font-family-text` | `Neue Haas Grotesk Text Pro, Helvetica Neue, Inter, system-ui, sans-serif` | Text cut · body + chrome labels. |
 | `font/family/mono` | `--sc-p-font-family-mono` | `Cascadia Mono, Cascadia Code, ui-monospace, SF Mono, Menlo, monospace` | Monospace · scds-v2 reduced to ~10% of surfaces: hex values, token names, code ONLY. |
 
 #### `font/size`
