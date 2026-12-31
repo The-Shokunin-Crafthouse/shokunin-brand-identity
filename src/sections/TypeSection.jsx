@@ -34,7 +34,7 @@ const SCALE = [
 const WEIGHTS = [
   { name: 'Regular',  value: '400', steps: '13 · 14 · 16 · 20', zone: 'Reading',
     why: 'The anchor is 16/400. Every other step calibrates against it. Bumping the lead to medium reads quasi-bold and breaks the body-to-headline step.' },
-  { name: 'Medium',   value: '500', steps: '11 · button 12 and 14', zone: 'Labels',
+  { name: 'Medium',   value: '500', steps: '11 · labels 12 and 13 · buttons 12 and 14 · mono 12', zone: 'Labels',
     why: 'At 11 and 12 it restores the stem weight that screen rendering takes away. On a button it holds against the fill.' },
   { name: 'Semibold', value: '600', steps: 'mono 11', zone: 'Reserved',
     why: 'Mono caps at the smallest tier. Held back everywhere else so it carries signal when it appears.' },

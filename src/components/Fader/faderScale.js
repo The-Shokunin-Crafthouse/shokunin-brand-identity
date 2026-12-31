@@ -28,6 +28,7 @@ export function stepsOf({ min, max, step, origin, detent, format }) {
   const valueAt = (i) => Number((min + i * step).toFixed(digits));
   const start = origin ?? (min <= 0 && max >= 0 ? 0 : min);
   const originIndex = indexOf(start);
+  const markDigits = Math.max(decimalsOf(valueAt(originIndex)), decimalsOf(Number((step * 10).toFixed(10))));
   return {
     count,
     step,
@@ -38,8 +39,9 @@ export function stepsOf({ min, max, step, origin, detent, format }) {
     detentIndex: detent === undefined || detent === null ? null : indexOf(detent),
     fromOrigin: (i) => Math.abs(i - originIndex),
     format: format || ((v) => signed(v, digits, min < 0)),
-    // Ruler numbers drop the zeros every one of them would share.
-    formatMark: format || ((v) => signed(v, Math.min(digits, decimalsOf(Number((step * 10).toFixed(10)))), min < 0)),
+    // Ruler numbers sit whole tens of steps from the origin, so they drop the
+    // zeros every one of them would share and keep the origin's own decimals.
+    formatMark: format || ((v) => signed(v, markDigits, min < 0)),
   };
 }
 
@@ -76,6 +78,14 @@ export function rulerMarks(s, width) {
       label: d % labelEvery === 0 ? s.formatMark(s.valueAt(i)) : null,
     });
   }
+  // An end that falls between marks can land on its neighbour: the numbered one
+  // stays, otherwise the end does.
+  const tidy = (end, near) => {
+    if (marks.length < 3 || Math.abs(marks.at(end).index - marks.at(near).index) * pitch >= MIN_PITCH) return;
+    marks.splice(marks.at(near).label ? end : near, 1);
+  };
+  tidy(0, 1);
+  tidy(-1, -2);
   // A short range may reach no numbered mark: number an end that has room.
   for (const end of [marks[0], marks[marks.length - 1]]) {
     const clear = marks.every((m) => m === end || !m.label || Math.abs(m.index - end.index) * pitch >= LABEL_GAP);

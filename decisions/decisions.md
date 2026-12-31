@@ -3137,4 +3137,6 @@ Every fill, stroke, radius, padding and gap is bound to a variable, except the f
   - `radius.photo` is 16px: a 16px squircle cuts the corner about as deep (3.6px) as the 8px arc it replaces (3.3px). Browsers without `corner-shape` get the same curve as a mask.
   - The fader slot is `dark.raised2` in dark mode, lighter than the Slider's track, because the slot is the scale. The resting small cap uses the Slider knob's face for the same reason.
   - The Photo page shows the studio's mark render, not a personal photo, because this repo is public.
+  - The teal cap is exempt from the 3:1 graphic bar (about 2.99 to 1 on the light page): the needle, the fill and the white line carry the value, and `verify-contrast` now guards those pairs. A darker cap would leave the brand teal.
+  - The three new pages carry no eyebrow above the headline; the shared page template's older chapter eyebrows stay for scds-v2.
 - **Not in this change:** the SCDS Figma library (Uncut Sans must be installed there first); Safari and Firefox not checked by eye; no screen-reader pass; consumer sites do not load Uncut Sans yet.

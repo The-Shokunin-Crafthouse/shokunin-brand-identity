@@ -1,7 +1,7 @@
 /* tokens:
  *   --sc-size-fader-bank-height / -slot / -travel / -cap-width / -cap-height · one small fader
  *   --sc-color-fader-slot, --sc-shadow-fader-slot      · the recessed slot
- *   --sc-color-fader-bank-cap / -bank-line, --sc-color-control-key-shade · a resting cap and its line; -shade on its face
+ *   --sc-color-fader-bank-cap / -bank-line · a resting cap and its line
  *   --sc-color-fader-cap, --sc-color-text-on-accent · the selected cap and its line
  *   --sc-shadow-fader-bank-cap, --sc-radius-fader-bank-cap · cap lift and corner
  *   --sc-font-text-label-ui-medium-*                   · name
@@ -56,7 +56,6 @@
   translate: -50% 0;
   border-radius: var(--sc-radius-fader-bank-cap);
   background-color: var(--sc-color-fader-bank-cap);
-  background-image: linear-gradient(135deg, transparent, var(--sc-color-control-key-shade));
   box-shadow: var(--sc-shadow-fader-bank-cap);
   transition: background-color var(--sc-motion-hover-duration) var(--sc-motion-hover-easing);
 }
@@ -122,7 +121,6 @@
 }
 
 .item:disabled .cap {
-  background-image: none;
   background-color: var(--sc-color-fader-cap-disabled);
 }
 
@@ -136,7 +134,6 @@
   }
   .cap {
     forced-color-adjust: none;
-    background-image: none;
     background-color: ButtonText;
   }
   .item[aria-pressed='true'] .cap {

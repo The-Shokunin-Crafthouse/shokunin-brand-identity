@@ -637,7 +637,6 @@ export function FaderPage() {
   return (
     <ComponentPage
       id="fader" label="Fader" statesVariant="stack"
-      eyebrow={<>Fader<Slash />new, from Kata</>}
       title={<>Set the number, <Em>and see it.</Em></>}
       lead={<>A value set against a printed scale. A ribbed cap rides a recessed slot, a needle points at the ruler, and a round lens lifts the exact number above your finger while you hold the cap. Every step clicks, so turn your sound on and drag.</>}
       statesTitle="Three states, whole steps only."
@@ -702,7 +701,6 @@ export function FaderBankPage() {
   return (
     <ComponentPage
       id="fader-bank" label="FaderBank" statesVariant="stack"
-      eyebrow={<>FaderBank<Slash />new, from Kata</>}
       title={<>Read the shape, <Em>not the list.</Em></>}
       lead={<>Five to seven settings as a row of small faders. The heights show the whole edit at a glance. Pick one, and the Fader above it changes that setting.</>}
       statesTitle="A bank, alone and with its Fader."
@@ -739,7 +737,6 @@ export function PhotoPage() {
   return (
     <ComponentPage
       id="photo" label="Photo" statesVariant="stack"
-      eyebrow={<>Photo<Slash />squircle corners</>}
       title={<>A photo has a squircle corner. <Em>Never a round one.</Em></>}
       lead={<>A round corner is a straight edge that suddenly becomes a circle. A squircle eases into the turn, the way an iPhone icon does. Every photo in the system takes this corner, at about the same size as the round one it replaces.</>}
       statesTitle="One curve, at any size."
