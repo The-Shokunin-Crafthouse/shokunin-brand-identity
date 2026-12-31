@@ -23,12 +23,12 @@ const SCALE = [
   { step: '14',  weight: ['Regular', '400'], lh: ['base', '1.5'],    track: ['normal', '0'],       use: 'Secondary body · form helper text' },
   { step: '16',  weight: ['Regular', '400'], lh: ['base', '1.5'],    track: ['normal', '0'],       use: 'Body default · the anchor' },
   { step: '20',  weight: ['Regular', '400'], lh: ['relaxed', '1.55'],track: ['normal', '0'],       use: 'Lead paragraph · intro body' },
-  { step: '24',  weight: ['Bold', '700'],    lh: ['snug', '1.2'],    track: ['snug', '-0.012em'],  use: 'Card titles · mid-headlines' },
-  { step: '32',  weight: ['Bold', '700'],    lh: ['snug', '1.2'],    track: ['tight', '-0.018em'], use: 'Section titles · page headers' },
-  { step: '44',  weight: ['Bold', '700'],    lh: ['tight', '1.1'],   track: ['tight', '-0.018em'], use: 'Premise statements · hero subhead' },
-  { step: '60',  weight: ['Bold', '700'],    lh: ['tight', '1.1'],   track: ['tighter', '-0.025em'],use: 'Mid display · hero alt' },
-  { step: '84',  weight: ['Bold', '700'],    lh: ['tight', '1.1'],   track: ['tightest', '-0.04em'],use: 'Large display · hero primary' },
-  { step: '120', weight: ['Bold', '700'],    lh: ['flat', '1.0'],    track: ['tightest', '-0.04em'],use: 'Maximum display · hero monumental' },
+  { step: '24',  weight: ['Black', '900'],   lh: ['snug', '1.2'],    track: ['snug', '-0.012em'],  use: 'Card titles · mid-headlines' },
+  { step: '32',  weight: ['Black', '900'],   lh: ['snug', '1.2'],    track: ['tight', '-0.018em'], use: 'Section titles · page headers' },
+  { step: '44',  weight: ['Black', '900'],   lh: ['tight', '1.1'],   track: ['tight', '-0.018em'], use: 'Premise statements · hero subhead' },
+  { step: '60',  weight: ['Black', '900'],   lh: ['tight', '1.1'],   track: ['tighter', '-0.025em'],use: 'Mid display · hero alt' },
+  { step: '84',  weight: ['Black', '900'],   lh: ['tight', '1.1'],   track: ['tightest', '-0.04em'],use: 'Large display · hero primary' },
+  { step: '120', weight: ['Black', '900'],   lh: ['flat', '1.0'],    track: ['tightest', '-0.04em'],use: 'Maximum display · hero monumental' },
 ];
 
 const WEIGHTS = [
@@ -38,8 +38,10 @@ const WEIGHTS = [
     why: 'At 11 and 12 it restores the stem weight that screen rendering takes away. On a button it holds against the fill.' },
   { name: 'Semibold', value: '600', steps: 'mono 11', zone: 'Reserved',
     why: 'Mono caps at the smallest tier. Held back everywhere else so it carries signal when it appears.' },
-  { name: 'Bold',     value: '700', steps: '12 · 24 · 32 · 44 · 60 · 84 · 120', zone: 'Headline',
-    why: 'Every headline and card title, from 24 up, plus the 12px interface label. It is the heaviest cut Uncut Sans has, so nothing sits above it.' },
+  { name: 'Bold',     value: '700', steps: '12', zone: 'Small labels',
+    why: 'The 12px interface label, which needs the weight at that size.' },
+  { name: 'Black',    value: '900', steps: '24 · 32 · 44 · 60 · 84 · 120', zone: 'Headline',
+    why: 'Every headline and card title, from 24 up. It is the heaviest weight in the system, so nothing sits above it.' },
 ];
 
 // Four-way mono evaluation, condensed from decisions/decisions.md.
@@ -87,7 +89,7 @@ export function TypeSection() {
         title={<>Twelve steps. <Accent>One ratio.</Accent> Two weights that <Em>do the talking.</Em></>}
         lead={
           <>The system runs on Uncut Sans and a single mono. Reading text is regular, headlines are
-          bold, and nothing sits between them except labels. Size and tracking carry the rest of the
+          black, and nothing sits between them except labels. Size and tracking carry the rest of the
           hierarchy.</>
         }
       />
@@ -168,11 +170,11 @@ export function TypeSection() {
       <Chapter
         ord="ii"
         eyebrow="Weight / three jobs"
-        title="Four weights. One for reading, one for labels, one for headlines."
-        premise="Body stays at regular. Labels step up to medium to hold their weight at small sizes. Headlines are bold at every size, so a title reads as a title before you read a word of it."
+        title="Five weights. One for reading, one for labels, one for headlines."
+        premise="Body stays at regular. Labels step up to medium to hold their weight at small sizes. Headlines are black at every size, so a title reads as a title before you read a word of it."
         annotations={[
-          { title: 'A clear jump', body: 'Regular to bold is a jump of 300, with nothing in between in running layouts. The eye never has to ask which line is the headline.' },
-          { title: 'Why it stops at 700', body: 'Uncut Sans runs from 300 to 700. The black headlines of the previous face moved to bold, the heaviest cut there is.' },
+          { title: 'A clear jump', body: 'Regular to black is a jump of 500, with nothing in between in running layouts. The eye never has to ask which line is the headline.' },
+          { title: 'We drew the Black', body: 'Uncut Sans stops at 700. Ours carries the same drawing on to 900, until its stems match the previous headline face. Weights up to 700 are untouched.' },
         ]}
       >
         <div className={kit.tableScroll}>

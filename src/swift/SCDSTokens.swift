@@ -170,7 +170,7 @@ public enum SCDS {
     public static let primitivesVersion = "0.1.0"
     public static let semanticVersion = "0.1.0"
     public static let sourceGenerated = "2026-05-26"
-    public static let primitivesHash = "b9dbcf363192c84e"
+    public static let primitivesHash = "8e78c551cbbc3c5c"
     public static let semanticHash = "546b6802a29bf81a"
     public static let tokenCount = 434
   }
@@ -1135,7 +1135,7 @@ public enum SCDS {
         family: "Uncut Sans",
         fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 11,
-        weight: .bold,
+        weight: .black,
         lineHeightMultiple: 1.5,
         trackingEm: 0
     )
@@ -1225,7 +1225,7 @@ public enum SCDS {
         family: "Uncut Sans",
         fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 24,
-        weight: .bold,
+        weight: .black,
         lineHeightMultiple: 1.2,
         trackingEm: -0.012
     )
@@ -1235,7 +1235,7 @@ public enum SCDS {
         family: "Uncut Sans",
         fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 32,
-        weight: .bold,
+        weight: .black,
         lineHeightMultiple: 1.2,
         trackingEm: -0.018
     )
@@ -1245,7 +1245,7 @@ public enum SCDS {
         family: "Uncut Sans",
         fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 32,
-        weight: .bold,
+        weight: .black,
         lineHeightMultiple: 1.1,
         trackingEm: 0
     )
@@ -1255,7 +1255,7 @@ public enum SCDS {
         family: "Uncut Sans",
         fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 44,
-        weight: .bold,
+        weight: .black,
         lineHeightMultiple: 1.1,
         trackingEm: -0.018
     )
@@ -1265,7 +1265,7 @@ public enum SCDS {
         family: "Uncut Sans",
         fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 60,
-        weight: .bold,
+        weight: .black,
         lineHeightMultiple: 1.1,
         trackingEm: -0.025
     )
@@ -1275,7 +1275,7 @@ public enum SCDS {
         family: "Uncut Sans",
         fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 84,
-        weight: .bold,
+        weight: .black,
         lineHeightMultiple: 1.1,
         trackingEm: -0.04
     )
@@ -1285,7 +1285,7 @@ public enum SCDS {
         family: "Uncut Sans",
         fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 120,
-        weight: .bold,
+        weight: .black,
         lineHeightMultiple: 1,
         trackingEm: -0.04
     )
@@ -1345,7 +1345,7 @@ public enum SCDS {
         family: "Uncut Sans",
         fallbacks: ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
         size: 12,
-        weight: .bold,
+        weight: .black,
         lineHeightMultiple: 1.1,
         trackingEm: 0
     )
