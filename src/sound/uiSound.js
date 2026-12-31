@@ -1,7 +1,7 @@
 /**
  * uiSound — the SCDS interaction-sound engine.
  *
- * Six role sounds, each owned by one component (decisions.md
+ * Ten role sounds, each owned by one component (decisions.md
  * 2026-10-07 · scds-ui-sounds, Button press and Slider slide added the same day,
  * Tooltip reveal 2026-10-08):
  *   toggle  → Switch            (Drams 004 toggle switch)
@@ -11,7 +11,9 @@
  *   slide   → Slider            (Drams 009, keyboard steps)
  *   reveal  → Tooltip           (Drams 031, pitched to 0.65x and set to 0.2 of
  *                                full scale under the default 0.7 master, baked in)
- * Sounds by Drams · 1042.Studio (drams.framer.website), used with credit.
+ *   faderStep, faderFive, faderNotch, faderEnd → Fader (Kata's own clicks: a
+ *                                step, every fifth step, the set value, the end)
+ * The first six sounds by Drams · 1042.Studio (drams.framer.website), used with credit.
  *
  * Playback is Web Audio with pre-decoded buffers: an <audio> element adds
  * tens of ms of start latency, which a 77 ms tick cannot absorb. Browsers
@@ -30,6 +32,10 @@ const LOADERS = {
   press: () => import('./assets/press.wav'),
   slide: () => import('./assets/slide.wav'),
   reveal: () => import('./assets/reveal.wav'),
+  faderStep: () => import('./assets/faderStep.wav'),
+  faderFive: () => import('./assets/faderFive.wav'),
+  faderNotch: () => import('./assets/faderNotch.wav'),
+  faderEnd: () => import('./assets/faderEnd.wav'),
 };
 
 export const UI_SOUNDS = Object.keys(LOADERS);

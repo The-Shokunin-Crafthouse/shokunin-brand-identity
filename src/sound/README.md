@@ -1,6 +1,6 @@
 # SCDS interaction sounds
 
-Six role sounds, one per component. See `decisions/decisions.md` (2026-10-07, scds-ui-sounds).
+Ten role sounds. See `decisions/decisions.md` (2026-10-07, scds-ui-sounds; 2026-12-30, Kata design review).
 
 | Role | Component | File | Source |
 | --- | --- | --- | --- |
@@ -10,6 +10,12 @@ Six role sounds, one per component. See `decisions/decisions.md` (2026-10-07, sc
 | `press` | Button | `assets/press.wav` | Drams 029 |
 | `slide` | Slider (keyboard steps only) | `assets/slide.wav` | Drams 009 |
 | `reveal` | Tooltip (opens on hover or focus) | `assets/reveal.wav` | Drams 031, pitched to 0.65x, gain 0.2/0.7 |
+| `faderStep` | Fader (one step, drag or key) | `assets/faderStep.wav` | Kata `click-step` |
+| `faderFive` | Fader (every fifth step) | `assets/faderFive.wav` | Kata `click-five` |
+| `faderNotch` | Fader (origin or set value) | `assets/faderNotch.wav` | Kata `click-notch` |
+| `faderEnd` | Fader (either end) | `assets/faderEnd.wav` | Kata `click-end` |
+
+The four fader sounds are Kata's own, re-encoded from 44.1 to 48 kHz. The other six are by Drams.
 
 Sounds by [Drams](https://drams.framer.website/), 1042.Studio (@mrblackstudio, @karimeshrimp). Drams permits personal and commercial use with credit. Any product that ships these sounds credits Drams.
 

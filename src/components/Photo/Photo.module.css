@@ -1,0 +1,13 @@
+/* tokens:
+ *   --sc-radius-photo          · squircle corner (through squircle.module.css)
+ *   --sc-color-surface-sunk    · ground while the photo loads
+ */
+
+.photo {
+  composes: squircle from './squircle.module.css';
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  background-color: var(--sc-color-surface-sunk);
+}

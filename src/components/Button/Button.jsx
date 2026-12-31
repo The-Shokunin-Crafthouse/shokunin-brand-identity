@@ -1,7 +1,7 @@
 /**
  * Button — 4.0 · primary, secondary, tertiary, destructive, disabled, loading.
  *
- * Pill-radius control with a monospace-free NHG label and, when it opens
+ * Pill-radius control with a sans label and, when it opens
  * another page, a trailing arrow. Primary rests neutral and turns teal on hover — the accent is
  * a hover state, never a resting one. Filled variants (primary,
  * destructive) are keys (2026-10-07): the Drams OP-1 Keys face and

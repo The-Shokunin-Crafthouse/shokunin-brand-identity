@@ -1,0 +1,323 @@
+/* tokens:
+ *   --sc-size-fader-*           · every length (height, inset, slot, axis, fill, cap, needle, ruler, mark, lens)
+ *   --sc-color-fader-slot / -tick / -tick-strong / -needle / -lens · ground, ruler, needle, lens
+ *   --sc-color-fader-cap / -cap-hover / -cap-disabled · tint of the ribbed cap
+ *   --sc-shadow-fader-slot / -cap / -cap-pressed / -lens · recess and lifts
+ *   --sc-radius-fader-cap, --sc-radius-pill   · cap corner; slot, fill and lens
+ *   --sc-font-text-label-ui-medium-*          · name, value and ruler numbers
+ *   --sc-font-text-body-default-*             · the number in the lens (tight, medium)
+ *   --sc-motion-hover-*, --sc-motion-press-release-* · cap tint; lens rise
+ *   --sc-color-border-focus, --sc-border-width-focus, --sc-border-focus-offset · focus ring, on the cap
+ *
+ * Geometry: the cap's centre runs from inset to width - inset over min..max.
+ * Fader.jsx sets --value, --from and --to (0..1) on the fader and --at on
+ * each ruler mark. The slot runs the full width under it.
+ */
+
+.root {
+  width: 100%;
+}
+
+.head,
+.tickLabel {
+  font: var(--sc-font-text-label-ui-medium);
+  letter-spacing: var(--sc-font-text-label-ui-medium-letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sc-space-component-gap-md);
+  color: var(--sc-color-text-primary);
+}
+
+.root[data-disabled] .head {
+  color: var(--sc-color-text-disabled);
+}
+
+.fader {
+  --_inset: var(--sc-size-fader-inset);
+  --_run: calc(100% - 2 * var(--_inset));
+  --_x: calc(var(--_inset) + var(--_run) * var(--value));
+  position: relative;
+  height: var(--sc-size-fader-height);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.fader:focus-visible {
+  outline: none;
+}
+
+.fader[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+/* ---- ruler */
+.rail {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--_inset);
+}
+
+.tick {
+  position: absolute;
+  bottom: calc(100% - var(--sc-size-fader-ruler-foot));
+  left: calc(100% * var(--at));
+  width: var(--sc-border-width-default);
+  height: var(--sc-size-fader-tick-minor);
+  translate: -50% 0;
+  background-color: var(--sc-color-fader-tick);
+}
+
+.tick[data-size='middle'] {
+  height: var(--sc-size-fader-tick-middle);
+  background-color: var(--sc-color-fader-tick-strong);
+}
+
+.tick[data-size='major'] {
+  height: var(--sc-size-fader-tick-major);
+  background-color: var(--sc-color-fader-tick-strong);
+}
+
+.tickLabel {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  color: var(--sc-color-text-secondary);
+}
+
+.mark {
+  position: absolute;
+  top: calc(var(--sc-size-fader-ruler-foot) + var(--sc-space-component-gap-sm));
+  left: calc(100% * var(--at));
+  width: var(--sc-size-fader-mark-width);
+  height: var(--sc-size-fader-mark-height);
+  translate: -50% 0;
+  background-color: var(--sc-color-fader-tick-strong);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.mark[data-on] {
+  background-color: var(--sc-color-fader-needle);
+}
+
+/* ---- slot, fill, needle */
+.slot {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--sc-size-fader-axis) - var(--sc-size-fader-slot) / 2);
+  height: var(--sc-size-fader-slot);
+  border-radius: var(--sc-radius-pill);
+  background-color: var(--sc-color-fader-slot);
+  box-shadow: var(--sc-shadow-fader-slot);
+}
+
+.fill {
+  position: absolute;
+  top: calc(var(--sc-size-fader-axis) - var(--sc-size-fader-fill) / 2);
+  left: calc(var(--_inset) + var(--_run) * var(--from));
+  width: calc(var(--_run) * (var(--to) - var(--from)));
+  height: var(--sc-size-fader-fill);
+  background-color: var(--sc-color-fader-tick-strong);
+}
+
+.needle {
+  position: absolute;
+  top: var(--sc-size-fader-needle-top);
+  left: var(--_x);
+  width: var(--sc-size-fader-needle);
+  height: var(--sc-size-fader-needle-height);
+  translate: -50% 0;
+  background-color: var(--sc-color-fader-needle);
+}
+
+/* ---- cap · the outer box carries the lift and the ring, the inner one the
+   ribs: a grey picture lit from the top left, tinted by the cap colour. */
+.cap {
+  position: absolute;
+  top: calc(var(--sc-size-fader-axis) - var(--sc-size-fader-cap-height) / 2);
+  left: var(--_x);
+  width: var(--sc-size-fader-cap-width);
+  height: var(--sc-size-fader-cap-height);
+  translate: -50% 0;
+  border-radius: var(--sc-radius-fader-cap);
+  box-shadow: var(--sc-shadow-fader-cap);
+  cursor: grab;
+}
+
+.fader[data-held],
+.fader[data-held] .cap {
+  cursor: grabbing;
+}
+
+.fader[data-held] .cap {
+  box-shadow: var(--sc-shadow-fader-cap-pressed);
+}
+
+.fader:focus-visible .cap {
+  outline: var(--sc-border-width-focus) solid var(--sc-color-border-focus);
+  outline-offset: var(--sc-border-focus-offset);
+}
+
+.capFace {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url('./assets/fader-cap.webp') 0 0 / 100% 100% no-repeat;
+  background-color: var(--sc-color-fader-cap);
+  background-blend-mode: hard-light;
+  mask: url('./assets/fader-cap.webp') 0 0 / 100% 100% no-repeat;
+  transition: background-color var(--sc-motion-hover-duration) var(--sc-motion-hover-easing);
+}
+
+/* The hit box reaches the touch target: the cap is shorter than it. */
+.cap::after {
+  content: '';
+  position: absolute;
+  inset-block: calc((var(--sc-size-fader-cap-height) - var(--sc-size-touch-target)) / 2);
+  inset-inline: 0;
+}
+
+@media (hover: hover) {
+  .fader:not([aria-disabled='true']):hover .capFace {
+    background-color: var(--sc-color-fader-cap-hover);
+  }
+}
+
+/* ---- lens · rises out of the cap while it is held or keyed, and stays
+   inside the fader's own width at both ends. */
+.lens {
+  position: absolute;
+  bottom: calc(100% - var(--sc-size-fader-ruler-foot));
+  left: clamp(var(--sc-size-fader-lens) / 2, var(--_x), 100% - var(--sc-size-fader-lens) / 2);
+  z-index: 1;
+  width: var(--sc-size-fader-lens);
+  height: var(--sc-size-fader-lens);
+  translate: -50% 0;
+  scale: 0.4;
+  transform-origin: 50% 100%;
+  border-radius: var(--sc-radius-pill);
+  background-color: var(--sc-color-fader-lens);
+  box-shadow: var(--sc-shadow-fader-lens);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--sc-motion-hover-duration) var(--sc-motion-hover-easing),
+    scale var(--sc-motion-press-release-duration) var(--sc-motion-press-release-easing);
+}
+
+.fader[data-lens] .lens {
+  opacity: 1;
+  scale: 1;
+}
+
+.lens svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lensNumber {
+  font: var(--sc-font-text-body-default);
+  font-weight: var(--sc-font-text-label-ui-medium-weight);
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  fill: var(--sc-color-text-primary);
+}
+
+.lensTick {
+  stroke: var(--sc-color-fader-tick);
+}
+
+.lensStrong {
+  stroke: var(--sc-color-fader-tick-strong);
+}
+
+.lensNeedle {
+  stroke: var(--sc-color-fader-needle);
+  stroke-width: var(--sc-size-fader-needle);
+}
+
+.lensMark {
+  fill: var(--sc-color-fader-needle);
+}
+
+/* ---- disabled · flat: no recess, no lift, no ribs */
+.fader[aria-disabled='true'] .slot,
+.fader[aria-disabled='true'] .cap {
+  box-shadow: none;
+}
+
+.fader[aria-disabled='true'] .cap {
+  cursor: not-allowed;
+}
+
+.fader[aria-disabled='true'] .capFace {
+  background-image: none;
+  background-color: var(--sc-color-fader-cap-disabled);
+}
+
+.fader[aria-disabled='true'] .fill,
+.fader[aria-disabled='true'] .needle,
+.fader[aria-disabled='true'] .mark,
+.fader[aria-disabled='true'] .tick {
+  background-color: var(--sc-color-fader-cap-disabled);
+}
+
+.fader[aria-disabled='true'] .tickLabel {
+  color: var(--sc-color-text-disabled);
+}
+
+@media (forced-colors: active) {
+  .tick,
+  .mark {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+  .slot {
+    box-sizing: border-box;
+    border: var(--sc-border-width-default) solid CanvasText;
+  }
+  .fill,
+  .needle,
+  .mark[data-on] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+  .capFace {
+    forced-color-adjust: none;
+    background-image: none;
+    background-color: ButtonText;
+  }
+  .lens {
+    border: var(--sc-border-width-default) solid CanvasText;
+  }
+  .lensTick,
+  .lensStrong,
+  .lensNeedle {
+    stroke: CanvasText;
+  }
+  .fader[aria-disabled='true'] .fill,
+  .fader[aria-disabled='true'] .needle,
+  .fader[aria-disabled='true'] .mark,
+  .fader[aria-disabled='true'] .tick,
+  .fader[aria-disabled='true'] .capFace {
+    background-color: GrayText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lens {
+    scale: 1;
+    transition: none;
+  }
+  .capFace {
+    transition: none;
+  }
+}

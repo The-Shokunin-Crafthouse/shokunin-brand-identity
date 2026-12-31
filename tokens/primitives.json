@@ -12,7 +12,7 @@
     },
     "spacingBase": "Hybrid 4/8pt layout ladder + 2pt micro ladder. Layout: 4·8·12·16·20·24·28·32·48·64·80·96·120 px. Micro (chrome only): 2·6·10·14·18·22 px. Arbitrary px outside these ladders is a bug.",
     "typeScale": "Modular ratio 1.25 · 12 steps · 11/12/13/14/16/20/24/32/44/60/84/120 px.",
-    "fontStrategy": "scds-v2: THREE families. Display = Neue Haas Grotesk Display Pro (headings + section/subheads; weights 250/300/400/500/700/900 self-hosted; 95 Black/900 carries the headline register — thin→Black retires thin headers). Text = Neue Haas Grotesk Text Pro (body + chrome labels; 400/500/700). Mono = Cascadia Mono (Google Fonts CDN) — reduced to ~10% of surfaces: hex values / token names / code ONLY, dropped from chrome labels. family.sans kept as a back-compat alias. Heading weights: card title 24=bold(700), section title 32 + display 44/60/84/120 = black(900); body stays Text Regular(400); chrome labels Text Medium(500); weight 600 carries mono token-references + the secondary-button hover bump. Per-step composition tokens at font.text.{step} bind size + weight + lineHeight + tracking + family; surfaces reach for those. line-height + tracking kept canonical across the weight change. Full rationale in _config/design-system/type-system.md (re-sync pending). Mono re-affirmed Sprint 2 (Cascadia / Geist / JetBrains / IBM Plex) — see decisions/decisions.md."
+    "fontStrategy": "Two families. Sans = Uncut Sans (variable, 300 to 700, SIL OFL, self-hosted) for headings, body and controls. Mono = Cascadia Mono, about 10% of surfaces: hex values, token names, code. Headings, section and card titles and display steps = bold (700); body = regular (400); labels = medium (500). family.display and family.text both resolve to Uncut Sans and stay separate so either can move alone. 2026-12-30, supersedes the Neue Haas Grotesk strategy; see decisions/decisions.md."
   },
   "color": {
     "warmGray": {
@@ -453,18 +453,18 @@
     "family": {
       "sans": {
         "$type": "fontFamily",
-        "$value": ["Neue Haas Grotesk Display Pro", "Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
-        "$description": "Legacy combined sans stack · kept for back-compat. scds-v2 splits this into family.display (headings) + family.text (body/chrome); new surfaces should reach for those. Self-hosted woff2 from /fonts/."
+        "$value": ["Uncut Sans", "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        "$description": "Combined sans stack, kept for back-compat. 2026-12-30 · Uncut Sans replaces Neue Haas Grotesk (Levi: 'Uncut sans replaces NHG'). One variable file, weights 300 to 700, SIL Open Font License. Neue Haas Grotesk stays second in the stack only so a consumer that has not loaded Uncut Sans yet keeps its current face; fonts.css no longer loads it."
       },
       "display": {
         "$type": "fontFamily",
-        "$value": ["Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
-        "$description": "Display cut · headings + section/subheads. scds-v2 extends Display below the hero (section + card titles). Self-hosted weights 250/300/400/500/700/900; the 95 Black (900) carries the headline register (retires thin headers)."
+        "$value": ["Uncut Sans", "Neue Haas Grotesk Display Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        "$description": "Headings, section and card titles. 2026-12-30 · Uncut Sans replaces Neue Haas Grotesk (Levi: 'Uncut sans replaces NHG'). One variable file, weights 300 to 700, SIL Open Font License. Neue Haas Grotesk stays second in the stack only so a consumer that has not loaded Uncut Sans yet keeps its current face; fonts.css no longer loads it."
       },
       "text": {
         "$type": "fontFamily",
-        "$value": ["Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
-        "$description": "Text cut · body + chrome labels. NHG Text Pro 400/500/700 self-hosted. Body stays Text Regular (400) per scds-v2; chrome labels use Text Medium (500), no longer mono."
+        "$value": ["Uncut Sans", "Neue Haas Grotesk Text Pro", "Helvetica Neue", "Inter", "system-ui", "sans-serif"],
+        "$description": "Body, labels and controls. 2026-12-30 · Uncut Sans replaces Neue Haas Grotesk (Levi: 'Uncut sans replaces NHG'). One variable file, weights 300 to 700, SIL Open Font License. Neue Haas Grotesk stays second in the stack only so a consumer that has not loaded Uncut Sans yet keeps its current face; fonts.css no longer loads it."
       },
       "mono": {
         "$type": "fontFamily",
@@ -493,13 +493,13 @@
       }
     },
     "weight": {
-      "thin":     { "$type": "fontWeight", "$value": 250, "$description": "Thin · 250. Display weight for font.text.44 (display/sm) per Figma Color page. Active weight set widened 2026-05-31 (ADR brand-site-shell type recheck)." },
+      "thin":     { "$type": "fontWeight", "$value": 250, "$description": "Thin · 250. 2026-12-30 · no composition reads it. Uncut Sans starts at 300, so it renders as light. Kept for consumers that read the primitive." },
       "light":    { "$type": "fontWeight", "$value": 300, "$description": "Light · 300. Display weight for premise statements and large headlines." },
       "regular":  { "$type": "fontWeight", "$value": 400, "$description": "Regular · 400. Body copy default." },
       "medium":   { "$type": "fontWeight", "$value": 500, "$description": "Medium · 500. UI labels, button text, section titles, eyebrows." },
       "semibold": { "$type": "fontWeight", "$value": 600, "$description": "Semibold · 600. Mono token-reference labels (font.text.mono.11) and the secondary-button hover bump. Restriction widened 2026-05-28 to match Figma Color page mono/chrome — see decisions/decisions.md (brand-site-shell type pass)." },
-      "bold":     { "$type": "fontWeight", "$value": 700, "$description": "Bold · 700. NHG 75 Bold. scds-v2 subhead tier — card titles (font.text.24) join the Display register one step below section heads." },
-      "black":    { "$type": "fontWeight", "$value": 900, "$description": "Black · 900. NHG Display 95 Black. scds-v2 headline + section register (thin→Black, retires thin headers). @font-face added in src/styles/fonts.css." }
+      "bold":     { "$type": "fontWeight", "$value": 700, "$description": "Bold · 700. 2026-12-30 · the headline weight: card titles, section titles, every display step and the nav headings. Uncut Sans's heaviest cut." },
+      "black":    { "$type": "fontWeight", "$value": 900, "$description": "Black · 900. 2026-12-30 · no composition reads it. Uncut Sans stops at 700, so headlines moved to bold. Kept for consumers that read the primitive; it renders as 700 in Uncut Sans." }
     },
     "lineHeight": {
       "flat":    { "$type": "number", "$value": 1.0,  "$description": "Flat · 1.0. Display specimens at 120px, vertical alignment." },
@@ -594,7 +594,7 @@
         "$value": {
           "fontFamily": "{font.family.display}",
           "fontSize": "{font.size.24}",
-          "fontWeight": "{font.weight.black}",
+          "fontWeight": "{font.weight.bold}",
           "lineHeight": "{font.lineHeight.snug}",
           "letterSpacing": "{font.tracking.snug}"
         },
@@ -605,7 +605,7 @@
         "$value": {
           "fontFamily": "{font.family.display}",
           "fontSize": "{font.size.32}",
-          "fontWeight": "{font.weight.black}",
+          "fontWeight": "{font.weight.bold}",
           "lineHeight": "{font.lineHeight.snug}",
           "letterSpacing": "{font.tracking.tight}"
         },
@@ -616,7 +616,7 @@
         "$value": {
           "fontFamily": "{font.family.display}",
           "fontSize": "{font.size.44}",
-          "fontWeight": "{font.weight.black}",
+          "fontWeight": "{font.weight.bold}",
           "lineHeight": "{font.lineHeight.tight}",
           "letterSpacing": "{font.tracking.tight}"
         },
@@ -627,7 +627,7 @@
         "$value": {
           "fontFamily": "{font.family.display}",
           "fontSize": "{font.size.60}",
-          "fontWeight": "{font.weight.black}",
+          "fontWeight": "{font.weight.bold}",
           "lineHeight": "{font.lineHeight.tight}",
           "letterSpacing": "{font.tracking.tighter}"
         },
@@ -638,7 +638,7 @@
         "$value": {
           "fontFamily": "{font.family.display}",
           "fontSize": "{font.size.84}",
-          "fontWeight": "{font.weight.black}",
+          "fontWeight": "{font.weight.bold}",
           "lineHeight": "{font.lineHeight.tight}",
           "letterSpacing": "{font.tracking.tightest}"
         },
@@ -649,7 +649,7 @@
         "$value": {
           "fontFamily": "{font.family.display}",
           "fontSize": "{font.size.120}",
-          "fontWeight": "{font.weight.black}",
+          "fontWeight": "{font.weight.bold}",
           "lineHeight": "{font.lineHeight.flat}",
           "letterSpacing": "{font.tracking.tightest}"
         },
@@ -770,7 +770,7 @@
           "$value": {
             "fontFamily": "{font.family.display}",
             "fontSize": "{font.size.11}",
-            "fontWeight": "{font.weight.black}",
+            "fontWeight": "{font.weight.bold}",
             "lineHeight": "{font.lineHeight.base}",
             "letterSpacing": "{font.tracking.normal}"
           },
@@ -781,7 +781,7 @@
           "$value": {
             "fontFamily": "{font.family.display}",
             "fontSize": "{font.size.12}",
-            "fontWeight": "{font.weight.black}",
+            "fontWeight": "{font.weight.bold}",
             "lineHeight": "{font.lineHeight.tight}",
             "letterSpacing": "{font.tracking.normal}"
           },
@@ -792,7 +792,7 @@
           "$value": {
             "fontFamily": "{font.family.display}",
             "fontSize": "{font.size.32}",
-            "fontWeight": "{font.weight.black}",
+            "fontWeight": "{font.weight.bold}",
             "lineHeight": "{font.lineHeight.tight}",
             "letterSpacing": "{font.tracking.normal}"
           },
@@ -914,7 +914,7 @@
             "$value": {
               "fontFamily": "{font.family.display}",
               "fontSize": "{font.size.offscale.200}",
-              "fontWeight": "{font.weight.black}",
+              "fontWeight": "{font.weight.bold}",
               "lineHeight": 0.9,
               "letterSpacing": "{font.tracking.tightest}"
             },

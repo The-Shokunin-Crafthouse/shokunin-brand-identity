@@ -1,0 +1,154 @@
+/* tokens:
+ *   --sc-size-fader-bank-height / -slot / -travel / -cap-width / -cap-height · one small fader
+ *   --sc-color-fader-slot, --sc-shadow-fader-slot      · the recessed slot
+ *   --sc-color-fader-bank-cap / -bank-line, --sc-color-control-key-shade · a resting cap and its line; -shade on its face
+ *   --sc-color-fader-cap, --sc-color-text-on-accent · the selected cap and its line
+ *   --sc-shadow-fader-bank-cap, --sc-radius-fader-bank-cap · cap lift and corner
+ *   --sc-font-text-label-ui-medium-*                   · name
+ *   --sc-motion-hover-*                                · colour changes
+ *   --sc-color-border-focus, --sc-border-width-focus   · focus ring
+ *
+ * --value (0..1) is set on each slot; 0 is the foot.
+ */
+
+.bank {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  height: var(--sc-size-fader-bank-height);
+  padding: var(--sc-space-component-gap-sm) 0;
+  border: 0;
+  border-radius: var(--sc-radius-control);
+  background: none;
+  color: var(--sc-color-text-secondary);
+  cursor: pointer;
+}
+
+.item:focus-visible {
+  outline: var(--sc-border-width-focus) solid var(--sc-color-border-focus);
+  outline-offset: calc(-1 * var(--sc-border-width-focus));
+}
+
+.slot {
+  position: relative;
+  flex: none;
+  width: var(--sc-size-fader-bank-slot);
+  height: var(--sc-size-fader-bank-travel);
+  border-radius: var(--sc-radius-pill);
+  background-color: var(--sc-color-fader-slot);
+  box-shadow: var(--sc-shadow-fader-slot);
+}
+
+.cap {
+  position: absolute;
+  left: 50%;
+  bottom: calc((100% - var(--sc-size-fader-bank-cap-height)) * var(--value));
+  width: var(--sc-size-fader-bank-cap-width);
+  height: var(--sc-size-fader-bank-cap-height);
+  translate: -50% 0;
+  border-radius: var(--sc-radius-fader-bank-cap);
+  background-color: var(--sc-color-fader-bank-cap);
+  background-image: linear-gradient(135deg, transparent, var(--sc-color-control-key-shade));
+  box-shadow: var(--sc-shadow-fader-bank-cap);
+  transition: background-color var(--sc-motion-hover-duration) var(--sc-motion-hover-easing);
+}
+
+/* the line across the cap, the cue for where the value is */
+.cap::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: var(--sc-border-width-default);
+  translate: 0 -50%;
+  background-color: var(--sc-color-fader-bank-line);
+}
+
+.name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--sc-font-text-label-ui-medium);
+  letter-spacing: var(--sc-font-text-label-ui-medium-letter-spacing);
+}
+
+@media (hover: hover) {
+  .item:not(:disabled):hover {
+    color: var(--sc-color-text-primary);
+  }
+}
+
+.item:active:not(:disabled) .cap {
+  box-shadow: none;
+}
+
+.item[aria-pressed='true'] {
+  color: var(--sc-color-text-primary);
+}
+
+.item[aria-pressed='true'] .cap {
+  background-color: var(--sc-color-fader-cap);
+}
+
+.item[aria-pressed='true'] .cap::after {
+  background-color: var(--sc-color-text-on-accent);
+}
+
+.item[aria-pressed='true'] .name {
+  text-decoration: underline;
+  text-decoration-color: var(--sc-color-fader-needle);
+  text-decoration-thickness: var(--sc-border-width-focus);
+  text-underline-offset: var(--sc-space-component-gap-sm);
+}
+
+/* disabled · flat */
+.item:disabled {
+  color: var(--sc-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.item:disabled .slot,
+.item:disabled .cap {
+  box-shadow: none;
+}
+
+.item:disabled .cap {
+  background-image: none;
+  background-color: var(--sc-color-fader-cap-disabled);
+}
+
+.item:disabled .cap::after {
+  content: none;
+}
+
+@media (forced-colors: active) {
+  .slot {
+    border: var(--sc-border-width-default) solid CanvasText;
+  }
+  .cap {
+    forced-color-adjust: none;
+    background-image: none;
+    background-color: ButtonText;
+  }
+  .item[aria-pressed='true'] .cap {
+    background-color: Highlight;
+  }
+  .item:disabled .cap {
+    background-color: GrayText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cap {
+    transition: none;
+  }
+}

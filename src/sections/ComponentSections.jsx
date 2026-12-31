@@ -19,6 +19,9 @@ import { Switch } from '../components/Switch/Switch.jsx';
 import { Avatar } from '../components/Avatar/Avatar.jsx';
 import { Progress } from '../components/Progress/Progress.jsx';
 import { Slider } from '../components/Slider/Slider.jsx';
+import { Fader } from '../components/Fader/Fader.jsx';
+import { FaderBank } from '../components/FaderBank/FaderBank.jsx';
+import { Photo } from '../components/Photo/Photo.jsx';
 import { Tooltip } from '../components/Tooltip/Tooltip.jsx';
 import { Divider } from '../components/Divider/Divider.jsx';
 import { NavBar } from '../components/NavBar/NavBar.jsx';
@@ -28,6 +31,7 @@ import { FileUpload } from '../components/FileUpload/FileUpload.jsx';
 import { Stepper } from '../components/Stepper/Stepper.jsx';
 import { WorkingMark } from '../components/WorkingMark/WorkingMark.jsx';
 import avatarImg from '../../assets/logo/mark-icon-dark.png';
+import photoImg from '../../assets/photo/mark-render.webp';
 
 const noop = () => {};
 
@@ -616,6 +620,146 @@ export function SliderPage() {
         { name: 'A slider sets, a meter reports', text: 'Use a Slider for a value the user chooses. For how far along something is, use Progress; it never takes a drag or a key.' },
         { name: 'Keys and pointer reach the same values', text: 'Arrows step, Shift steps further, Home and End jump to the bounds. Anything a drag can set, a keyboard can set.' },
         { name: 'Disabled is flat', text: 'A disabled slider loses its recess, its lift and its face. Losing the material is the signal.' },
+      ]}
+    />
+  );
+}
+
+/* ── Fader · FaderBank · Photo (2026-12-30, from Kata) ─────── */
+function FaderDemo({ initial = 0.2, ...rest }) {
+  const [v, setV] = useState(initial);
+  return <Fader label="Exposure" {...rest} value={v} onChange={setV} />;
+}
+/* Room for the lens, which rises above the part. */
+const faderStage = { width: '100%', paddingTop: 'var(--sc-space-layout-stack-lg)' };
+
+export function FaderPage() {
+  return (
+    <ComponentPage
+      id="fader" label="Fader" statesVariant="stack"
+      eyebrow={<>Fader<Slash />new, from Kata</>}
+      title={<>Set the number, <Em>and see it.</Em></>}
+      lead={<>A value set against a printed scale. A ribbed cap rides a recessed slot, a needle points at the ruler, and a round lens lifts the exact number above your finger while you hold the cap. Every step clicks, so turn your sound on and drag.</>}
+      statesTitle="Three states, whole steps only."
+      callouts={[
+        { title: 'Fader or Slider', body: 'Use the Fader when the number matters, such as exposure or a price. The slim Slider stays for small spaces and rough amounts, such as volume.' },
+        { title: 'The triangle is the set value', body: 'Pass a detent and a triangle marks it on the scale. It turns teal and the click becomes a knock when the cap lands on it.' },
+        { title: 'Four clicks, from Kata', body: 'A light tick for a step, a firmer one every fifth, a knock at zero and at the set value, a thud at either end. SoundProvider turns them all off.' },
+        { title: 'It needs room above', body: 'The lens rises about 80px over the ruler. Leave that space, and do not place a Fader at the top edge of a box that clips.' },
+      ]}
+      states={[
+        { name: 'Default, with a set value', token: '--sc-color-fader-cap', render: <div style={faderStage}><FaderDemo detent={0.3} /></div> },
+        { name: 'One-sided range', token: '--sc-size-fader-inset', render: <div style={faderStage}><FaderDemo initial={40} min={0} max={100} step={1} label="Grain" /></div> },
+        { name: 'Disabled', token: '--sc-color-fader-cap-disabled', render: <div style={faderStage}><FaderDemo initial={-0.4} detent={0.3} disabled /></div> },
+      ]}
+      tokenRows={[
+        { prop: 'Cap tint', token: '--sc-color-fader-cap' },
+        { prop: 'Cap tint, hover', token: '--sc-color-fader-cap-hover' },
+        { prop: 'Cap lift', token: '--sc-shadow-fader-cap' },
+        { prop: 'Cap width', token: '--sc-size-fader-cap-width' },
+        { prop: 'Cap height', token: '--sc-size-fader-cap-height' },
+        { prop: 'Slot', token: '--sc-color-fader-slot' },
+        { prop: 'Slot recess', token: '--sc-shadow-fader-slot' },
+        { prop: 'Small ruler mark', token: '--sc-color-fader-tick' },
+        { prop: 'Strong ruler mark and fill', token: '--sc-color-fader-tick-strong' },
+        { prop: 'Needle', token: '--sc-color-fader-needle' },
+        { prop: 'Lens', token: '--sc-color-fader-lens' },
+        { prop: 'Lens size', token: '--sc-size-fader-lens' },
+        { prop: 'Focus ring', token: '--sc-color-border-focus' },
+      ]}
+      rulesTitle="Three rules for a control that shows its number."
+      rules={[
+        { name: 'Whole steps only', text: 'A drag, a click and a key land on the same values. The scale never shows a number the control cannot set.' },
+        { name: 'Never hide the number', text: 'The value sits beside the name at rest and in the lens while you hold the cap, because your finger covers the place you are looking at.' },
+        { name: 'The page still scrolls', text: 'A vertical swipe that starts on a Fader scrolls the page and puts the value back.' },
+      ]}
+    />
+  );
+}
+
+const BANK_ITEMS = [
+  { id: 'exposure', label: 'Exposure', value: 0.3 },
+  { id: 'contrast', label: 'Contrast', value: -0.2 },
+  { id: 'warmth', label: 'Warmth', value: 0.55 },
+  { id: 'fade', label: 'Fade', value: 0.1 },
+  { id: 'grain', label: 'Grain', value: -0.6 },
+];
+
+function FaderBankDemo({ disabled = false, withFader = false }) {
+  const [items, setItems] = useState(BANK_ITEMS);
+  const [selected, setSelected] = useState('exposure');
+  const current = items.find((i) => i.id === selected);
+  const edit = (value) => setItems((all) => all.map((i) => (i.id === selected ? { ...i, value } : i)));
+  return (
+    <div style={{ width: '100%', display: 'grid', gap: 'var(--sc-space-layout-stack-md)', paddingTop: withFader ? 'var(--sc-space-layout-stack-lg)' : undefined }}>
+      {withFader && <Fader label={current.label} value={current.value} onChange={edit} />}
+      <FaderBank label="Photo settings" items={items} selected={selected} onSelect={setSelected} disabled={disabled} />
+    </div>
+  );
+}
+
+export function FaderBankPage() {
+  return (
+    <ComponentPage
+      id="fader-bank" label="FaderBank" statesVariant="stack"
+      eyebrow={<>FaderBank<Slash />new, from Kata</>}
+      title={<>Read the shape, <Em>not the list.</Em></>}
+      lead={<>Five to seven settings as a row of small faders. The heights show the whole edit at a glance. Pick one, and the Fader above it changes that setting.</>}
+      statesTitle="A bank, alone and with its Fader."
+      callouts={[
+        { title: 'It selects, it does not drag', body: 'A small fader is a button. Eighteen pixels is too small to set a value with a thumb, so the full Fader does that job.' },
+        { title: 'Three cues for the selected one', body: 'A teal cap, darker type and an underline, so the choice never rests on colour alone.' },
+        { title: 'Five to seven', body: 'Fewer reads better as a list. More than seven, and the names no longer fit at phone width.' },
+      ]}
+      states={[
+        { name: 'With the Fader it drives', token: '--sc-color-fader-cap', render: <FaderBankDemo withFader /> },
+        { name: 'Alone', token: '--sc-size-fader-bank-height', render: <FaderBankDemo /> },
+        { name: 'Disabled', token: '--sc-color-fader-cap-disabled', render: <FaderBankDemo disabled /> },
+      ]}
+      tokenRows={[
+        { prop: 'Height', token: '--sc-size-fader-bank-height' },
+        { prop: 'Slot width', token: '--sc-size-fader-bank-slot' },
+        { prop: 'Slot length', token: '--sc-size-fader-bank-travel' },
+        { prop: 'Slot', token: '--sc-color-fader-slot' },
+        { prop: 'Resting cap', token: '--sc-color-fader-bank-cap' },
+        { prop: 'Selected cap', token: '--sc-color-fader-cap' },
+        { prop: 'Cap drop', token: '--sc-shadow-fader-bank-cap' },
+        { prop: 'Focus ring', token: '--sc-color-border-focus' },
+      ]}
+      rulesTitle="Two rules for a bank."
+      rules={[
+        { name: 'One scale across the row', text: 'Give every item the same range, so equal heights mean equal amounts.' },
+        { name: 'The number is spoken', text: 'Each button reads its name and its value. The picture is never the only way to learn it.' },
+      ]}
+    />
+  );
+}
+
+export function PhotoPage() {
+  return (
+    <ComponentPage
+      id="photo" label="Photo" statesVariant="stack"
+      eyebrow={<>Photo<Slash />squircle corners</>}
+      title={<>A photo has a squircle corner. <Em>Never a round one.</Em></>}
+      lead={<>A round corner is a straight edge that suddenly becomes a circle. A squircle eases into the turn, the way an iPhone icon does. Every photo in the system takes this corner, at about the same size as the round one it replaces.</>}
+      statesTitle="One curve, at any size."
+      callouts={[
+        { title: 'Why the number went from 8 to 16', body: 'A squircle starts its turn earlier and cuts less off. Sixteen pixels of squircle looks about as deep as eight pixels of round corner.' },
+        { title: 'The same in every browser', body: 'Browsers that can draw a squircle do it themselves. The rest get the same curve as a mask.' },
+        { title: 'Avatars stay circles', body: 'A face in a list is a person marker, not a photo on show.' },
+      ]}
+      states={[
+        { name: 'Default', token: '--sc-radius-photo', render: <Photo src={photoImg} alt="The studio mark as a three-dimensional object" ratio="3 / 2" /> },
+        { name: 'Small, with the radius set for the size', token: '--sc-radius-field', render: <div style={{ width: 'var(--sc-space-layout-stack-xl)' }}><Photo src={photoImg} alt="" ratio="1" radius="var(--sc-radius-field)" /></div> },
+      ]}
+      tokenRows={[
+        { prop: 'Corner', token: '--sc-radius-photo' },
+        { prop: 'Ground while loading', token: '--sc-color-surface-sunk' },
+      ]}
+      rulesTitle="Two rules for photo corners."
+      rules={[
+        { name: 'No border-radius on a photo', text: 'Use Photo, or compose the squircle class on the element that shows the photo. In SwiftUI, use a RoundedRectangle with the continuous style.' },
+        { name: 'Shadow goes on a wrapper', text: 'The corner cuts away anything outside it, so a shadow on the photo itself does not show.' },
       ]}
     />
   );

@@ -16,7 +16,7 @@ Role tokens: `color.fileUpload.{well,wellDrag,wellReject,thumb}`, `shadow.fileUp
 | `--sc-color-brand-accent-ink` | zone glyph, title and hint on an accepted drag |
 | `--sc-color-file-upload-well-reject` | zone fill while a refused file is over it. `status.error` at 10% light, 22% dark |
 | `--sc-color-status-error-ink` | zone ink on a refused drag; a row's reason; a refused row's glyph |
-| `--sc-radius-file-upload` | zone and row corner, = `radius.card` (8px). Thumbnail corner is this minus `gap-sm` (nested-radius rule) |
+| `--sc-radius-file-upload` | zone and row corner, = `radius.card` (8px). The thumbnail takes the same length as a squircle (`Photo/squircle.module.css`), which cuts about as deep as the 4px arc it replaced |
 | `--sc-size-file-upload-thumb` | thumbnail, 48 square (= `space.48`) |
 | `--sc-color-file-upload-thumb` | thumbnail ground, = `surface.sunk` |
 | `--sc-color-brand-accent` / `--sc-color-status-warning` | progress fill while running / once stopped (through `Progress`, tone accent / warning) |

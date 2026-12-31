@@ -57,7 +57,7 @@ Build a complete brand and design system for The Shokunin Crafthouse — tokens,
 - Living brand reference site at brand.shokunincrafthouse.com
 - Design token schema (DTCG JSON)
 - Refined logomark
-- Neue Haas Grotesk type system
+- Uncut Sans type system (replaced Neue Haas Grotesk 2026-12-30)
 - Voice framework
 - 12 primitive components
 
@@ -70,7 +70,7 @@ Build a complete brand and design system for The Shokunin Crafthouse — tokens,
 ### Key design constraints
 
 - Rams-lineage austerity with Japanese *ma* spatial philosophy
-- Neue Haas Grotesk primary (WOFF2 in hand); free mono secondary TBD
+- Uncut Sans primary (SIL Open Font License, self-hosted variable woff2); Cascadia Mono secondary
 - Near-monochrome palette with a single chromatic accent
 - No third-party component libraries
 - WCAG AA minimum on all text/surface pairs
