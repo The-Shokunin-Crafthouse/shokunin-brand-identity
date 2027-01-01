@@ -1,6 +1,8 @@
-import figma from '@figma/code-connect'
+// url=https://www.figma.com/design/0zVoxaLJQkjHENYJlQk1VT/SCDS?node-id=459-2350
+// source=https://github.com/The-Shokunin-Crafthouse/shokunin-brand-identity/blob/main/src/components/PlusSkeleton/PlusSkeleton.jsx
+// component=PlusSkeleton
 
-import { PlusSkeleton } from './PlusSkeleton'
+import figma from "figma"
 
 /**
  * Code Connect — PlusSkeleton · SCDS library mapping.
@@ -15,6 +17,9 @@ import { PlusSkeleton } from './PlusSkeleton'
  * Publishing remains plan-gated (see ../CODE-CONNECT.md). `npm run figma:parse`
  * validates the code side.
  */
-figma.connect(PlusSkeleton, 'https://www.figma.com/design/0zVoxaLJQkjHENYJlQk1VT/SCDS?node-id=459-2350', {
-  example: () => <PlusSkeleton label="Loading projects" />,
-})
+
+export default {
+  id: "PlusSkeleton",
+  imports: ["import { PlusSkeleton } from './PlusSkeleton'"],
+  example: figma.code`<PlusSkeleton label="Loading projects"/>`,
+}

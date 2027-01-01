@@ -3137,3 +3137,11 @@ Every fill, stroke, radius, padding and gap is bound to a variable, except the f
   - The teal cap is exempt from the 3:1 graphic bar (about 2.99 to 1 on the light page): the needle, the fill and the white line carry the value, and `verify-contrast` now guards those pairs. A darker cap would leave the brand teal.
   - The three new pages carry no eyebrow above the headline; the shared page template's older chapter eyebrows stay for scds-v2.
 - **Not in this change:** the SCDS Figma library; Safari and Firefox not checked by eye; no screen-reader pass.
+
+## 2027-01-01 — Code Connect moves to v2 templates
+
+- **Why:** Dependabot #135 (minimatch 11, `@figma/code-connect` 2) is a security bump, but v2 dropped the React parser, so `npm run figma:parse` failed on all 13 mappings.
+- **Change:** `@figma/code-connect` `^2.2.0`. The 13 `<Name>.figma.tsx` files became `<Name>.figma.ts` templates through `figma connect migrate`, with each file's header note carried over by hand. `figma.config.json` has no `parser`; it scans `*.figma.ts` and sets the label and language that v1 published.
+- **PlusTimeline:** one template in place of one connect per step count. It prints the real step labels from Figma; the v1 snippet printed the words `step1`, `step2`.
+- **postcss:** Dependabot #133 (8.5.34) is already covered: main has carried 8.5.35 since 0.6.0.
+- **Not in this change:** nothing was published to Figma (still plan-gated), so the snippets are checked by `figma:parse` only, not seen in Dev Mode.

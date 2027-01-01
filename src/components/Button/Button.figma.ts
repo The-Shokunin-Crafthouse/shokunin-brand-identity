@@ -1,6 +1,8 @@
-import figma from '@figma/code-connect'
+// url=https://www.figma.com/design/0zVoxaLJQkjHENYJlQk1VT/SCDS?node-id=9-438
+// source=https://github.com/The-Shokunin-Crafthouse/shokunin-brand-identity/blob/main/src/components/Button/Button.jsx
+// component=Button
 
-import { Button } from './Button'
+import figma from "figma"
 
 /**
  * Code Connect — Button · SCDS library mapping.
@@ -37,39 +39,39 @@ import { Button } from './Button'
  * the MCP `whoami`: plan "Studio", tier `pro`). `npm run figma:parse` validates
  * the code side without touching Figma and passes today.
  */
-figma.connect(
-  Button,
-  'https://www.figma.com/design/0zVoxaLJQkjHENYJlQk1VT/SCDS?node-id=9-438',
-  {
-    props: {
-      // Figma "Variant" → Button.jsx VARIANTS. `destructive` is code-only.
-      variant: figma.enum('Variant', {
-        Primary: 'primary',
-        Secondary: 'secondary',
-        Tertiary: 'tertiary',
-      }),
-      // Figma "Size" → Button.jsx size.
-      size: figma.enum('Size', {
-        Large: 'lg',
-        Small: 'sm',
-      }),
-      // Disabled is a value on the "State" variant axis, not a boolean
-      // property — the other four State options leave this undefined.
-      disabled: figma.enum('State', {
-        Disabled: true,
-      }),
-      // Figma "Icon" variant → Button.jsx arrow (default false, ADR-211).
-      arrow: figma.enum('Icon', {
-        Trailing: true,
-        None: false,
-      }),
-      // Button label text → children.
-      label: figma.string('Label'),
-    },
-    example: ({ variant, size, disabled, arrow, label }) => (
-      <Button variant={variant} size={size} disabled={disabled} arrow={arrow}>
-        {label}
-      </Button>
-    ),
-  },
-)
+
+const variant = figma.selectedInstance.getEnum("Variant", {
+  Primary: "primary",
+  Secondary: "secondary",
+  Tertiary: "tertiary",
+})
+const size = figma.selectedInstance.getEnum("Size", {
+  Large: "lg",
+  Small: "sm",
+})
+const disabled = figma.selectedInstance.getEnum("State", {
+  Disabled: true,
+})
+const arrow = figma.selectedInstance.getEnum("Icon", {
+  Trailing: true,
+  None: false,
+})
+const label = figma.selectedInstance.getString("Label")
+
+export default {
+  id: "Button",
+  imports: ["import { Button } from './Button'"],
+  example: figma.code`<Button${figma.helpers.react.renderProp(
+    "variant",
+    variant,
+  )}${figma.helpers.react.renderProp(
+    "size",
+    size,
+  )}${figma.helpers.react.renderProp(
+    "disabled",
+    disabled,
+  )}${figma.helpers.react.renderProp("arrow", arrow)}>
+        ${figma.helpers.react.renderChildren(label)}
+      </Button>`,
+  metadata: { nestable: true },
+}

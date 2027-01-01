@@ -9,11 +9,11 @@ shared design system — so the mappings live here, next to the components.
 
 ## How it is wired
 
-- `figma.config.json` (repo root) — `parser: "react"`, scans
-  `src/components/**/*.figma.tsx`.
+- `figma.config.json` (repo root) — v2 templates (no parser), scans
+  `src/components/**/*.figma.ts`.
 - `FIGMA_ACCESS_TOKEN` — read from the environment for publishing. Copy
   `.env.example` → `.env` (gitignored) and paste a token. See "Publishing".
-- Each mapping is a co-located `<Component>.figma.tsx` next to the component.
+- Each mapping is a co-located `<Component>.figma.ts` next to the component.
 
 ```bash
 npm run figma:parse     # local dry check — validates mappings, no token, no network · passes today
@@ -30,7 +30,7 @@ Focus | Active | Disabled), `Label`, `Show Icon`, `Icon`. (Since 2026-12-07: `Si
 Icon` is gone, and the arrow swap is named `Glyph`.) The original mapping
 pointed at the wrong file (`ufNlysCwWz7y2FBk61DxbN`, the *brand* file) with a
 placeholder `node-id=0-1` and guessed property names — including a `Ghost` enum
-value that names a variant on neither side. Corrected in `Button.figma.tsx`.
+value that names a variant on neither side. Corrected in `Button.figma.ts`.
 
 Two code props have no Figma counterpart: `variant="destructive"` (no Destructive
 variant in the set) and `loading` (no Loading state). Both are unmapped and
@@ -56,8 +56,8 @@ that needs the real node URLs.
 
 | Component | Mapping file | Status |
 | --- | --- | --- |
-| Button | `Button/Button.figma.tsx` | ✅ code wired 1:1 · ✅ Figma node-id + prop names confirmed (2026-09-11) · publish still plan-gated |
-| Toast | `Toast/Toast.figma.tsx` (`9:897`) | ☑ code wired (Tone, Glyph, Placement, Surface) · Figma set 32 variants (2026-10-10) · publish plan-gated |
+| Button | `Button/Button.figma.ts` | ✅ code wired 1:1 · ✅ Figma node-id + prop names confirmed (2026-09-11) · publish still plan-gated |
+| Toast | `Toast/Toast.figma.ts` (`9:897`) | ☑ code wired (Tone, Glyph, Placement, Surface) · Figma set 32 variants (2026-10-10) · publish plan-gated |
 | Avatar | `556:1738` | ☐ TODO |
 | StatusPill | `9:767` | ☐ TODO |
 | Card | — | ☐ TODO |
@@ -70,17 +70,17 @@ that needs the real node URLs.
 | Switch | — | ☐ TODO |
 | Tooltip | — | ☐ TODO |
 | TypographySpecimen | — | ☐ TODO |
-| PlusField | `PlusField/PlusField.figma.tsx` | ✅ code wired · ✅ Figma set `459:2771` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
-| SectionDivider | `SectionDivider/SectionDivider.figma.tsx` | ✅ code wired · ✅ Figma set `459:2172` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
-| HeadingRule | `HeadingRule/HeadingRule.figma.tsx` | ✅ code wired · ✅ Figma set `460:8` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
-| PlusUnderline | `PlusUnderline/PlusUnderline.figma.tsx` | ✅ code wired · ✅ Figma set `459:2206` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
-| PlusProgress | `PlusProgress/PlusProgress.figma.tsx` | ✅ code wired · ✅ Figma set `459:2236` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
-| PlusLoader | `PlusLoader/PlusLoader.figma.tsx` | ✅ code wired · ✅ Figma set `459:2329` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
-| PlusSkeleton | `PlusSkeleton/PlusSkeleton.figma.tsx` | ✅ code wired · ✅ Figma set `459:2350` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
-| PlusTimeline | `PlusTimeline/PlusTimeline.figma.tsx` | ✅ code wired · ✅ Figma set `461:73` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
-| PlusBullet | `PlusBullet/PlusBullet.figma.tsx` | ✅ code wired · ✅ Figma set `459:4` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
-| PlusSeparator | `PlusSeparator/PlusSeparator.figma.tsx` | ✅ code wired · ✅ Figma set `474:56316` (`Tone` Default | Muted; Default is the original `459:2370`) · publish still plan-gated |
-| PlusThumbnail | `PlusThumbnail/PlusThumbnail.figma.tsx` | ✅ code wired · ✅ Figma set `459:2400` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
+| PlusField | `PlusField/PlusField.figma.ts` | ✅ code wired · ✅ Figma set `459:2771` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
+| SectionDivider | `SectionDivider/SectionDivider.figma.ts` | ✅ code wired · ✅ Figma set `459:2172` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
+| HeadingRule | `HeadingRule/HeadingRule.figma.ts` | ✅ code wired · ✅ Figma set `460:8` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
+| PlusUnderline | `PlusUnderline/PlusUnderline.figma.ts` | ✅ code wired · ✅ Figma set `459:2206` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
+| PlusProgress | `PlusProgress/PlusProgress.figma.ts` | ✅ code wired · ✅ Figma set `459:2236` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
+| PlusLoader | `PlusLoader/PlusLoader.figma.ts` | ✅ code wired · ✅ Figma set `459:2329` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
+| PlusSkeleton | `PlusSkeleton/PlusSkeleton.figma.ts` | ✅ code wired · ✅ Figma set `459:2350` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
+| PlusTimeline | `PlusTimeline/PlusTimeline.figma.ts` | ✅ code wired · ✅ Figma set `461:73` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
+| PlusBullet | `PlusBullet/PlusBullet.figma.ts` | ✅ code wired · ✅ Figma set `459:4` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
+| PlusSeparator | `PlusSeparator/PlusSeparator.figma.ts` | ✅ code wired · ✅ Figma set `474:56316` (`Tone` Default | Muted; Default is the original `459:2370`) · publish still plan-gated |
+| PlusThumbnail | `PlusThumbnail/PlusThumbnail.figma.ts` | ✅ code wired · ✅ Figma set `459:2400` built 2026-10-05 from the engine (decisions.md · plus-field) · publish still plan-gated |
 
 
 ## Link map: every component, its code path and its Figma master
@@ -121,8 +121,8 @@ Figma file `0zVoxaLJQkjHENYJlQk1VT` (SCDS library). Names were synced on 2026-10
 Counts: 24 components have a one-to-one Figma master, Icon links to its family page, and 3 (Divider, NavBar, TypographySpecimen) have no master yet. The old code names `Input` and `ProgressIndicator` still import for now as deprecated aliases in `src/index.js`.
 
 Author the rest one at a time against confirmed Figma masters — do not bulk-author
-blind. Copy the `Button.figma.tsx` shape: map `figma.enum` for variant props,
-`figma.boolean` for flags, `figma.string`/`figma.children` for content.
+blind. Copy the `Button.figma.ts` shape: map `getEnum` for variant props,
+`getBoolean` for flags, `getString` for content (all on `figma.selectedInstance`).
 
 ## Figma-side drift — Button (`0zVoxaLJQkjHENYJlQk1VT` → `9:438`)
 
