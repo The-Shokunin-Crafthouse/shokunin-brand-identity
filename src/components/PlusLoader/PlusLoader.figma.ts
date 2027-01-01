@@ -1,6 +1,8 @@
-import figma from '@figma/code-connect'
+// url=https://www.figma.com/design/0zVoxaLJQkjHENYJlQk1VT/SCDS?node-id=459-2329
+// source=https://github.com/The-Shokunin-Crafthouse/shokunin-brand-identity/blob/main/src/components/PlusLoader/PlusLoader.jsx
+// component=PlusLoader
 
-import { PlusLoader } from './PlusLoader'
+import figma from "figma"
 
 /**
  * Code Connect — PlusLoader · SCDS library mapping.
@@ -15,6 +17,9 @@ import { PlusLoader } from './PlusLoader'
  * Publishing remains plan-gated (see ../CODE-CONNECT.md). `npm run figma:parse`
  * validates the code side.
  */
-figma.connect(PlusLoader, 'https://www.figma.com/design/0zVoxaLJQkjHENYJlQk1VT/SCDS?node-id=459-2329', {
-  example: () => <PlusLoader label="Loading" />,
-})
+
+export default {
+  id: "PlusLoader",
+  imports: ["import { PlusLoader } from './PlusLoader'"],
+  example: figma.code`<PlusLoader label="Loading"/>`,
+}

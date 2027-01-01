@@ -1,6 +1,8 @@
-import figma from '@figma/code-connect'
+// url=https://www.figma.com/design/0zVoxaLJQkjHENYJlQk1VT/SCDS?node-id=474-56316
+// source=https://github.com/The-Shokunin-Crafthouse/shokunin-brand-identity/blob/main/src/components/PlusSeparator/PlusSeparator.jsx
+// component=PlusSeparator
 
-import { PlusSeparator } from './PlusSeparator'
+import figma from "figma"
 
 /**
  * Code Connect — PlusSeparator · SCDS library mapping.
@@ -17,12 +19,18 @@ import { PlusSeparator } from './PlusSeparator'
  * Publishing remains plan-gated (see ../CODE-CONNECT.md). `npm run figma:parse`
  * validates the code side.
  */
-figma.connect(PlusSeparator, 'https://www.figma.com/design/0zVoxaLJQkjHENYJlQk1VT/SCDS?node-id=474-56316', {
-  props: {
-    tone: figma.enum('Tone', {
-      Default: 'default',
-      Muted: 'muted',
-    }),
-  },
-  example: ({ tone }) => <PlusSeparator tone={tone} />,
+
+const tone = figma.selectedInstance.getEnum("Tone", {
+  Default: "default",
+  Muted: "muted",
 })
+
+export default {
+  id: "PlusSeparator",
+  imports: ["import { PlusSeparator } from './PlusSeparator'"],
+  example: figma.code`<PlusSeparator${figma.helpers.react.renderProp(
+    "tone",
+    tone,
+  )}/>`,
+  metadata: { nestable: true },
+}

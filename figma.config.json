@@ -1,7 +1,8 @@
 {
   "codeConnect": {
-    "parser": "react",
-    "include": ["src/components/**/*.{jsx,tsx}"],
-    "exclude": ["node_modules/**", "dist/**", "build/**", "previews/**"]
+    "include": ["src/components/**/*.figma.ts"],
+    "exclude": ["node_modules/**", "dist/**", "build/**", "previews/**"],
+    "label": "React",
+    "language": "typescript"
   }
 }
